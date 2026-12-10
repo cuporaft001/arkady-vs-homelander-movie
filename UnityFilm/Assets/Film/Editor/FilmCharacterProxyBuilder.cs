@@ -103,7 +103,7 @@ namespace ArkadyFilm.Editor
 
         private static void AttachToScenes()
         {
-            string[] scenes = { "Station_Environment", "City_Street", "Stratosphere_Aerial", "Industrial_Zone", "Bridge_Railway_Finale" };
+            string[] scenes = { "Station_Previs", "City_Street", "Stratosphere_Aerial", "Industrial_Zone", "Bridge_Railway_Finale" };
             foreach (var sceneName in scenes)
             {
                 string path = SceneFolder + "/" + sceneName + ".unity";
