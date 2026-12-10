@@ -33,10 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      FISH_API_KEY: \${{ secrets.FISH_API_KEY }}
-      FISH_MODEL: \${{ inputs.model }}
-      ARKADY_VOICE_ID: \${{ inputs.arkady_voice_id }}
-      HOMELANDER_VOICE_ID: \${{ inputs.homelander_voice_id }}
+      FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+      FISH_MODEL: ${{ inputs.model }}
+      ARKADY_VOICE_ID: ${{ inputs.arkady_voice_id }}
+      HOMELANDER_VOICE_ID: ${{ inputs.homelander_voice_id }}
       REQUIRE_TTS: "1"
 
     steps:
