@@ -22,32 +22,32 @@ namespace ArkadyFilm.Editor
             CreateClip("Idle_Breathing", 2f, new[]
             {
                 Curve("Torso", "localPosition.y", new Keyframe(0,1.55f), new Keyframe(1,1.59f), new Keyframe(2,1.55f)),
-                Curve("Head", "localRotation.x", new Keyframe(0,0), new Keyframe(1,2), new Keyframe(2,0))
+                Curve("Head", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(1,2), new Keyframe(2,0))
             });
             CreateClip("Flying_Hero", 1.6f, new[]
             {
-                Curve("Torso", "localRotation.x", new Keyframe(0,0), new Keyframe(.8f,-12), new Keyframe(1.6f,0)),
-                Curve("UpperArm_L", "localRotation.z", new Keyframe(0,25), new Keyframe(.8f,38), new Keyframe(1.6f,25)),
-                Curve("UpperArm_R", "localRotation.z", new Keyframe(0,-25), new Keyframe(.8f,-38), new Keyframe(1.6f,-25))
+                Curve("Torso", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.8f,-12), new Keyframe(1.6f,0)),
+                Curve("UpperArm_L", "localEulerAnglesRaw.z", new Keyframe(0,25), new Keyframe(.8f,38), new Keyframe(1.6f,25)),
+                Curve("UpperArm_R", "localEulerAnglesRaw.z", new Keyframe(0,-25), new Keyframe(.8f,-38), new Keyframe(1.6f,-25))
             });
             CreateClip("Punch_Right", .8f, new[]
             {
-                Curve("Torso", "localRotation.y", new Keyframe(0,0), new Keyframe(.28f,-22), new Keyframe(.52f,24), new Keyframe(.8f,0)),
-                Curve("Right_Arm", "localRotation.x", new Keyframe(0,0), new Keyframe(.28f,-35), new Keyframe(.52f,72), new Keyframe(.8f,0)),
-                Curve("Left_Arm", "localRotation.x", new Keyframe(0,0), new Keyframe(.28f,12), new Keyframe(.52f,-8), new Keyframe(.8f,0))
+                Curve("Torso", "localEulerAnglesRaw.y", new Keyframe(0,0), new Keyframe(.28f,-22), new Keyframe(.52f,24), new Keyframe(.8f,0)),
+                Curve("Right_Arm", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.28f,-35), new Keyframe(.52f,72), new Keyframe(.8f,0)),
+                Curve("Left_Arm", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.28f,12), new Keyframe(.52f,-8), new Keyframe(.8f,0))
             });
             CreateClip("Impact_Recoil", 1f, new[]
             {
                 Curve("Torso", "localPosition.y", new Keyframe(0,1.55f), new Keyframe(.18f,1.38f), new Keyframe(.55f,1.58f), new Keyframe(1,1.55f)),
-                Curve("Torso", "localRotation.x", new Keyframe(0,0), new Keyframe(.18f,28), new Keyframe(.55f,-8), new Keyframe(1,0)),
-                Curve("Head", "localRotation.x", new Keyframe(0,0), new Keyframe(.18f,-18), new Keyframe(.55f,8), new Keyframe(1,0))
+                Curve("Torso", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.18f,28), new Keyframe(.55f,-8), new Keyframe(1,0)),
+                Curve("Head", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.18f,-18), new Keyframe(.55f,8), new Keyframe(1,0))
             });
             CreateClip("Run_Blocking", 1f, new[]
             {
-                Curve("Left_Arm", "localRotation.x", new Keyframe(0,-25), new Keyframe(.5f,25), new Keyframe(1,-25)),
-                Curve("Right_Arm", "localRotation.x", new Keyframe(0,25), new Keyframe(.5f,-25), new Keyframe(1,25)),
-                Curve("Thigh_L", "localRotation.x", new Keyframe(0,28), new Keyframe(.5f,-28), new Keyframe(1,28)),
-                Curve("Thigh_R", "localRotation.x", new Keyframe(0,-28), new Keyframe(.5f,28), new Keyframe(1,-28))
+                Curve("Left_Arm", "localEulerAnglesRaw.x", new Keyframe(0,-25), new Keyframe(.5f,25), new Keyframe(1,-25)),
+                Curve("Right_Arm", "localEulerAnglesRaw.x", new Keyframe(0,25), new Keyframe(.5f,-25), new Keyframe(1,25)),
+                Curve("Thigh_L", "localEulerAnglesRaw.x", new Keyframe(0,28), new Keyframe(.5f,-28), new Keyframe(1,28)),
+                Curve("Thigh_R", "localEulerAnglesRaw.x", new Keyframe(0,-28), new Keyframe(.5f,28), new Keyframe(1,-28))
             });
 
             AttachLegacyAnimations("Arkady_Proxy");
