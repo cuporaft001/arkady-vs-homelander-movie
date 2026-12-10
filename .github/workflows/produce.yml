@@ -12,12 +12,12 @@ on:
           - s3-pro
         default: s3-pro-free
       arkady_voice_id:
-        description: Fish Audio voice/model ID for Arkady (optional)
-        required: false
+        description: Fish Audio voice/model ID for Arkady
+        required: true
         type: string
       homelander_voice_id:
-        description: Fish Audio voice/model ID for Homelander (optional)
-        required: false
+        description: Fish Audio voice/model ID for Homelander
+        required: true
         type: string
 
 permissions:
@@ -61,11 +61,19 @@ jobs:
       - name: Validate Python scripts
         run: python -m compileall -q build
 
-      - name: Verify Fish Audio secret
+      - name: Verify Fish Audio credentials and voices
         shell: bash
         run: |
           if [[ -z "$FISH_API_KEY" ]]; then
             echo "::error::Missing repository secret FISH_API_KEY. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          if [[ -z "$ARKADY_VOICE_ID" || -z "$HOMELANDER_VOICE_ID" ]]; then
+            echo "::error::Both character voice IDs are required."
+            exit 1
+          fi
+          if [[ "$ARKADY_VOICE_ID" == "$HOMELANDER_VOICE_ID" ]]; then
+            echo "::error::Arkady and Homelander must use two different voice IDs."
             exit 1
           fi
 
