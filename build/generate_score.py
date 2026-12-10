@@ -46,8 +46,10 @@ def phase_data(progress: float):
         return "Появление Хоумлендера", [(50, 53, 57), (46, 50, 53), (48, 51, 55), (45, 48, 52)], 0.72, 0.72
     if progress < 0.45:
         return "Тема Аркадия", [(53, 57, 60), (48, 52, 55), (50, 53, 57), (55, 59, 62)], 0.78, 0.46
-    if progress < 0.76:
+    if progress < 0.64:
         return "Битва", [(50, 53, 57), (46, 50, 53), (48, 52, 55), (43, 47, 50)], 1.0, 1.0
+    if progress < 0.76:
+        return "Тема Солдатика", [(38, 41, 45), (40, 43, 47), (37, 40, 44), (35, 38, 42)], 0.96, 1.08
     if progress < 0.92:
         return "Красный сигнал", [(43, 47, 50), (45, 48, 52), (43, 47, 50), (38, 42, 45)], 0.82, 0.86
     return "Развязка", [(48, 52, 55), (53, 57, 60), (55, 59, 62), (48, 52, 55)], 0.62, 0.42
@@ -121,6 +123,7 @@ def sfx_events(total: float):
         (total * 0.31, "impact", 1.2),
         (total * 0.48, "laser", 1.4),
         (total * 0.67, "impact", 1.1),
+        (total * 0.70, "radiation_burst", 3.2),
         (total * 0.84, "train_horn", 2.4),
         (max(0.0, total - 2.6), "crossing_bell", 2.2),
     ]
@@ -141,6 +144,13 @@ def render_event(kind: str, local: np.ndarray, rng: np.random.Generator) -> np.n
         env = np.exp(-x * 2.5) * alive
         phase = 2 * np.pi * (280.0 * x + 0.5 * (900.0 / 1.1) * x * x)
         return (np.sin(phase) + 0.25 * np.sin(phase * 2.0)) * env * 0.10
+    if kind == "radiation_burst":
+        rise = np.clip(x / 0.75, 0.0, 1.0)
+        env = rise * np.exp(-x * 1.15) * alive
+        phase = 2 * np.pi * (42.0 * x + 62.0 * x * x)
+        pulse = np.sin(phase) + 0.42 * np.sin(phase * 2.03)
+        static = rng.standard_normal(len(local)) * np.exp(-x * 2.4)
+        return (pulse * 0.16 + static * 0.035) * env
     env = np.exp(-x * 13.0) * alive
     crack = rng.standard_normal(len(local)) * np.exp(-x * 35.0) * alive
     sub = np.sin(2 * np.pi * (58.0 - 18.0 * np.clip(x, 0.0, 1.0)) * x) * env
@@ -193,11 +203,12 @@ def main():
             {"range": "0–16%", "name": "Станция на закате", "mood": "тёплая тревожная атмосфера"},
             {"range": "16–31%", "name": "Появление Хоумлендера", "mood": "низкие струны и нарастающий гул"},
             {"range": "31–45%", "name": "Тема Аркадия", "mood": "героический медный мотив"},
-            {"range": "45–76%", "name": "Битва", "mood": "ритмический остинато и ударные"},
+            {"range": "45–64%", "name": "Битва", "mood": "ритмический остинато и ударные"},
+            {"range": "64–76%", "name": "Выброс Солдатика", "mood": "низкий военный пульс и радиоактивный гул"},
             {"range": "76–92%", "name": "Красный сигнал", "mood": "напряжение перед ловушкой"},
             {"range": "92–100%", "name": "Развязка", "mood": "светлая героическая кода"},
         ],
-        "sound_effects": ["railway crossing bell", "freight train horn", "laser charge", "cinematic impacts"],
+        "sound_effects": ["railway crossing bell", "freight train horn", "laser charge", "radiation burst", "cinematic impacts"],
     }
     (music_dir / "score_notes.json").write_text(
         json.dumps(notes, ensure_ascii=False, indent=2), encoding="utf-8"
