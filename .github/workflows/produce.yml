@@ -1,0 +1,114 @@
+name: Generate dialogue and animatic
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Fish Audio model
+        required: true
+        type: choice
+        options:
+          - s3-pro-free
+          - s3-pro
+        default: s3-pro-free
+      arkady_voice_id:
+        description: Fish Audio voice/model ID for Arkady
+        required: true
+        type: string
+        default: "34fee2fb5fd9464ba3c22c1c8b5f702d"
+      homelander_voice_id:
+        description: Fish Audio voice/model ID for Homelander
+        required: true
+        type: string
+        default: "10f399ed80e64739bb0e713416a66d6e"
+      witness_voice_id:
+        description: Fish Audio voice/model ID for Denis Orlov (Witness)
+        required: true
+        type: string
+        default: "0a690dbeb3984a9f88cd39353880775f"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fish-audio-production
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    name: Generate Russian dialogue, original score and animatic
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+      FISH_MODEL: ${{ inputs.model }}
+      ARKADY_VOICE_ID: ${{ inputs.arkady_voice_id }}
+      HOMELANDER_VOICE_ID: ${{ inputs.homelander_voice_id }}
+      WITNESS_VOICE_ID: ${{ inputs.witness_voice_id }}
+      REQUIRE_TTS: "1"
+
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: build/requirements.txt
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r build/requirements.txt
+
+      - name: Validate Python scripts
+        run: python -m compileall -q build
+
+      - name: Verify Fish Audio credentials and voices
+        shell: bash
+        run: |
+          if [[ -z "$FISH_API_KEY" ]]; then
+            echo "::error::Missing repository secret FISH_API_KEY. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          if [[ -z "$ARKADY_VOICE_ID" || -z "$HOMELANDER_VOICE_ID" || -z "$WITNESS_VOICE_ID" ]]; then
+            echo "::error::Voice IDs for Arkady, Homelander and Denis Orlov (Witness) are required."
+            exit 1
+          fi
+          if [[ "$ARKADY_VOICE_ID" == "$HOMELANDER_VOICE_ID" || "$ARKADY_VOICE_ID" == "$WITNESS_VOICE_ID" || "$HOMELANDER_VOICE_ID" == "$WITNESS_VOICE_ID" ]]; then
+            echo "::error::All three characters must use different voice IDs."
+            exit 1
+          fi
+
+      - name: Generate dialogue
+        run: python build/generate_audio.py
+
+      - name: Generate original score and sound design
+        run: python build/generate_score.py
+
+      - name: Render cinematic dialogue animatic
+        run: python build/render_animatic.py
+
+      - name: Upload production files
+        uses: actions/upload-artifact@v4
+        with:
+          name: arkady-vs-homelander-dialogue-animatic
+          path: |
+            out/animatic.mp4
+            out/dialogue.mp3
+            out/dialogue.wav
+            out/final_mix.mp3
+            out/final_mix.wav
+            out/manifest.json
+            out/audio/*.mp3
+            out/audio/*.wav
+            out/music/original_score.wav
+            out/music/score_notes.json
+            out/sfx/sound_design.wav
+          if-no-files-found: error
+          retention-days: 14
