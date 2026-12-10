@@ -13,6 +13,7 @@ namespace ArkadyFilm.Editor
         public static void BuildAll()
         {
             EnsureFolders();
+            FilmPrevisualizationBuilder.BuildStation();
             CreateMaterials();
             BuildStreet();
             BuildSky();
