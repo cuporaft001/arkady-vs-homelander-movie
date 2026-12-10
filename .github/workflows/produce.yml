@@ -21,8 +21,8 @@ on:
         required: true
         type: string
         default: "10f399ed80e64739bb0e713416a66d6e"
-      soldier_boy_voice_id:
-        description: Fish Audio voice/model ID for Soldier Boy
+      witness_voice_id:
+        description: Fish Audio voice/model ID for Denis Orlov (Witness)
         required: true
         type: string
 
@@ -43,7 +43,7 @@ jobs:
       FISH_MODEL: ${{ inputs.model }}
       ARKADY_VOICE_ID: ${{ inputs.arkady_voice_id }}
       HOMELANDER_VOICE_ID: ${{ inputs.homelander_voice_id }}
-      SOLDIER_BOY_VOICE_ID: ${{ inputs.soldier_boy_voice_id }}
+      WITNESS_VOICE_ID: ${{ inputs.witness_voice_id }}
       REQUIRE_TTS: "1"
 
     steps:
@@ -75,11 +75,11 @@ jobs:
             echo "::error::Missing repository secret FISH_API_KEY. Add it in Settings > Secrets and variables > Actions."
             exit 1
           fi
-          if [[ -z "$ARKADY_VOICE_ID" || -z "$HOMELANDER_VOICE_ID" || -z "$SOLDIER_BOY_VOICE_ID" ]]; then
-            echo "::error::Voice IDs for Arkady, Homelander and Soldier Boy are required."
+          if [[ -z "$ARKADY_VOICE_ID" || -z "$HOMELANDER_VOICE_ID" || -z "$WITNESS_VOICE_ID" ]]; then
+            echo "::error::Voice IDs for Arkady, Homelander and Denis Orlov (Witness) are required."
             exit 1
           fi
-          if [[ "$ARKADY_VOICE_ID" == "$HOMELANDER_VOICE_ID" || "$ARKADY_VOICE_ID" == "$SOLDIER_BOY_VOICE_ID" || "$HOMELANDER_VOICE_ID" == "$SOLDIER_BOY_VOICE_ID" ]]; then
+          if [[ "$ARKADY_VOICE_ID" == "$HOMELANDER_VOICE_ID" || "$ARKADY_VOICE_ID" == "$WITNESS_VOICE_ID" || "$HOMELANDER_VOICE_ID" == "$WITNESS_VOICE_ID" ]]; then
             echo "::error::All three characters must use different voice IDs."
             exit 1
           fi
