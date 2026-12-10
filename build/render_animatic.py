@@ -31,6 +31,12 @@ STYLE = {
         "accent": (220, 48, 52), "glow": (70, 105, 190),
         "motif": "СТРАХ НЕ РАВЕН УВАЖЕНИЮ",
     },
+    "SOLDIER_BOY": {
+        "name": "СОЛДАТИК",
+        "top": (20, 31, 25), "bottom": (58, 48, 33),
+        "accent": (191, 166, 105), "glow": (158, 177, 105),
+        "motif": "СТАРЫЕ СЧЁТЫ НЕ ЗАБЫВАЮТ",
+    },
 }
 
 
@@ -110,7 +116,7 @@ def make_background(speaker, index):
             (W//2, 174, W//2, 218),
             fill=(*st["accent"], 185), width=6
         )
-    else:
+    elif speaker == "HOMELANDER":
         d.line(
             (-40, 510, W+60, 260),
             fill=(*st["accent"], 80), width=12
@@ -118,6 +124,20 @@ def make_background(speaker, index):
         d.line(
             (-40, 532, W+60, 282),
             fill=(255, 80, 80, 38), width=36
+        )
+    else:
+        d.polygon(
+            [(W//2, 102), (W//2-82, 178), (W//2-65, 260),
+             (W//2+65, 260), (W//2+82, 178)],
+            outline=(*st["accent"], 190), width=8
+        )
+        d.regular_polygon(
+            (W//2, 185, 42), n_sides=5, rotation=0,
+            outline=(*st["accent"], 220), width=7
+        )
+        d.ellipse(
+            (W//2-105, 370, W//2+105, 580),
+            outline=(*st["glow"], 65), width=7
         )
 
     draw_railway(d, st["accent"])
@@ -142,8 +162,8 @@ def make_frame(item, path):
     d = ImageDraw.Draw(img, "RGBA")
 
     d.text(
-        (82, 300), "АРКАДИЙ ПАРОВОЗОВ  /  ПРОТИВ  /  ХОУМЛЕНДЕРА",
-        font=font(FONT_REG, 25), fill=(215, 220, 230, 190)
+        (82, 300), "АРКАДИЙ ПАРОВОЗОВ  /  ХОУМЛЕНДЕР  /  СОЛДАТИК",
+        font=font(FONT_REG, 22), fill=(215, 220, 230, 190)
     )
     d.text(
         (82, 390), st["name"], font=font(FONT_BOLD, 62),
