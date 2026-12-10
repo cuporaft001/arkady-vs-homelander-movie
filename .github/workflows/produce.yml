@@ -25,6 +25,7 @@ on:
         description: Fish Audio voice/model ID for Denis Orlov (Witness)
         required: true
         type: string
+        default: "0a690dbeb3984a9f88cd39353880775f"
 
 permissions:
   contents: read
