@@ -17,7 +17,7 @@ namespace ArkadyFilm.Editor
             RenderSettings.fogColor = new Color(0.20f, 0.23f, 0.28f);
             RenderSettings.fogDensity = 0.012f;
 
-            var ground = Cube("Platform_Ground", new Vector3(0, -0.35f, 0), new Vector3(34, 0.7f, 16), new Color(0.20f,0.21f,0.22f));
+            Cube("Platform_Ground", new Vector3(0, -0.35f, 0), new Vector3(34, 0.7f, 16), new Color(0.20f,0.21f,0.22f));
             Cube("Track_Bed", new Vector3(0,-0.18f,8), new Vector3(34,0.35f,5), new Color(0.12f,0.12f,0.13f));
             for (int i=-15;i<=15;i+=3) Cube("Rail_Sleeper",new Vector3(i,0.02f,8),new Vector3(0.22f,0.16f,4.6f),new Color(0.24f,0.16f,0.10f));
             Cube("Rail_Left",new Vector3(0,0.16f,6.5f),new Vector3(34,0.18f,0.18f),new Color(0.42f,0.44f,0.46f));
@@ -46,11 +46,20 @@ namespace ArkadyFilm.Editor
 
             var root = new GameObject("Film_Sequence");
             root.AddComponent<FilmSequenceController>();
-            var director = root.AddComponent<UnityEngine.Playables.PlayableDirector>();
+            root.AddComponent<UnityEngine.Playables.PlayableDirector>();
 
             EditorSceneManager.SaveScene(scene,"Assets/Film/Scenes/Station_Previs.unity");
             AssetDatabase.SaveAssets();
             Debug.Log("Station previsualization created. Replace blockout geometry with final character/environment assets before final rendering.");
+        }
+
+        private static void EnsureFolder(string parent, string child)
+        {
+            string path = parent + "/" + child;
+            if (!AssetDatabase.IsValidFolder(parent))
+                AssetDatabase.CreateFolder("Assets", "Film");
+            if (!AssetDatabase.IsValidFolder(path))
+                AssetDatabase.CreateFolder(parent, child);
         }
 
         private static GameObject Cube(string n,Vector3 p,Vector3 s,Color c)
