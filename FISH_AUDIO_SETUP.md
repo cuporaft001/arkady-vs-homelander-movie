@@ -18,20 +18,22 @@
 
 ## 2. Голоса персонажей
 
-При запуске workflow можно указать отдельные Fish Audio voice/model IDs:
+При запуске workflow обязательно укажите два разных Fish Audio voice/model IDs:
 
 - `arkady_voice_id` — голос Аркадия;
 - `homelander_voice_id` — голос Хоумлендера.
 
-Это ID голосовых моделей, не API-ключи. Если поле оставить пустым, Fish Audio использует голос по умолчанию. Для двух разных персонажей рекомендуется указать два разных ID.
+ID голоса — не API-ключ. Можно использовать свои модели или доступные модели голосов. Откройте выбранную голосовую модель на Fish Audio и скопируйте её Model ID. Не вставляйте API-ключ в поля Voice ID.
+
+Два ID должны отличаться. Если не передать voice ID, API будет использовать голос по умолчанию, поэтому оба персонажа могут получить один голос — workflow специально блокирует такой запуск.
 
 ## 3. Запуск
 
 1. Откройте вкладку **Actions**.
 2. Выберите **Generate dialogue and animatic**.
 3. Нажмите **Run workflow**.
-4. Выберите модель. По умолчанию используется `s3-pro-free`; доступность и стоимость зависят от аккаунта Fish Audio.
-5. Укажите IDs голосов, если они уже готовы.
+4. Выберите модель. По умолчанию используется `s3-pro-free`; официальный quickstart Fish Audio описывает её как ту же S3 Pro под fair-use ограничениями для тестов. Платная `s3-pro` может расходовать API-кредит.
+5. Укажите два разных Voice ID.
 6. Запустите workflow.
 
 После завершения откройте артефакт `arkady-vs-homelander-dialogue-animatic`. Он содержит MP4-аниматик, общую смешанную дорожку, чистую речь, оригинальную музыку, звуковые эффекты, манифест и отдельные реплики.
@@ -50,9 +52,11 @@
 pip install -r build/requirements.txt
 export FISH_API_KEY="..."
 export FISH_MODEL="s3-pro-free"
+export ARKADY_VOICE_ID="..."
+export HOMELANDER_VOICE_ID="..."
 python build/generate_audio.py
 python build/generate_score.py
 python build/render_animatic.py
 ```
 
-Переменные `ARKADY_VOICE_ID` и `HOMELANDER_VOICE_ID` необязательны. Для короткого теста музыки можно установить `SCORE_DURATION_SECONDS=30`.
+Для короткого теста музыки можно установить `SCORE_DURATION_SECONDS=30`.
