@@ -135,7 +135,12 @@ namespace ArkadyFilm.Editor
 
         private static GameObject Part(GameObject root,string name,Vector3 pos,Vector3 scale,Material mat)
         {
-            var o = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            PrimitiveType shape = PrimitiveType.Cube;
+            if (name == "Head") shape = PrimitiveType.Sphere;
+            else if (name == "Neck" || name.Contains("Arm") || name.Contains("Forearm") || name.Contains("Thigh"))
+                shape = PrimitiveType.Capsule;
+
+            var o = GameObject.CreatePrimitive(shape);
             o.name = name; o.transform.SetParent(root.transform,false);
             o.transform.localPosition = pos; o.transform.localScale = scale;
             o.GetComponent<Renderer>().sharedMaterial = mat;
