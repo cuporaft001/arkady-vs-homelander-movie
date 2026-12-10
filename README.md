@@ -6,6 +6,7 @@
 - [Утверждённые решения](02_decisions.md)
 - [Сценарий по актам](script/)
 - [Визуальные промпты](prompts/)
+- [Подбор реалистичных AI-видеомоделей](VIDEO_GENERATION_RESEARCH.md)
 - [Инструкция по генерации](GENERATION_GUIDE.md)
 - [Настройка Fish Audio, оригинальной музыки и GitHub Actions](FISH_AUDIO_SETUP.md)
 
