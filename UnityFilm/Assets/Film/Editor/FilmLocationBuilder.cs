@@ -18,6 +18,7 @@ namespace ArkadyFilm.Editor
             BuildSky();
             BuildIndustrial();
             BuildBridgeRailway();
+            FilmCharacterProxyBuilder.BuildAll();
             AssetDatabase.SaveAssets();
             Debug.Log("Four additional location blockouts created. Dynamic shadow lighting is enabled; replace primitives with final assets during art production.");
         }
