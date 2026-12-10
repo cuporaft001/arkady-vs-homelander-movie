@@ -35,7 +35,12 @@ namespace ArkadyFilm.Editor
 
             var key = new GameObject("Key_Light").AddComponent<Light>();
             key.type=LightType.Directional; key.intensity=1.25f; key.color=new Color(1f,0.78f,0.58f);
+            key.shadows=LightShadows.Soft; key.shadowStrength=0.9f;
+            key.shadowBias=0.045f; key.shadowNormalBias=0.35f;
             key.transform.rotation=Quaternion.Euler(38,-28,0);
+            QualitySettings.shadowDistance=120;
+            QualitySettings.shadowResolution=ShadowResolution.High;
+            QualitySettings.shadowCascades=4;
 
             var camera = new GameObject("Cinematic_Camera").AddComponent<Camera>();
             camera.transform.position=new Vector3(0,7,-19);
