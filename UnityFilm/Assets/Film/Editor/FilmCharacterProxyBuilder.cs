@@ -89,13 +89,13 @@ namespace ArkadyFilm.Editor
             var shirt = Mat("Denis Shirt",new Color(.42f,.45f,.48f));
             var skin = Mat("Denis Skin",new Color(.62f,.43f,.32f));
             var trousers = Mat("Denis Trousers",new Color(.08f,.09f,.11f));
-            Part(root,"Coat_Torso",new Vector3(0,1.45f,0),new Vector3(.65f,1.05f,.36f),coat);
+            Part(root,"Torso",new Vector3(0,1.45f,0),new Vector3(.65f,1.05f,.36f),coat);
             Part(root,"Shirt",new Vector3(0,1.62f,.19f),new Vector3(.27f,.65f,.05f),shirt);
             Part(root,"Head",new Vector3(0,2.35f,0),new Vector3(.4f,.48f,.38f),skin);
-            Part(root,"Arm_L",new Vector3(-.48f,1.45f,0),new Vector3(.22f,.9f,.25f),coat);
-            Part(root,"Arm_R",new Vector3(.48f,1.45f,0),new Vector3(.22f,.9f,.25f),coat);
-            Part(root,"Leg_L",new Vector3(-.19f,.48f,0),new Vector3(.27f,.9f,.3f),trousers);
-            Part(root,"Leg_R",new Vector3(.19f,.48f,0),new Vector3(.27f,.9f,.3f),trousers);
+            Part(root,"UpperArm_L",new Vector3(-.48f,1.45f,0),new Vector3(.22f,.9f,.25f),coat);
+            Part(root,"UpperArm_R",new Vector3(.48f,1.45f,0),new Vector3(.22f,.9f,.25f),coat);
+            Part(root,"Thigh_L",new Vector3(-.19f,.48f,0),new Vector3(.27f,.9f,.3f),trousers);
+            Part(root,"Thigh_R",new Vector3(.19f,.48f,0),new Vector3(.27f,.9f,.3f),trousers);
             Part(root,"Shoes",new Vector3(0,.08f,.06f),new Vector3(.55f,.16f,.4f),Mat("Denis Shoes",new Color(.035f,.035f,.04f)));
             Part(root,"Evidence_Bag",new Vector3(.56f,.95f,-.08f),new Vector3(.3f,.38f,.16f),Mat("Evidence Bag",new Color(.22f,.12f,.07f)));
             return root;
