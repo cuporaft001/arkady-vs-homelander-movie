@@ -10,6 +10,7 @@ namespace ArkadyFilm.Editor
         [MenuItem("Arkady Film/Build Station Previsualization")]
         public static void BuildStation()
         {
+            EnsureFolder("Assets/Film", "Scenes");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             RenderSettings.ambientLight = new Color(0.28f, 0.30f, 0.34f);
             RenderSettings.fog = true;
@@ -46,7 +47,6 @@ namespace ArkadyFilm.Editor
             var root = new GameObject("Film_Sequence");
             root.AddComponent<FilmSequenceController>();
             var director = root.AddComponent<UnityEngine.Playables.PlayableDirector>();
-            root.GetComponent<FilmSequenceController>().SendMessage("SetDirectorIfMissing",director,SendMessageOptions.DontRequireReceiver);
 
             EditorSceneManager.SaveScene(scene,"Assets/Film/Scenes/Station_Previs.unity");
             AssetDatabase.SaveAssets();
