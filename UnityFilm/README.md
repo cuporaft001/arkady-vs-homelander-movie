@@ -16,7 +16,7 @@ Unity production workspace for the 30-minute cinematic film. This is a film proj
 4. Choose **Arkady Film → Build All Location Blockouts** to generate the city street, stratosphere, industrial zone and bridge/railway finale scenes.
 5. Open the generated scenes in `Assets/Film/Scenes/`.
 
-The station command creates a greybox station set, rails, station building, signal, key light and cinematic camera. The all-locations command creates four additional greybox sets with reusable materials, camera/light rigs, atmospheric fog and directional shadow-casting lights (soft shadows, high shadow resolution and four cascades). These are first environment blockouts, not final film footage. The aerial cloud scene intentionally uses a broad atmospheric fill rather than hard ground shadows.
+The station command creates a greybox station set, rails, station building, signal, key light and cinematic camera. The all-locations command creates four additional greybox sets (city street, stratosphere, industrial zone and bridge/railway finale) with reusable materials, camera/light rigs, atmospheric fog and directional shadow-casting lights (soft shadows, high shadow resolution and four cascades). It also creates editable character proxy prefabs for Arkady, Homelander and Denis. These proxies are proportioned staging meshes with costume-color blocking and signature silhouette details; they are not final production models, facial rigs or animation-ready skeletons. The aerial cloud scene intentionally uses a broad atmospheric fill rather than hard ground shadows.
 
 ## Production milestones
 1. Station, street, aerial, industrial and bridge/railway blockouts.
@@ -29,4 +29,4 @@ The station command creates a greybox station set, rails, station building, sign
 Character reference designs from the production bible are canonical. Do not substitute generic character designs. Final models, rigs, facial animation and environment assets must be imported and reviewed before a final film render is claimed.
 
 ## Current limitations
-The repository does not yet contain finished 3D character models, rigs, motion capture, final environments or a complete 30-minute Timeline. The current scripts establish the Unity project and first procedural station previs only.
+The repository does not yet contain finished 3D character models, rigs, motion capture, final environments or a complete 30-minute Timeline. The current scripts establish the Unity project, five environment blockouts including the station, shadow-capable lighting, and three reusable character proxy prefabs. The project has not yet been opened or compiled in the Unity Editor in this environment, so editor generation and rendering still require validation inside Unity 2022.3.62f1.
