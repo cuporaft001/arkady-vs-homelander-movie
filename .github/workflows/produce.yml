@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   produce:
-    name: Generate Russian dialogue, original score and animatic
+    name: Generate Russian dialogue and animatic
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -88,27 +88,19 @@ jobs:
       - name: Generate dialogue
         run: python build/generate_audio.py
 
-      - name: Generate original score and sound design
-        run: python build/generate_score.py
-
       - name: Render cinematic dialogue animatic
         run: python build/render_animatic.py
 
       - name: Upload production files
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-vs-homelander-dialogue-animatic
+          name: arkady-vs-homelander-dialogue-animatic-no-music
           path: |
             out/animatic.mp4
             out/dialogue.mp3
             out/dialogue.wav
-            out/final_mix.mp3
-            out/final_mix.wav
             out/manifest.json
             out/audio/*.mp3
             out/audio/*.wav
-            out/music/original_score.wav
-            out/music/score_notes.json
-            out/sfx/sound_design.wav
           if-no-files-found: error
           retention-days: 14
