@@ -13,7 +13,7 @@
 
 ## ШОТЫ
 
-**1.1** Extreme wide shot of a small provincial Russian railway station at golden sunset, level crossing with blinking red lights, raised barrier, dust motes in light rays, long rails vanishing to the horizon, warm orange-grey grade, ambient peace.
+**1.1** Extreme wide shot of a small provincial Russian railway station at golden sunset, level crossing with blinking red lights, raised barrier, dust motes in light rays, long rails vanishing to the horizon. On a distant siding, a sealed old refrigerated freight car with unmarked doors and a thick cooling cable connected to a portable generator; it must remain a subtle background mystery with no visible logos or person inside. Warm orange-grey grade, ambient peace.
 
 **1.3** Close-up over the shoulder of a ten-year-old boy with a backpack drawing a train and a caped hero with chalk on asphalt, caption "Спасатель", warm light, shallow depth of field.
 
