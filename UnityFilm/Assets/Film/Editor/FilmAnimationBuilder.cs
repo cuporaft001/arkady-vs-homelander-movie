@@ -33,8 +33,8 @@ namespace ArkadyFilm.Editor
             CreateClip("Punch_Right", .8f, new[]
             {
                 Curve("Torso", "localEulerAnglesRaw.y", new Keyframe(0,0), new Keyframe(.28f,-22), new Keyframe(.52f,24), new Keyframe(.8f,0)),
-                Curve("Right_Arm", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.28f,-35), new Keyframe(.52f,72), new Keyframe(.8f,0)),
-                Curve("Left_Arm", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.28f,12), new Keyframe(.52f,-8), new Keyframe(.8f,0))
+                Curve("UpperArm_R", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.28f,-35), new Keyframe(.52f,72), new Keyframe(.8f,0)),
+                Curve("UpperArm_L", "localEulerAnglesRaw.x", new Keyframe(0,0), new Keyframe(.28f,12), new Keyframe(.52f,-8), new Keyframe(.8f,0))
             });
             CreateClip("Impact_Recoil", 1f, new[]
             {
@@ -44,8 +44,8 @@ namespace ArkadyFilm.Editor
             });
             CreateClip("Run_Blocking", 1f, new[]
             {
-                Curve("Left_Arm", "localEulerAnglesRaw.x", new Keyframe(0,-25), new Keyframe(.5f,25), new Keyframe(1,-25)),
-                Curve("Right_Arm", "localEulerAnglesRaw.x", new Keyframe(0,25), new Keyframe(.5f,-25), new Keyframe(1,25)),
+                Curve("UpperArm_L", "localEulerAnglesRaw.x", new Keyframe(0,-25), new Keyframe(.5f,25), new Keyframe(1,-25)),
+                Curve("UpperArm_R", "localEulerAnglesRaw.x", new Keyframe(0,25), new Keyframe(.5f,-25), new Keyframe(1,25)),
                 Curve("Thigh_L", "localEulerAnglesRaw.x", new Keyframe(0,28), new Keyframe(.5f,-28), new Keyframe(1,28)),
                 Curve("Thigh_R", "localEulerAnglesRaw.x", new Keyframe(0,-28), new Keyframe(.5f,28), new Keyframe(1,-28))
             });
@@ -59,6 +59,11 @@ namespace ArkadyFilm.Editor
 
         private static void CreateClip(string name, float length, EditorCurveBinding[] bindings)
         {
+            string assetPath = AnimFolder + "/" + name + ".anim";
+            var existing = AssetDatabase.LoadAssetAtPath<AnimationClip>(assetPath);
+            if (existing != null)
+                AssetDatabase.DeleteAsset(assetPath);
+
             var clip = new AnimationClip { name = name, legacy = true, frameRate = 30f };
             foreach (var binding in bindings)
             {
@@ -67,7 +72,7 @@ namespace ArkadyFilm.Editor
             }
             clip.wrapMode = name == "Idle_Breathing" || name == "Flying_Hero" || name == "Run_Blocking"
                 ? WrapMode.Loop : WrapMode.Once;
-            AssetDatabase.CreateAsset(clip, AnimFolder + "/" + name + ".anim");
+            AssetDatabase.CreateAsset(clip, assetPath);
         }
 
         private static System.Collections.Generic.Dictionary<string, Keyframe[]> CurveKeys =
@@ -83,17 +88,34 @@ namespace ArkadyFilm.Editor
         private static void AttachLegacyAnimations(string prefabName)
         {
             string path = "Assets/Film/Prefabs/" + prefabName + ".prefab";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (prefab == null)
+            {
+                Debug.LogError("Missing character prefab: " + path);
+                return;
+            }
+
             var root = PrefabUtility.LoadPrefabContents(path);
-            var animation = root.GetComponent<Animation>();
-            if (animation == null) animation = root.AddComponent<Animation>();
-            animation.AddClip(AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Idle_Breathing.anim"), "Idle_Breathing");
-            animation.AddClip(AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Flying_Hero.anim"), "Flying_Hero");
-            animation.AddClip(AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Punch_Right.anim"), "Punch_Right");
-            animation.AddClip(AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Impact_Recoil.anim"), "Impact_Recoil");
-            animation.AddClip(AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Run_Blocking.anim"), "Run_Blocking");
-            animation.clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Idle_Breathing.anim");
-            PrefabUtility.SaveAsPrefabAsset(root, path);
-            PrefabUtility.UnloadPrefabContents(root);
+            try
+            {
+                var animation = root.GetComponent<Animation>();
+                if (animation == null) animation = root.AddComponent<Animation>();
+
+                string[] names = { "Idle_Breathing", "Flying_Hero", "Punch_Right", "Impact_Recoil", "Run_Blocking" };
+                foreach (var clipName in names)
+                {
+                    animation.RemoveClip(clipName);
+                    var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/" + clipName + ".anim");
+                    if (clip != null) animation.AddClip(clip, clipName);
+                }
+
+                animation.clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(AnimFolder + "/Idle_Breathing.anim");
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
     }
 }
