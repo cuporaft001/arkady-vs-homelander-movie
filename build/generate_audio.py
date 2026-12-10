@@ -4,6 +4,7 @@
 Recognized line format:
     ARKADY [calm]: Dialogue text
     HOMELANDER [angry]: Dialogue text
+    SOLDIER_BOY [angry]: Dialogue text
 
 Required environment for production:
     FISH_API_KEY          Fish Audio API key (GitHub Actions secret)
@@ -13,6 +14,7 @@ Optional environment:
     FISH_MODEL            Defaults to s3-pro-free
     ARKADY_VOICE_ID       Fish Audio voice/model ID for Arkady
     HOMELANDER_VOICE_ID   Fish Audio voice/model ID for Homelander
+    SOLDIER_BOY_VOICE_ID  Fish Audio voice/model ID for Soldier Boy
 """
 import json
 import os
@@ -35,10 +37,11 @@ REQUIRE_TTS = os.getenv("REQUIRE_TTS", "0").strip().lower() in {"1", "true", "ye
 VOICES = {
     "ARKADY": os.getenv("ARKADY_VOICE_ID"),
     "HOMELANDER": os.getenv("HOMELANDER_VOICE_ID"),
+    "SOLDIER_BOY": os.getenv("SOLDIER_BOY_VOICE_ID"),
 }
 GAP = 0.4
 MAX_ATTEMPTS = 4
-LINE_RE = re.compile(r"^(ARKADY|HOMELANDER)\s*\[(\w+)\]\s*:\s*(.+)$")
+LINE_RE = re.compile(r"^(ARKADY|HOMELANDER|SOLDIER_BOY)\s*\[(\w+)\]\s*:\s*(.+)$")
 SESSION = requests.Session()
 
 
