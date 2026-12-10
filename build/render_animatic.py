@@ -131,8 +131,11 @@ def make_background(speaker, index):
              (W//2+65, 260), (W//2+82, 178)],
             outline=(*st["accent"], 190), width=8
         )
-        d.regular_polygon(
-            (W//2, 185, 42), n_sides=5, rotation=0,
+        d.polygon(
+            [(W//2, 151), (W//2+15, 174), (W//2+42, 180),
+             (W//2+22, 201), (W//2+28, 230), (W//2, 215),
+             (W//2-28, 230), (W//2-22, 201),
+             (W//2-42, 180), (W//2-15, 174)],
             outline=(*st["accent"], 220), width=7
         )
         d.ellipse(
