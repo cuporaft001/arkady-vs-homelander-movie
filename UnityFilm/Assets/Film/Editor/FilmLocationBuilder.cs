@@ -7,7 +7,7 @@ namespace ArkadyFilm.Editor
 {
     public static class FilmLocationBuilder
     {
-        private static Material concrete, asphalt, metal, glass, dark, warm, green, water, cloud, hazard;
+        private static Material concrete, asphalt, metal, glass, dark, warm, green, water, cloud, hazard, roadPaint;
 
         [MenuItem("Arkady Film/Build All Location Blockouts")]
         public static void BuildAll()
@@ -44,6 +44,7 @@ namespace ArkadyFilm.Editor
             water = Make("River", new Color(0.035f, 0.12f, 0.18f), 0.35f);
             cloud = Make("Cloud", new Color(0.72f, 0.79f, 0.86f));
             hazard = Make("Signal Red", new Color(0.8f, 0.025f, 0.015f), 0f, true);
+            roadPaint = Make("Road Paint", new Color(0.78f, 0.78f, 0.72f));
         }
 
         private static void BuildStreet()
@@ -58,7 +59,7 @@ namespace ArkadyFilm.Editor
                 Building("East_Block_" + i, new Vector3(i, 0, 20), new Vector3(10, RandomHeight(i + 3), 9), i % 2 == 0 ? warm : glass);
             }
             for (int i = -42; i <= 42; i += 8)
-                Cube("Road_Marking", new Vector3(i, 0.015f, 0), new Vector3(4, 0.025f, 0.22f), MakeTempWhite());
+                Cube("Road_Marking", new Vector3(i, 0.015f, 0), new Vector3(4, 0.025f, 0.22f), roadPaint);
             StreetLamp(new Vector3(-22, 0, -7)); StreetLamp(new Vector3(18, 0, 7));
             VehicleBlockout("Abandoned_Car_A", new Vector3(-7, 0, 3));
             VehicleBlockout("Abandoned_Car_B", new Vector3(13, 0, -3));
@@ -262,17 +263,19 @@ namespace ArkadyFilm.Editor
             return 18 + Mathf.Abs(seed * 17 % 29);
         }
 
-        private static Material MakeTempWhite()
-        {
-            return Make("Road_Paint", new Color(0.78f, 0.78f, 0.72f));
-        }
-
         private static Material Make(string name, Color color, float metallic = 0f, bool emission = false)
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null) shader = Shader.Find("Standard");
-            var mat = new Material(shader);
+            string assetPath = "Assets/Film/Materials/" + name.Replace(" ", "_") + ".mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(assetPath);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, assetPath);
+            }
             mat.name = name;
+            mat.shader = shader;
             mat.color = color;
             if (mat.HasProperty("_Metallic")) mat.SetFloat("_Metallic", metallic);
             if (emission && mat.HasProperty("_EmissionColor"))
@@ -280,7 +283,7 @@ namespace ArkadyFilm.Editor
                 mat.EnableKeyword("_EMISSION");
                 mat.SetColor("_EmissionColor", color * 2.2f);
             }
-            AssetDatabase.CreateAsset(mat, "Assets/Film/Materials/" + name.Replace(" ", "_") + ".mat");
+            EditorUtility.SetDirty(mat);
             return mat;
         }
     }
