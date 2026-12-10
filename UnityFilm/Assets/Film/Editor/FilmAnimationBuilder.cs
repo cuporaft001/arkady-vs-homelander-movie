@@ -27,8 +27,8 @@ namespace ArkadyFilm.Editor
             CreateClip("Flying_Hero", 1.6f, new[]
             {
                 Curve("Torso", "localRotation.x", new Keyframe(0,0), new Keyframe(.8f,-12), new Keyframe(1.6f,0)),
-                Curve("Left_Arm", "localRotation.z", new Keyframe(0,25), new Keyframe(.8f,38), new Keyframe(1.6f,25)),
-                Curve("Right_Arm", "localRotation.z", new Keyframe(0,-25), new Keyframe(.8f,-38), new Keyframe(1.6f,-25))
+                Curve("UpperArm_L", "localRotation.z", new Keyframe(0,25), new Keyframe(.8f,38), new Keyframe(1.6f,25)),
+                Curve("UpperArm_R", "localRotation.z", new Keyframe(0,-25), new Keyframe(.8f,-38), new Keyframe(1.6f,-25))
             });
             CreateClip("Punch_Right", .8f, new[]
             {
@@ -46,8 +46,8 @@ namespace ArkadyFilm.Editor
             {
                 Curve("Left_Arm", "localRotation.x", new Keyframe(0,-25), new Keyframe(.5f,25), new Keyframe(1,-25)),
                 Curve("Right_Arm", "localRotation.x", new Keyframe(0,25), new Keyframe(.5f,-25), new Keyframe(1,25)),
-                Curve("Left_Leg", "localRotation.x", new Keyframe(0,28), new Keyframe(.5f,-28), new Keyframe(1,28)),
-                Curve("Right_Leg", "localRotation.x", new Keyframe(0,-28), new Keyframe(.5f,28), new Keyframe(1,-28))
+                Curve("Thigh_L", "localRotation.x", new Keyframe(0,28), new Keyframe(.5f,-28), new Keyframe(1,28)),
+                Curve("Thigh_R", "localRotation.x", new Keyframe(0,-28), new Keyframe(.5f,28), new Keyframe(1,-28))
             });
 
             AttachLegacyAnimations("Arkady_Proxy");
@@ -62,7 +62,7 @@ namespace ArkadyFilm.Editor
             var clip = new AnimationClip { name = name, legacy = true, frameRate = 30f };
             foreach (var binding in bindings)
             {
-                var keys = CurveKeys[binding.propertyName];
+                var keys = CurveKeys[binding.path + "|" + binding.propertyName];
                 AnimationUtility.SetEditorCurve(clip, binding, new AnimationCurve(keys));
             }
             clip.wrapMode = name == "Idle_Breathing" || name == "Flying_Hero" || name == "Run_Blocking"
@@ -75,8 +75,9 @@ namespace ArkadyFilm.Editor
 
         private static EditorCurveBinding Curve(string path, string property, params Keyframe[] keys)
         {
-            CurveKeys[property] = keys;
-            return EditorCurveBinding.FloatCurve(path, typeof(Transform), property);
+            var binding = EditorCurveBinding.FloatCurve(path, typeof(Transform), property);
+            CurveKeys[path + "|" + property] = keys;
+            return binding;
         }
 
         private static void AttachLegacyAnimations(string prefabName)
