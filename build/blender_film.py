@@ -31,7 +31,7 @@ def parse_args():
     p.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     p.add_argument("--out", default="out/blender")
     p.add_argument("--mode", choices=("preview", "full", "segment"), default="preview")
-    p.add_argument("--preview-seconds", type=float, default=8.0)
+    p.add_argument("--preview-seconds", type=float, default=2.0)
     p.add_argument("--segment-start", type=float, default=0.0)
     p.add_argument("--segment-end", type=float, default=300.0)
     return p.parse_args(argv)
@@ -489,8 +489,8 @@ def main():
 
     runtime = 1800.0
     if args.mode == "preview":
-        start_seconds, end_seconds = 0.0, min(args.preview_seconds, 8.0)
-        width, height = 540, 960
+        start_seconds, end_seconds = 0.0, min(args.preview_seconds, 2.0)
+        width, height = 360, 640
         samples = 8
     elif args.mode == "segment":
         start_seconds, end_seconds = args.segment_start, args.segment_end
