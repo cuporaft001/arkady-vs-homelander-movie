@@ -25,7 +25,7 @@ permissions:
 
 concurrency:
   group: arkady-blender-film
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   render:
@@ -40,8 +40,9 @@ jobs:
 
       - name: Install Blender, FFmpeg and fonts
         run: |
-          sudo apt-get update
-          sudo apt-get install -y blender ffmpeg fonts-dejavu-core
+          export DEBIAN_FRONTEND=noninteractive
+          sudo -E apt-get update
+          sudo -E apt-get install -y --no-install-recommends blender ffmpeg fonts-dejavu-core
           blender --version
           ffmpeg -version | head -n 1
 
