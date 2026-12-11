@@ -83,50 +83,81 @@ jobs:
           mkdir -p out/blender
           if [[ "$MODE" == "preview" ]]; then
             blender --background --factory-startup --python-exit-code 1 --python build/blender_film.py -- \
-              --mode preview \
+              --mode preview --preview-seconds 2 \
               --manifest UnityFilm/Assets/Film/Data/FilmShotManifest.json \
               --out out/blender
           else
-            blender --background --factory-startup --python build/blender_film.py -- \
+            blender --background --factory-startup --python-exit-code 1 --python build/blender_film.py -- \
               --mode full \
               --manifest UnityFilm/Assets/Film/Data/FilmShotManifest.json \
               --out out/blender
           fi
 
-      - name: Assemble MP4 with dialogue and Russian subtitles
+      - name: Assemble MP4 and validate video, frames and audio
         run: |
+          set -euo pipefail
+          mkdir -p out/package
           if [[ "$MODE" == "preview" ]]; then
             DURATION=2
+            EXPECTED_FRAMES=48
             PRESET=veryfast
             CRF=22
             SIZE=360:640
             OUTPUT=Arkady_Film_Blender_Preview_2s.mp4
           else
             DURATION=1800
+            EXPECTED_FRAMES=43200
             PRESET=fast
             CRF=20
             SIZE=1080:1920
             OUTPUT=Arkady_vs_Homelander_Blender_30min.mp4
           fi
+
+          ACTUAL_FRAMES=$(find out/blender/frames -maxdepth 1 -type f -name 'frame_*.png' | wc -l)
+          echo "Expected frames: $EXPECTED_FRAMES; rendered frames: $ACTUAL_FRAMES"
+          test "$ACTUAL_FRAMES" -eq "$EXPECTED_FRAMES"
+          test -s out/blender/Arkady_vs_Homelander.blend
+
           ffmpeg -hide_banner -y \
             -framerate 24 -start_number 1 -i "out/blender/frames/frame_%04d.png" \
             -i out/audio/dialogue_mix_30min.mp3 \
             -t "$DURATION" -map 0:v:0 -map 1:a:0 \
             -vf "scale=$SIZE,subtitles=out/audio/subtitles.srt:fontsdir=/usr/share/fonts/truetype/dejavu" \
             -c:v libx264 -preset "$PRESET" -crf "$CRF" -pix_fmt yuv420p \
-            -c:a aac -b:a 192k -shortest -movflags +faststart "out/$OUTPUT"
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of json "out/$OUTPUT" > out/video_probe.json
-          cat out/video_probe.json
-          test -s "out/$OUTPUT"
+            -c:a aac -b:a 192k -movflags +faststart "out/package/$OUTPUT"
 
-      - name: Upload Blender project, MP4 and render evidence
+          VIDEO="out/package/$OUTPUT"
+          test -s "$VIDEO"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "$VIDEO" > out/package/video_probe.json
+          python3 - "$VIDEO" out/package/video_probe.json "$MODE" <<'PY'
+          import json, subprocess, sys
+          video, probe_path, mode = sys.argv[1:]
+          data = json.load(open(probe_path, encoding="utf-8"))
+          streams = data.get("streams", [])
+          v = next((s for s in streams if s.get("codec_type") == "video"), None)
+          a = next((s for s in streams if s.get("codec_type") == "audio"), None)
+          assert v and a, "MP4 must contain both video and audio streams"
+          expected = (360, 640, 2) if mode == "preview" else (1080, 1920, 1800)
+          assert (v["width"], v["height"]) == expected[:2], v
+          duration = float(data["format"]["duration"])
+          assert abs(duration - expected[2]) <= 0.15, duration
+          assert v["codec_name"] == "h264", v
+          assert a["codec_name"] == "aac", a
+          assert v["r_frame_rate"] == "24/1", v
+          print("MP4_VALIDATED", json.dumps({"duration":duration,"width":v["width"],"height":v["height"],"video":v["codec_name"],"audio":a["codec_name"]}))
+          PY
+
+          ffmpeg -hide_banner -y -i "$VIDEO" -vf "select='eq(n,0)+eq(n,12)+eq(n,24)+eq(n,36)',scale=360:-1,tile=2x2" -frames:v 1 out/package/preview_contact_sheet.jpg
+          cp out/blender/Arkady_vs_Homelander.blend out/package/
+          cp out/audio/subtitles.srt out/package/
+          cp out/package/video_probe.json out/video_probe.json
+          ls -lh out/package
+          test -s out/package/preview_contact_sheet.jpg
+
+      - name: Upload validated Blender project, MP4 and render evidence
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-blender-${{ github.event.inputs.mode || 'preview' }}
-          path: |
-            out/Arkady_vs_Homelander.blend
-            out/Arkady_Film_Blender_Preview_8s.mp4
-            out/Arkady_vs_Homelander_Blender_30min.mp4
-            out/video_probe.json
-          if-no-files-found: warn
+          name: arkady-blender-${{ github.event.inputs.mode || 'preview' }}-validated
+          path: out/package/*
+          if-no-files-found: error
           retention-days: 30
