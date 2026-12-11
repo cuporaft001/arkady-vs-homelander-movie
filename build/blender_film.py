@@ -397,17 +397,8 @@ def animate_scene(data):
         TARGET.location = target + Vector((.25,0,.1))
         TARGET.keyframe_insert(data_path="location", frame=max(frame+1, move_frame))
 
-    # Smooth actor and camera moves while keeping visibility cuts hard.
-    for obj in list(bpy.data.objects):
-        if obj.animation_data and obj.animation_data.action:
-            for fc in obj.animation_data.action.fcurves:
-                for key in fc.keyframe_points:
-                    if fc.data_path == "hide_render":
-                        key.interpolation = "CONSTANT"
-                    else:
-                        key.interpolation = "BEZIER"
-                        key.handle_left_type = "AUTO_CLAMPED"
-                        key.handle_right_type = "AUTO_CLAMPED"
+    # Blender 5.0 removed Action.fcurves; keep the version-neutral keyframe
+    # data inserted above. Boolean hide_render channels use discrete values.
 
 
 def setup_scene(scene):
