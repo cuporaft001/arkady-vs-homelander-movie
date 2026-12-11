@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Create sequential review subtitles from the dialogue manifest."""
+"""Generate Russian subtitles using the same cue times as Unity dialogue stems."""
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-manifest = json.loads((ROOT / "out" / "manifest.json").read_text(encoding="utf-8"))
+data = json.loads((ROOT / "out" / "manifest.json").read_text(encoding="utf-8"))
+lines = data["lines"]
 names = {
     "ARKADY": "АРКАДИЙ ПАРОВОЗОВ",
     "HOMELANDER": "ХОУМЛЕНДЕР",
@@ -21,14 +22,11 @@ def stamp(seconds):
 
 
 blocks = []
-for number, item in enumerate(manifest, 1):
-    start = item["start_seconds"]
-    end = item["end_seconds"]
-    speaker = names[item["speaker"]]
+for number, item in enumerate(lines, 1):
     blocks.append(
-        f"{number}\n{stamp(start)} --> {stamp(end)}\n"
-        f"{speaker}: {item['text']}\n"
+        f"{number}\n{stamp(item['start_seconds'])} --> {stamp(item['end_seconds'])}\n"
+        f"{names[item['speaker']]}: {item['text']}\n"
     )
 
 (ROOT / "out" / "subtitles.srt").write_text("\n".join(blocks), encoding="utf-8")
-print(f"Created subtitles for {len(blocks)} dialogue lines.")
+print(f"Created aligned Russian subtitles for {len(blocks)} lines.")
