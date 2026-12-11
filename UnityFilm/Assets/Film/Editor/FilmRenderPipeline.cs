@@ -70,7 +70,7 @@ namespace ArkadyFilm.Editor
             if (hasMusic) args += "-i " + Quote(musicPath) + " ";
             args += "-map 0:v:0 ";
             if (hasDialogue && hasMusic)
-                args += "-filter_complex \"[1:a]volume=0.28[score];[1:a][score]amix=inputs=2:duration=first:dropout_transition=2[aout]\" -map \"[aout]\" -c:a aac -b:a 256k -shortest ";
+                args += "-filter_complex \"[2:a]volume=0.28[score];[1:a][score]amix=inputs=2:duration=first:dropout_transition=2[aout]\" -map \"[aout]\" -c:a aac -b:a 256k -shortest ";
             else if (hasDialogue || hasMusic)
                 args += "-map 1:a:0 -c:a aac -b:a 256k -shortest ";
             else
