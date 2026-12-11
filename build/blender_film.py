@@ -222,7 +222,11 @@ def build_character(name):
     return root
 
 
-def stage_ground(col, material=M["asphalt"], size=(48, 34)):
+def stage_ground(col, material=None, size=(48, 34)):
+    # Resolve global material at call time; defaults are evaluated before main()
+    # initializes the Blender datablocks.
+    if material is None:
+        material = M["asphalt"]
     return cube("Stage_Ground", (0,0,-.12), (size[0],size[1],.12), material, col, bevel=.05)
 
 
