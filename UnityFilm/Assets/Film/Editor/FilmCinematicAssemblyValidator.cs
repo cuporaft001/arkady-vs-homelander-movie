@@ -21,13 +21,13 @@ namespace ArkadyFilm.Editor
                 Debug.LogError("[Assembly] Film_Assembly.unity not found. Build it first.");
                 return;
             }
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             int errors = 0;
             PlayableDirector director = UnityEngine.Object.FindObjectOfType<PlayableDirector>();
             TimelineAsset timeline = director == null ? null : director.playableAsset as TimelineAsset;
             if (timeline == null) { Debug.LogError("[Assembly] Master Timeline is not assigned."); errors++; }
             if (Camera.main == null) { Debug.LogError("[Assembly] Main camera missing."); errors++; }
-            var animators = UnityEngine.Object.FindObjectsOfType<Animator>();
+            var animators = Resources.FindObjectsOfTypeAll<Animator>().Where(a => a.gameObject.scene == scene).ToArray();
             foreach (var actor in new[] { "Arkady", "Homelander", "Denis" })
             {
                 var animator = animators.FirstOrDefault(a => a.gameObject.name == actor + "_ACTOR");
