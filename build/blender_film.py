@@ -327,7 +327,7 @@ def camera_setup(scene):
     constraint = CAMERA.constraints.new("TRACK_TO")
     constraint.target = TARGET
     constraint.track_axis = "TRACK_NEGATIVE_Z"
-    constraint.up_axis = "UP_Z"
+    constraint.up_axis = "UP_Y"  # Blender camera local Y is the world-up axis
     scene.camera = CAMERA
 
 
