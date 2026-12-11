@@ -5,6 +5,8 @@ using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
@@ -94,8 +96,10 @@ namespace ArkadyFilm.Editor
                 target = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
                 target.Create();
                 frame = new Texture2D(Width, Height, TextureFormat.RGBA32, false, true);
-                cam.targetTexture = target;
                 cam.aspect = (float)Width / Height;
+                var renderRequest = new UniversalRenderPipeline.SingleCameraRequest { destination = target };
+                if (!RenderPipeline.SupportsRenderRequest(cam, renderRequest))
+                    throw new InvalidOperationException("The active URP renderer does not support SingleCameraRequest.");
                 director.RebuildGraph();
 
                 int frameCount = seconds * Fps;
@@ -108,7 +112,7 @@ namespace ArkadyFilm.Editor
                 {
                     director.time = i / (double)Fps;
                     director.Evaluate();
-                    cam.Render();
+                    RenderPipeline.SubmitRenderRequest(cam, renderRequest);
                     RenderTexture.active = target;
                     frame.ReadPixels(new Rect(0, 0, Width, Height), 0, 0, false);
                     frame.Apply(false, false);
