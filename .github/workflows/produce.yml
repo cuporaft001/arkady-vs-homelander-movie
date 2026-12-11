@@ -1,9 +1,6 @@
 name: Generate Russian dialogue package (no music)
 
 on:
-  push:
-    branches:
-      - production/30min-film-v1
   workflow_dispatch:
     inputs:
       model:
