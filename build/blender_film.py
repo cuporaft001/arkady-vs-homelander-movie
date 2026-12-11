@@ -352,12 +352,10 @@ def animate_scene(data, start_seconds=0.0, end_seconds=1800.0):
     if not selected_shots:
         raise ValueError("No shots overlap the requested render interval.")
     print("BLENDER_SELECTED_SHOTS=" + ",".join(shot["id"] for shot in selected_shots), flush=True)
-    all_set_objects = {}
     for shot in selected_shots:
         key = shot["scene"]
         if key not in COLLECTIONS:
             COLLECTIONS[key] = build_stage(key)
-        all_set_objects[key] = list(COLLECTIONS[key].all_objects)
 
     actor_names = sorted({name for shot in selected_shots for name in shot.get("characters", []) if name in ("Arkady", "Homelander", "Denis")})
     for name in actor_names:
@@ -395,7 +393,7 @@ def animate_scene(data, start_seconds=0.0, end_seconds=1800.0):
                 root.rotation_euler.z = 0 if name != "Homelander" else math.radians(-12)
                 root.keyframe_insert(data_path="rotation_euler", frame=frame)
                 root.rotation_euler.z += math.radians(7)
-                root.keyframe_insert(data_path="rotation_euler", frame=max(frame+1, frame_at(shot["endSeconds"])-1))
+                root.keyframe_insert(data_path="rotation_euler", frame=max(frame+1, frame_at(shot_end)-1))
 
         target, cam_start, cam_end = shot_camera_points(shot, int(shot["id"]))
         CAMERA.location = cam_start
