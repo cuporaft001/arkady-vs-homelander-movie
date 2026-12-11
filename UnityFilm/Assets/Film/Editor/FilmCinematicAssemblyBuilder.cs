@@ -97,13 +97,13 @@ namespace ArkadyFilm.Editor
                 {
                     if (!Has(shot.characters, actor)) continue;
                     Activate(actorVisibility[actor], shot.startSeconds, shot.endSeconds);
-                    AnimationClip motion = ActorClip(shot, actor);
+                    AnimationClip motion = ActorClip(shot, actor, ParseShotId(shot.id));
                     string path = AnimPath + "/Shot_" + shot.id + "_" + actor + ".anim";
                     SaveClip(motion, path);
                     AddAnimation(actorTracks[actor], motion, shot.startSeconds, shot.endSeconds);
                 }
 
-                AnimationClip cameraMotion = CameraClip(shot);
+                AnimationClip cameraMotion = CameraClip(shot, ParseShotId(shot.id));
                 SaveClip(cameraMotion, AnimPath + "/Shot_" + shot.id + "_Camera.anim");
                 AddAnimation(cameraTrack, cameraMotion, shot.startSeconds, shot.endSeconds);
             }
@@ -276,7 +276,7 @@ namespace ArkadyFilm.Editor
             return root;
         }
 
-        static AnimationClip ActorClip(Shot shot, string actor)
+        static AnimationClip ActorClip(Shot shot, string actor, int shotIndex)
         {
             float d = shot.endSeconds - shot.startSeconds;
             Vector3 from = BasePos(actor), to = from;
@@ -301,7 +301,7 @@ namespace ArkadyFilm.Editor
             }
             else if (actor == "Denis")
             {
-                from = new Vector3(-1 + (shot.id.GetHashCode() & 1), 0, -4);
+                from = new Vector3(-1 + (shotIndex & 1), 0, -4);
                 to = from + new Vector3(1.1f, 0, .5f);
             }
 
@@ -310,17 +310,17 @@ namespace ArkadyFilm.Editor
             Quaternion q0 = actor == "Homelander" ? Quaternion.Euler(0, -25, 0) : Quaternion.identity;
             Quaternion q1 = actor == "Homelander" ? Quaternion.Euler(0, -8, 0) : Quaternion.Euler(0, 8, 0);
             QuaternionCurves(clip, "", q0, q1, d);
-            FloatCurve(clip, "UpperArm_L", "localEulerAnglesRaw.z", 0, (shot.id.GetHashCode() & 1) == 0 ? 26 : -18, d);
+            FloatCurve(clip, "UpperArm_L", "localEulerAnglesRaw.z", 0, (shotIndex & 1) == 0 ? 26 : -18, d);
             FloatCurve(clip, "UpperArm_R", "localEulerAnglesRaw.z", 0, 12, d);
             FloatCurve(clip, "Head", "localEulerAnglesRaw.y", -5, 5, d);
             return clip;
         }
 
-        static AnimationClip CameraClip(Shot shot)
+        static AnimationClip CameraClip(Shot shot, int shotIndex)
         {
             float d = shot.endSeconds - shot.startSeconds;
             Vector3 target = CameraTarget(shot);
-            int style = Math.Abs(shot.id.GetHashCode()) % 5;
+            int style = Mathf.Abs(shotIndex) % 5;
             Vector3 offset = style == 0 ? new Vector3(0, 7.5f, -19) :
                              style == 1 ? new Vector3(5.5f, 3.1f, -9) :
                              style == 2 ? new Vector3(-6, 3.8f, -10) :
@@ -348,6 +348,8 @@ namespace ArkadyFilm.Editor
             if (d) return new Vector3(0, 1.8f, -4);
             return Vector3.up * 2;
         }
+
+        static int ParseShotId(string id) { int value; return int.TryParse(id, out value) ? value : 0; }
 
         static Vector3 BasePos(string a)
         {
