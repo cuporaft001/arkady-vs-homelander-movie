@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -79,6 +80,7 @@ namespace ArkadyFilm.Editor
             };
 
             Process process = null;
+            var ffmpegError = new StringBuilder();
             RenderTexture target = null;
             Texture2D frame = null;
             RenderTexture previous = RenderTexture.active;
@@ -86,6 +88,8 @@ namespace ArkadyFilm.Editor
             {
                 process = Process.Start(startInfo);
                 if (process == null) throw new InvalidOperationException("FFmpeg did not start. Install FFmpeg or set FFMPEG_PATH.");
+                process.ErrorDataReceived += (sender, eventArgs) => { if (!string.IsNullOrEmpty(eventArgs.Data)) ffmpegError.AppendLine(eventArgs.Data); };
+                process.BeginErrorReadLine();
 
                 target = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
                 target.Create();
@@ -116,27 +120,16 @@ namespace ArkadyFilm.Editor
                     stdin.Write(flipped, 0, flipped.Length);
 
                     if (i % Fps == 0)
-                    {
-                        float progress = (float)i / frameCount;
-                        if (!EditorUtility.DisplayCancelableProgressBar("Rendering " + fileName,
-                            "Frame " + i + " / " + frameCount, progress))
-                            continue;
-                    }
-                    else if (EditorUtility.DisplayCancelableProgressBar("Rendering " + fileName,
-                        "Frame " + i + " / " + frameCount", (float)i / frameCount))
-                    {
-                        // Cancellation is handled after the current frame to keep the video stream valid.
-                    }
+                        EditorUtility.DisplayProgressBar("Rendering " + fileName,
+                            "Frame " + i + " / " + frameCount, (float)i / frameCount);
                 }
 
                 stdin.Flush();
                 process.StandardInput.Close();
                 process.WaitForExit();
+                process.WaitForExit();
                 if (process.ExitCode != 0)
-                {
-                    string error = process.StandardError.ReadToEnd();
-                    throw new InvalidOperationException("FFmpeg failed (" + process.ExitCode + "): " + error);
-                }
+                    throw new InvalidOperationException("FFmpeg failed (" + process.ExitCode + "): " + ffmpegError);
                 AssetDatabase.Refresh();
                 Debug.Log("[Film Render] Completed " + seconds + "s MP4: " + outputPath +
                           (hasDialogue ? " (aligned dialogue mix included)" : " (video only; dialogue mix not found)"));
