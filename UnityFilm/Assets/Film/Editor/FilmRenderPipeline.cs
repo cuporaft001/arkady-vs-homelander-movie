@@ -20,6 +20,7 @@ namespace ArkadyFilm.Editor
     {
         const string ScenePath = "Assets/Film/Scenes/Film_Assembly.unity";
         const string DialogueMixPath = "Assets/Film/Audio/dialogue_mix_30min.mp3";
+        const string MusicMixPath = "Assets/Film/Audio/music_mix_30min.mp3";
         const int Width = 1080;
         const int Height = 1920;
         const int Fps = 24;
@@ -57,16 +58,23 @@ namespace ArkadyFilm.Editor
             string outputDir = Path.GetFullPath("FilmRenders");
             Directory.CreateDirectory(outputDir);
             string outputPath = Path.Combine(outputDir, fileName);
-            string audioPath = Path.GetFullPath(DialogueMixPath);
-            bool hasDialogue = File.Exists(audioPath);
+            string dialoguePath = Path.GetFullPath(DialogueMixPath);
+            string musicPath = Path.GetFullPath(MusicMixPath);
+            bool hasDialogue = File.Exists(dialoguePath);
+            bool hasMusic = File.Exists(musicPath);
 
             string args = "-hide_banner -loglevel error -nostats -y " +
                 "-f rawvideo -pixel_format rgba -video_size " + Width + "x" + Height +
                 " -framerate " + Fps + " -i - ";
-            if (hasDialogue) args += "-i " + Quote(audioPath) + " ";
+            if (hasDialogue) args += "-i " + Quote(dialoguePath) + " ";
+            if (hasMusic) args += "-i " + Quote(musicPath) + " ";
             args += "-map 0:v:0 ";
-            if (hasDialogue) args += "-map 1:a:0 -c:a aac -b:a 256k -shortest ";
-            else args += "-an ";
+            if (hasDialogue && hasMusic)
+                args += "-filter_complex \"[1:a]volume=0.28[score];[1:a][score]amix=inputs=2:duration=first:dropout_transition=2[aout]\" -map \"[aout]\" -c:a aac -b:a 256k -shortest ";
+            else if (hasDialogue || hasMusic)
+                args += "-map 1:a:0 -c:a aac -b:a 256k -shortest ";
+            else
+                args += "-an ";
             args += "-t " + seconds + " -c:v libx264 -preset " + (preview ? "ultrafast" : "medium") +
                 " -crf " + (preview ? "22" : "18") +
                 " -pix_fmt yuv420p -movflags +faststart " + Quote(outputPath);
@@ -136,7 +144,7 @@ namespace ArkadyFilm.Editor
                     throw new InvalidOperationException("FFmpeg failed (" + process.ExitCode + "): " + ffmpegError);
                 AssetDatabase.Refresh();
                 Debug.Log("[Film Render] Completed " + seconds + "s MP4: " + outputPath +
-                          (hasDialogue ? " (aligned dialogue mix included)" : " (video only; dialogue mix not found)"));
+                          (hasDialogue ? " (dialogue mix included)" : "") + (hasMusic ? " (music mix included)" : "") + (!hasDialogue && !hasMusic ? " (video only; audio mixes not found)" : ""));
             }
             finally
             {
