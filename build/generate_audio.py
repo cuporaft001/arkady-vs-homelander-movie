@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Парсит реплики из script/*.md, озвучивает через Fish Audio, склеивает через FFmpeg.
+"""Generate Russian dialogue from the screenplay using Fish Audio.
 
-Формат реплики:  ARKADY [calm]: текст
-Без FISH_API_KEY (или при ошибке API) подставляется тишина нужной длины,
-чтобы аниматик всё равно собирался.
+Recognized lines:
+  ARKADY [calm]: ...
+  HOMELANDER [angry]: ...
+  WITNESS [nervous]: ...
 
-Переменные окружения:
-  FISH_API_KEY        секрет (GitHub Secrets)
-  FISH_MODEL          по умолчанию s3-pro-free
-  ARKADY_VOICE_ID     reference_id голоса Fish Audio (необязательно)
-  HOMELANDER_VOICE_ID reference_id голоса Fish Audio (необязательно)
+When REQUIRE_TTS=1, missing credentials, voice IDs or failed TTS requests stop
+the build. No silent placeholders are accepted in a production render.
 """
 import json
 import os
@@ -17,6 +15,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 
 import requests
 
@@ -26,90 +25,154 @@ OUT = ROOT / "out"
 AUDIO = OUT / "audio"
 API_URL = "https://api.fish.audio/v1/tts"
 MODEL = os.getenv("FISH_MODEL", "s3-pro-free")
-KEY = os.getenv("FISH_API_KEY")
+KEY = os.getenv("FISH_API_KEY") or os.getenv("FISH_AUDIO_API_KEY")
+REQUIRE_TTS = os.getenv("REQUIRE_TTS", "0").strip().lower() in {"1", "true", "yes"}
+GAP_SECONDS = 0.45
+MAX_ATTEMPTS = 4
 VOICES = {
-    "ARKADY": os.getenv("ARKADY_VOICE_ID"),
-    "HOMELANDER": os.getenv("HOMELANDER_VOICE_ID"),
+    "ARKADY": os.getenv("ARKADY_VOICE_ID", "34fee2fb5fd9464ba3c22c1c8b5f702d"),
+    "HOMELANDER": os.getenv("HOMELANDER_VOICE_ID", "10f399ed80e64739bb0e713416a66d6e"),
+    "WITNESS": os.getenv("WITNESS_VOICE_ID", "0a690dbeb3984a9f88cd39353880775f"),
 }
-GAP = 0.4  # секунд тишины между репликами
-LINE_RE = re.compile(r"^(ARKADY|HOMELANDER)\s*\[(\w+)\]\s*:\s*(.+)$")
+LINE_RE = re.compile(r"^(ARKADY|HOMELANDER|WITNESS)\s*\[(\w+)\]\s*:\s*(.+)$")
+SESSION = requests.Session()
 
 
-def run(cmd):
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def run(command):
+    subprocess.run(command, check=True)
 
 
-def duration(path):
-    out = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=nw=1:nk=1", str(path)]
-    )
-    return float(out.strip())
+def probe_duration(path):
+    value = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=nw=1:nk=1", str(path)
+    ], text=True).strip()
+    return float(value)
 
 
 def parse_lines():
-    lines = []
-    for f in sorted(SCRIPT_DIR.glob("*.md")):
-        for raw in f.read_text(encoding="utf-8").splitlines():
-            m = LINE_RE.match(raw.strip())
-            if m:
-                lines.append({"scene": f.stem, "speaker": m[1], "emotion": m[2], "text": m[3].strip()})
-    return lines
+    result = []
+    for script_file in sorted(SCRIPT_DIR.glob("*.md")):
+        for line_number, raw in enumerate(script_file.read_text(encoding="utf-8").splitlines(), 1):
+            match = LINE_RE.match(raw.strip())
+            if not match:
+                continue
+            result.append({
+                "scene": script_file.stem,
+                "source_line": line_number,
+                "speaker": match.group(1),
+                "emotion": match.group(2),
+                "text": match.group(3).strip(),
+            })
+    return result
 
 
-def silent(path, seconds):
-    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
-         "-t", f"{seconds:.2f}", str(path)])
+def synthesize(line, target):
+    payload = {
+        "text": f"[{line['emotion']}] {line['text']}",
+        "format": "mp3",
+        "reference_id": VOICES[line["speaker"]],
+    }
+    headers = {
+        "Authorization": f"Bearer {KEY}",
+        "Content-Type": "application/json",
+        "model": MODEL,
+    }
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            response = SESSION.post(API_URL, headers=headers, json=payload, timeout=(20, 180))
+        except requests.RequestException as exc:
+            if attempt == MAX_ATTEMPTS:
+                raise RuntimeError(f"Network error on {line['speaker']} line: {exc}") from exc
+            time.sleep(min(2 ** attempt, 20))
+            continue
 
+        if response.status_code == 200:
+            content_type = response.headers.get("Content-Type", "").lower()
+            if not response.content or "json" in content_type:
+                raise RuntimeError("Fish Audio returned an empty or non-audio response.")
+            target.write_bytes(response.content)
+            return
 
-def tts(line, dest_mp3):
-    payload = {"text": f"[{line['emotion']}] {line['text']}", "format": "mp3"}
-    voice = VOICES.get(line["speaker"])
-    if voice:
-        payload["reference_id"] = voice
-    headers = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "model": MODEL}
-    r = requests.post(API_URL, headers=headers, json=payload, timeout=180)
-    if r.status_code != 200:
-        print(f"  ! Fish API {r.status_code}: {r.text[:200]}", file=sys.stderr)
-        return False
-    dest_mp3.write_bytes(r.content)
-    return True
+        retryable = response.status_code in {408, 425, 429, 500, 502, 503, 504}
+        if retryable and attempt < MAX_ATTEMPTS:
+            retry_after = response.headers.get("Retry-After")
+            try:
+                delay = min(max(int(retry_after), 1), 30) if retry_after else min(2 ** attempt, 20)
+            except ValueError:
+                delay = min(2 ** attempt, 20)
+            time.sleep(delay)
+            continue
+        detail = response.text[:300].replace("\\n", " ")
+        raise RuntimeError(f"Fish Audio HTTP {response.status_code}: {detail}")
+    raise RuntimeError("Fish Audio retries exhausted.")
 
 
 def main():
     lines = parse_lines()
     if not lines:
-        sys.exit("Не найдено ни одной реплики в script/*.md")
-    AUDIO.mkdir(parents=True, exist_ok=True)
+        raise SystemExit("No tagged dialogue lines found in script/*.md")
+
+    used_speakers = sorted({line["speaker"] for line in lines})
+    if REQUIRE_TTS and not KEY:
+        raise SystemExit("FISH_API_KEY is missing. Add a valid key under GitHub Actions secrets.")
+    if REQUIRE_TTS:
+        missing = [speaker for speaker in used_speakers if not VOICES.get(speaker)]
+        if missing:
+            raise SystemExit("Missing voice IDs for: " + ", ".join(missing))
+
     if not KEY:
-        print("FISH_API_KEY не задан: используется тишина вместо озвучки.")
+        raise SystemExit("FISH_API_KEY is not set; refusing to create fake silent voice tracks.")
 
-    gap_wav = AUDIO / "gap.wav"
-    silent(gap_wav, GAP)
-    manifest, concat = [], []
-    for i, line in enumerate(lines, 1):
-        base = f"{i:04d}_{line['speaker']}"
-        wav = AUDIO / f"{base}.wav"
-        ok = False
-        if KEY:
-            mp3 = AUDIO / f"{base}.mp3"
-            print(f"[{i}/{len(lines)}] {line['speaker']} [{line['emotion']}]")
-            if tts(line, mp3):
-                run(["ffmpeg", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", str(wav)])
-                ok = True
-        if not ok:
-            silent(wav, max(1.5, len(line["text"]) / 14))
-        line.update({"index": i, "file": wav.name, "duration": round(duration(wav), 3), "voiced": ok})
+    AUDIO.mkdir(parents=True, exist_ok=True)
+    (OUT / "stems").mkdir(parents=True, exist_ok=True)
+    manifest = []
+    concat_entries = []
+    cursor = 0.0
+
+    for index, line in enumerate(lines, 1):
+        stem = f"{index:04d}_{line['speaker']}"
+        mp3_path = AUDIO / f"{stem}.mp3"
+        wav_path = AUDIO / f"{stem}.wav"
+        print(f"[{index}/{len(lines)}] {line['speaker']} [{line['emotion']}] {line['text'][:72]}")
+        synthesize(line, mp3_path)
+        run([
+            "ffmpeg", "-y", "-i", str(mp3_path), "-ar", "44100", "-ac", "1",
+            "-c:a", "pcm_s16le", str(wav_path)
+        ])
+        seconds = probe_duration(wav_path)
+        line.update({
+            "index": index,
+            "mp3": mp3_path.name,
+            "wav": wav_path.name,
+            "duration": round(seconds, 3),
+            "start_seconds": round(cursor, 3),
+            "end_seconds": round(cursor + seconds, 3),
+            "voiced": True,
+        })
         manifest.append(line)
-        concat += [wav.name, gap_wav.name]
+        concat_entries.append(wav_path.name)
+        cursor += seconds + GAP_SECONDS
 
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    lst = AUDIO / "concat.txt"
-    lst.write_text("".join(f"file '{n}'\n" for n in concat), encoding="utf-8")
+    (OUT / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    concat_file = AUDIO / "concat.txt"
+    concat_file.write_text(
+        "".join(f"file '{name}'\n" for name in concat_entries), encoding="utf-8"
+    )
     dialogue_wav = OUT / "dialogue.wav"
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(dialogue_wav)])
-    run(["ffmpeg", "-y", "-i", str(dialogue_wav), "-codec:a", "libmp3lame", "-q:a", "3", str(OUT / "dialogue.mp3")])
-    print(f"Готово: {len(manifest)} реплик, out/dialogue.mp3")
+    run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+        "-c:a", "pcm_s16le", str(dialogue_wav)
+    ])
+    run([
+        "ffmpeg", "-y", "-i", str(dialogue_wav), "-codec:a", "libmp3lame",
+        "-q:a", "3", str(OUT / "dialogue.mp3")
+    ])
+
+    print(f"Generated {len(manifest)} spoken lines for {len(used_speakers)} characters.")
+    print("Music: intentionally absent. Dialogue timing is in out/manifest.json.")
 
 
 if __name__ == "__main__":
