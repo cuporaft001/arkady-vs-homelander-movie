@@ -37,7 +37,7 @@ namespace ArkadyFilm.Editor
             Folder("Assets", "Film"); Folder("Assets/Film", "Scenes");
             Folder("Assets/Film", "Timelines"); Folder("Assets/Film", "Animation");
             Folder("Assets/Film/Animation", "Generated"); Folder("Assets/Film", "Materials");
-            Folder("Assets/Film/Materials", "Assembly");
+            Folder("Assets/Film/Materials", "Assembly"); Folder("Assets/Film", "Avatars");
             PrepareMaterials();
             EnsureProxies();
 
@@ -76,6 +76,7 @@ namespace ArkadyFilm.Editor
 
             GameObject cameraRig = new GameObject("MASTER_CAMERA_RIG");
             Animator cameraAnimator = cameraRig.AddComponent<Animator>();
+            cameraAnimator.avatar = BuildOrLoadGenericAvatar(cameraRig, "Assets/Film/Avatars/Camera_Rig_Avatar.asset");
             GameObject cameraObject = new GameObject("Main_Cinematic_Camera");
             cameraObject.transform.SetParent(cameraRig.transform, false);
             Camera camera = cameraObject.AddComponent<Camera>();
@@ -178,7 +179,21 @@ namespace ArkadyFilm.Editor
             Animator animator = go.GetComponent<Animator>();
             if (animator == null) animator = go.AddComponent<Animator>();
             animator.applyRootMotion = false;
+            animator.avatar = BuildOrLoadGenericAvatar(go, "Assets/Film/Avatars/" + name + "_Proxy_Avatar.asset");
             actors.Add(name, go);
+        }
+
+        static Avatar BuildOrLoadGenericAvatar(GameObject root, string path)
+        {
+            Avatar avatar = AssetDatabase.LoadAssetAtPath<Avatar>(path);
+            if (avatar != null && avatar.isValid) return avatar;
+            if (avatar != null) AssetDatabase.DeleteAsset(path);
+            avatar = AvatarBuilder.BuildGenericAvatar(root, "");
+            if (avatar == null || !avatar.isValid)
+                throw new InvalidOperationException("Could not build a Generic Avatar for " + root.name);
+            avatar.name = Path.GetFileNameWithoutExtension(path);
+            AssetDatabase.CreateAsset(avatar, path);
+            return avatar;
         }
 
         static Dictionary<string, GameObject> BuildSets(Shot[] shots)
