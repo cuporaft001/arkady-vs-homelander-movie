@@ -42,7 +42,7 @@ jobs:
         run: |
           export DEBIAN_FRONTEND=noninteractive
           sudo -E apt-get update
-          sudo -E apt-get install -y --no-install-recommends blender ffmpeg fonts-dejavu-core
+          sudo -E apt-get install -y --no-install-recommends blender ffmpeg fonts-dejavu-core libegl1 libgl1-mesa-dri libgbm1 libglx-mesa0
           blender --version
           ffmpeg -version | head -n 1
 
@@ -76,6 +76,9 @@ jobs:
           test -s out/audio/subtitles.srt
 
       - name: Build animated 3D film scene and render frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          EGL_PLATFORM: "surfaceless"
         run: |
           mkdir -p out/blender
           if [[ "$MODE" == "preview" ]]; then
