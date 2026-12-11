@@ -327,7 +327,7 @@ def camera_setup(scene):
     constraint = CAMERA.constraints.new("TRACK_TO")
     constraint.target = TARGET
     constraint.track_axis = "TRACK_NEGATIVE_Z"
-    constraint.up_axis = "UP_Y"
+    constraint.up_axis = "UP_Z"
     scene.camera = CAMERA
 
 
@@ -501,7 +501,13 @@ def main():
 
     scene.render.resolution_x = width
     scene.render.resolution_y = height
-    scene.cycles.samples = samples
+    if args.mode == "preview":
+        # Fast CPU-friendly preview; reserve Cycles for the high-quality full pass.
+        scene.render.engine = "BLENDER_EEVEE_NEXT"
+        scene.eevee.taa_render_samples = 8
+    else:
+        scene.render.engine = "CYCLES"
+        scene.cycles.samples = samples
     scene.frame_start = frame_at(start_seconds)
     scene.frame_end = frame_at(end_seconds)-1
     scene.render.filepath = str(frames_dir / "frame_")
@@ -510,6 +516,7 @@ def main():
 
     blend_path = out / "Arkady_vs_Homelander.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+    print("BLENDER_ENGINE=" + scene.render.engine, flush=True)
     print("BLENDER_BUILD_OK shots=%d timeline=%ds frames=%d-%d" % (
         len(manifest["shots"]), int(runtime), scene.frame_start, scene.frame_end))
     print("BLENDER_RENDER_BEGIN mode=%s resolution=%dx%d fps=%d" % (args.mode,width,height,FPS))
