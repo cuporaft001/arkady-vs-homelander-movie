@@ -27,6 +27,16 @@ namespace ArkadyFilm.Editor
             TimelineAsset timeline = director == null ? null : director.playableAsset as TimelineAsset;
             if (timeline == null) { Debug.LogError("[Assembly] Master Timeline is not assigned."); errors++; }
             if (Camera.main == null) { Debug.LogError("[Assembly] Main camera missing."); errors++; }
+            var animators = UnityEngine.Object.FindObjectsOfType<Animator>();
+            foreach (var actor in new[] { "Arkady", "Homelander", "Denis" })
+            {
+                var animator = animators.FirstOrDefault(a => a.gameObject.name == actor + "_ACTOR");
+                if (animator == null || animator.avatar == null || !animator.avatar.isValid)
+                { Debug.LogError("[Assembly] Generic Avatar missing/invalid: " + actor); errors++; }
+            }
+            var cameraAnimator = animators.FirstOrDefault(a => a.gameObject.name == "MASTER_CAMERA_RIG");
+            if (cameraAnimator == null || cameraAnimator.avatar == null || !cameraAnimator.avatar.isValid)
+            { Debug.LogError("[Assembly] Camera rig Generic Avatar missing/invalid."); errors++; }
             if (timeline != null)
             {
                 var tracks = timeline.GetOutputTracks().ToList();
