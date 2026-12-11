@@ -96,11 +96,11 @@ jobs:
       - name: Assemble MP4 with dialogue and Russian subtitles
         run: |
           if [[ "$MODE" == "preview" ]]; then
-            DURATION=8
+            DURATION=2
             PRESET=veryfast
             CRF=22
-            SIZE=540:960
-            OUTPUT=Arkady_Film_Blender_Preview_8s.mp4
+            SIZE=360:640
+            OUTPUT=Arkady_Film_Blender_Preview_2s.mp4
           else
             DURATION=1800
             PRESET=fast
