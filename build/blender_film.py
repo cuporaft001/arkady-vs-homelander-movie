@@ -503,8 +503,9 @@ def main():
     scene.render.resolution_y = height
     if args.mode == "preview":
         # Fast CPU-friendly preview; reserve Cycles for the high-quality full pass.
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
-        scene.eevee.taa_render_samples = 8
+        scene.render.engine = "BLENDER_EEVEE"
+        if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+            scene.eevee.taa_render_samples = 8
     else:
         scene.render.engine = "CYCLES"
         scene.cycles.samples = samples
