@@ -1,144 +1,77 @@
-# АРКАДИЙ ПАРОВОЗОВ ПРОТИВ ХОУМЛЕНДЕРА
-**Production Bible v0.1** · формат 9:16 · хронометраж ~30:00 · приватный фан-проект
+# ARKADY PAROVOZOV vs HOMELANDER
+## Production Bible v1.0 — story lock
 
----
+**Runtime:** 30:00 (post-credit portal beat included)  
+**Format:** 9:16 vertical, 24 fps master; Russian dialogue; no music in this build.  
+**Delivery target:** cinematic scene clips, separate dialogue stems, clean effects/ambience stem, final master with an empty music bus for the user's soundtrack.
 
-## 1. ЛОГЛАЙН
-Всемогущий, привыкший к страху и обожанию сверхчеловек приземляется на обычной железнодорожной станции — и натыкается на единственного человека, который не боится: невозмутимого спасателя в плаще, для которого любое нарушение правил безопасности — это чрезвычайная ситуация, а не повод для паники.
+## Core premise
+Denis Orlov, a former Vought surveillance contractor, witnesses Homelander murder a laboratory employee and conceal the incident. Denis copies the original security recording and escapes. Homelander tracks him to a small railway station to erase the only independent evidence. Arkady Parovozov hears Denis's cry for help from his home on the Moon and reaches Earth in seconds.
 
-**Тон:** мрачный триллер + добрая советская поучительность. Юмор рождается из контраста, а не из мемности. Ставки реальные: люди в опасности, разрушения настоящие.
+The story is not a fair fight. Arkady is canonically stronger than Homelander. His near-light speed, spaceflight, cosmic durability, telescopic vision, super-hearing and superhuman strength make him overwhelmingly superior in a direct confrontation. Homelander's danger comes from cruelty, intimidation, hostage-taking and his willingness to endanger bystanders—not from being physically stronger than Arkady.
 
-**Центральная тема:** сила без ответственности против ответственности без показухи.
+## Theme
+Power is not permission. The strongest person in the room is the one who can protect others without needing applause.
 
----
+## Canon ability lock — Arkady
+- Flies in atmosphere and open space without a suit; can travel between the Moon and Earth in seconds.
+- Near-light speed; can outrun lightning.
+- Telescopic vision and extraordinary hearing over planetary distances.
+- Superhuman strength, flight control and reflexes.
+- Unharmed by vacuum and extreme cosmic conditions; can catch lightning with bare hands.
+- Instantly understands emergency response and first aid.
+- Breaks the fourth wall at the end to address the audience.
+- Never arbitrarily forgets or loses these abilities to manufacture suspense.
 
-## 2. ВИЗУАЛЬНАЯ БИБЛИЯ (КАНОН ПО РЕФЕРЕНСАМ)
-> Приоритет: загруженные референсы выше текстовых описаний.
+## Homelander
+He retains his recognizable powers, including flight, super-strength, durability and heat vision. Do not nerf him with a random weakness. His attacks can destroy buildings and threaten ordinary people, but cannot meaningfully injure Arkady. His psychological weakness is his need to control the room and be adored.
 
-### АРКАДИЙ ПАРОВОЗОВ (3D-мультяшный стиль, ориентир Pixar / Arcane по свету и мимике)
-- Костюм: облегающий серо-голубой (stone blue) с мягким бликом, плечи и грудь массивные.
-- Эмблема на груди: красный предупреждающий треугольник с белой/чёрной иконкой паровоза (знак «железнодорожный переезд»).
-- Плащ: насыщенный красный, длинный, тяжёлый, с мягкой динамикой.
-- Перчатки и наручи: светло-серые/серебристые.
-- Пояс: жёлтая пряжка. Трусы поверх: синие.
-- Сапоги/гетры: синие с белыми полосками у голени.
-- Лицо: массивная квадратная челюсть, рыжие кудрявые волосы, добрый прищур, приподнятая бровь.
-- Поза-константа: руки на поясе, прямая осанка.
-- **Пометка:** текстовый бриф называл эмблему «П» и красные перчатки/сапоги. Принят канон референса. Если нужен бриф, а не референс, — сообщить.
+## Denis Orlov
+An ordinary human, not a secret super-soldier and not a fighter. A former Vought surveillance contractor who knows how to preserve evidence and read security systems. He is frightened, but chooses to release the recording because the dead employee deserves the truth. Visual constants: dark practical jacket, muted shirt, jeans, cross-body evidence bag, phone and a small encrypted storage device.
 
-### ХОУМЛЕНДЕР (фотореализм, ориентир The Boys / Man of Steel / UE5)
-- Костюм: тёмно-синий (navy) с мелкой сотовой текстурой, красная окантовка швов по груди.
-- Наплечники: золотые орлы, потёртый металл.
-- Наручи: бронзово-золотые, рельефные.
-- Пояс: золотой с орлиной пряжкой. Перчатки: красные.
-- Плащ: белый внутри с красно-белыми полосами флага США, тёмный внешний.
-- Лицо/волосы: идеально уложенные светлые волосы, холодные глаза, фальшивая улыбка.
-- Глаза: красные лазерные лучи, тепловое искажение вдоль луча.
+## Visual identity
+- Arkady: stylized 3D cartoon hero faithful to the supplied reference: massive friendly build, ginger curls, stone/sky-blue suit, red cape, railway-warning emblem, gloves and boots. Warm key light.
+- Homelander: cinematic live-action realism, The Boys-inspired likeness and costume: swept blond hair, navy textured suit, gold eagle shoulder pieces, red gloves and cape details. Cold, hard-edged light.
+- Denis: grounded realistic human design; natural proportions and restrained wardrobe.
+- Keep the two visual worlds separate but physically integrated: shared shadows, reflections, dust, glass and lighting. Do not morph one character's art style into the other's.
+- All shots 9:16, keep faces and action readable in a vertical frame. No generated captions, logos, watermarks or fake text.
 
-### Правила совмещения миров
-1. Общие тени, общие отражения (витрины, лужи, стекло, металл).
-2. Аркадий освещён чуть теплее и чище; Хоумлендер — холоднее, контрастнее.
-3. Мультяшная физика Аркадия **не нарушает** ударных волн мира: он их ощущает, но не «пружинит» как в комедии.
-4. Никаких смен костюма без повреждений по сюжету (см. таблицу повреждений).
-
-### Таблица повреждений (трекинг консистентности)
-| Тайм-код | Аркадий | Хоумлендер |
+## Story structure and exact runtime
+| Time | Sequence | Story function |
 |---|---|---|
-| 8:00 | чистый | трещина на щеке-грим нет, первая царапина на наплечнике |
-| 13:00 | пыль на плаще | порвана манжета плаща |
-| 17:00 | царапина на эмблеме | кровь из губы, сбитая причёска |
-| 22:00 | надорван край плаща | оторван левый наплечник |
-| 27:00 | трещина на челюстной тени, пот | ожог на перчатке, безумный взгляд |
+| 00:00–02:00 | The recording | Denis witnesses the cover-up and escapes with proof. |
+| 02:00–05:00 | The station | Homelander finds Denis; civilians are threatened. |
+| 05:00–09:00 | The arrival | Arkady hears the distress call, arrives from the Moon and establishes the power difference. |
+| 09:00–13:00 | City pursuit | Homelander tries to use crowds as leverage; Arkady evacuates and protects them. |
+| 13:00–17:00 | Above the clouds | Homelander takes the fight skyward; Arkady survives effortlessly and dominates the exchange. |
+| 17:00–22:00 | Industrial zone | Homelander endangers workers and infrastructure; Arkady saves everyone and helps Denis transmit the proof. |
+| 22:00–25:00 | The last threat | Homelander tries one final hostage play; Arkady neutralizes every danger. |
+| 25:00–28:30 | The decisive fight | Arkady defeats and restrains Homelander directly. No train trick and no unexplained weakness. |
+| 28:30–29:40 | The truth and the lesson | Denis's recording is public; Arkady reassures the survivors and addresses the audience. |
+| 29:40–30:00 | Portal stinger | A green, fluid, swirling interdimensional portal opens in a Rick-and-Morty-like visual language; an unknown silhouette hints at the next film. |
 
----
+## Staging rules
+1. Arkady always prioritizes civilians. His pauses are deliberate rescue decisions, not inability to fight.
+2. Homelander can create danger quickly, but Arkady can detect and reach victims immediately. Tension comes from choices, not fake power parity.
+3. Arkady wins the final fight with clear physical superiority. He does not kill Homelander or humiliate civilians.
+4. Denis contributes the evidence and makes the moral choice to publish it. He never suddenly gains combat skills.
+5. The green portal appears only at the very end. Do not show Rick or Morty unless a later sequel explicitly calls for them.
+6. No music is generated or mixed. Keep dialogue, foley and ambience on separate tracks so the user can add music later.
 
-## 3. ЦВЕТОВАЯ СХЕМА И ОПЕРАТОРСКАЯ СИСТЕМА
-- **Хоумлендер:** холодный стальной синий, тёмные тени, тёплый красный только от лазеров.
-- **Аркадий:** чистые насыщенные локальные цвета, тёплое жёлто-красное «героическое» боковое освещение.
-- **Акты:** I — вечерний город (оранжево-серый); II — холодный день → стратосфера (ледяной ультрамарин) → индустриальная зона (ржавый, дымный); III — сумерки/сигнальные огни (красный, жёлтый, синий).
-- **Формат 9:16:** вертикальные композиции, вертикаль неба/рельсов/опор как ведущая линия кадра.
-- **Ключевые планы:** XWS (масштаб), Establishing, MS, CU, ECU (глаза, пот, трещины), Low/High Angle, OTS, Tracking, Dynamic Aerial, Slow-mo на пиках, Handheld при взрывах.
+## Audio
+Voice map:
+- ARKADY: 34fee2fb5fd9464ba3c22c1c8b5f702d
+- HOMELANDER: 10f399ed80e64739bb0e713416a66d6e
+- WITNESS (Denis Orlov): 0a690dbeb3984a9f88cd39353880775f
 
----
+Dialogue is Russian. Emotion tags are included on every automated line. Character lines must never be replaced with silence when strict TTS is requested. Keep music absent.
 
-## 4. ФИЗИКА СХВАТКИ (ПРАВИЛА МИРА)
-**Предложение (на утверждение):** Аркадий не «сильнее» — он **правильнее**. Его преимущество — **Закон протокола**: там, где он наводит порядок (знак, шлагбаум, сигнал, эвакуация), мир действительно подчиняется правилу безопасности. Это не магия «всё можно», а ограниченный набор приёмов:
-1. **Шлагбаум:** опущенный им барьер/заграждение нельзя пробить, пока на переезде красный.
-2. **Красный сигнал:** Хоумлендер, игнорирующий его, получает физические последствия (поезд, состав, поток).
-3. **Знак-эмблема:** отражает/рассеивает прямое попадание только когда нарушитель действует в «зоне опасности».
-4. **Эвакуация:** Аркадий всегда приоритет спасает людей — это его уязвимость и его сила.
-Уровень силы Хоумлендера не занижается: он быстрее, мощнее, жестче. Побеждает не мощь, а **логика ловушки**.
+## Production pipeline
+1. Lock this story and character continuity.
+2. Generate Russian dialogue as separate character stems, plus a timing manifest and subtitles.
+3. Generate cinematic shots from the shot list using character reference images and matching 3D assets where accepted by the video model.
+4. Review continuity, faces, costumes, geography and the Arkady/Homelander power hierarchy.
+5. Assemble generated shots with dialogue and sound effects; leave music absent.
+6. Validate duration, frame size, frame rate, audio sync and missing shots before delivery.
 
----
-
-## 5. ПЕРСОНАЖИ И ГОЛОСА
-| | Аркадий | Хоумлендер |
-|---|---|---|
-| Голос | спокойный наставник, чёткая дикция, лёгкая ирония | вкрадчивый баритон, яд, срывы в крик |
-| Теги | `[calm]` `[excited]` `[sarcastic]` | `[sarcastic]` `[angry]` `[shouting]` `[laughing]` `[panting]` |
-| Вопрос | «Вы осознаёте последствия?» | «Ты знаешь, кто я?» |
-| Арка | не меняется, но впервые устаёт | от царя положения к паникующему ребёнку |
-
-Все реплики в сценарии — полностью, без сокращений, с тегом перед фразой.
-
----
-
-## 6. ПОЭПИЗОДНЫЙ ТРИТМЕНТ (~30:00)
-
-### АКТ I. ВТОРЖЕНИЕ И СТОЛКНОВЕНИЕ МИРОВ (0:00–9:00)
-| № | Тайм-код | Сцена |
-|---|---|---|
-| 1 | 0:00–1:30 | **Холодное открытие.** Закат, железнодорожная станция. Утро обычных людей: кассир, мальчик с рюкзаком, дежурный по переезду. Звук колёс. Гул издалека. |
-| 2 | 1:30–3:30 | **Приземление.** Хоумлендер падает на платформу — ударная волна, смятые машины, дым. Толпа замирает. Он ждёт аплодисментов, получает тишину и страх — и наслаждается. |
-| 3 | 3:30–5:00 | **Демонстрация власти.** Он запугивает дежурного, сжигает лазером знак, заставляет мальчика «сказать, что он герой». Камера: Low Angle, ECU глаз. |
-| 4 | 5:00–6:30 | **Появление Аркадия.** Шаг по рельсам, красный плащ в дыму. Он ставит шлагбаум между Хоумлендером и людьми. Жёлтый свет сигнала. |
-| 5 | 6:30–8:00 | **Дуэль слов.** Сарказм против протокола: «Гражданин, вы находитесь в зоне ограниченного доступа». Хоумлендер ржёт. Аркадий — нет. |
-| 6 | 8:00–9:00 | **Первая провокация.** Хоумлендер бьёт «в полсилы» — Аркадий принимает на ладонь. Трещина бетона. Улыбка Хоумлендера исчезает. Хук. |
-
-### АКТ II. ЭСКАЛАЦИЯ И МНОГОФАЗНАЯ БИТВА (9:00–22:00)
-| № | Тайм-код | Сцена |
-|---|---|---|
-| 7 | 9:00–13:00 | **ФАЗА 1 — УЛИЦЫ.** Лазер по Аркадию, он прикрывается грузовиком и знаком; прохожие эвакуируются; перехваты, броски, удар об автобус, дорожные знаки как оружие. Хоумлендер всё более раздражён. |
-| 8 | 13:00–17:00 | **ФАЗА 2 — СТРАТОСФЕРА.** Хоумлендер уносит Аркадия вверх. Воздушный бой, звуковой барьер, обледенение, тишина на пике. Аркадий вспоминает: «Здесь нет людей — значит, нет и ограничений». Он падает быстрее, чем летит. |
-| 9 | 17:00–22:00 | **ФАЗА 3 — ИНДУСТРИАЛЬНАЯ ЗОНА.** Завод, краны, резервуары, ржавые мосты. Боевой ритм: Хоумлендер ломает, Аркадий спасает рабочих между ударами. Паузы посреди хаоса, пар, красные огни лазера в дыму. |
-
-### АКТ III. КУЛЬМИНАЦИЯ И РАЗВЯЗКА (22:00–30:00)
-| № | Тайм-код | Сцена |
-|---|---|---|
-| 10 | 22:00–25:00 | **Срыв.** Хоумлендер теряет контроль: хватает цистерну/мост с автобусом, швыряет в толпу, кричит. Аркадий делает невозможный выбор — спасает людей, получая тяжёлый удар. |
-| 11 | 25:00–28:00 | **Ловушка.** Аркадий «проигрывает»: лежит у рельсов. Хоумлендер, упоённый победой, слепо летит по прямой на красный сигнал. Самонадеянность — главная уязвимость: он игнорирует правило, и мир его принимает. |
-| 12 | 28:00–30:00 | **Последствия и напутствие.** Тишина после. Люди выходят из укрытий. Аркадий поднимает мальчика, поправляет плащ, произносит финальное наставление. Финальный кадр: красный сигнал гаснет, зелёный загорается. |
-
-> Финал сцены 11 (как именно Хоумлендер побеждён — ловушка с составом/туннелем против моральной капитуляции) — **требует вашего выбора** (см. вопросы ниже).
-
----
-
-## 7. ЗВУКОВАЯ КАРТА
-- **Хоумлендер:** sub-bass-гул, напряжённые струнные, мрачная электроника, гудение лазера, свист рассекаемого воздуха.
-- **Аркадий:** мощные духовые, героические ударные, мотив паровозного гудка, ритмичный стук колёс.
-- **Мир:** треск бетона, лязг металла, сирены, крики толпы, глухота после взрывов, ветер стратосферы.
-- **Лейтмотив:** сигнал переезда (перезвон) как повторяющийся элемент и в финале — смена на зелёный.
-
----
-
-## 8. ТЕХНИЧЕСКАЯ ЧАСТЬ
-Структура репозитория:
-```
-01_production_bible.md
-script/        # сценарий по актам
-prompts/       # английские промпты 5–8 сек на шот
-build/         # generate_audio.py, render_animatic.py
-.github/workflows/produce.yml
-```
-Секреты: `FISH_API_KEY` (хранить только в GitHub Secrets, не в коде).
-
----
-
-## 9. ОТКРЫТЫЕ ВОПРОСЫ ДЛЯ УТВЕРЖДЕНИЯ
-1. Канон Аркадия: референс (серо-голубой костюм, знак-треугольник) или текст брифа?
-2. Правила силы Аркадия («Закон протокола») — подходят?
-3. Финал: победа ловушкой (поезд/туннель) или моральная капитуляция Хоумлендера — или оба?
-4. Допустимая жёсткость: есть ли «смерть» на экране или только угроза?
-5. Язык озвучки: русский во всех репликах?
-
-_Версия: v0.1 · Шаг 1 из N_
+**Important:** a voice animatic or dialogue-card video is not the finished film. The final film must contain moving cinematic scenes.
