@@ -1,6 +1,9 @@
-name: Generate dialogue and animatic
+name: Generate Russian dialogue package (no music)
 
 on:
+  push:
+    branches:
+      - production/30min-film-v1
   workflow_dispatch:
     inputs:
       model:
@@ -11,96 +14,76 @@ on:
           - s3-pro-free
           - s3-pro
         default: s3-pro-free
-      arkady_voice_id:
-        description: Fish Audio voice/model ID for Arkady
-        required: true
-        type: string
-        default: "34fee2fb5fd9464ba3c22c1c8b5f702d"
-      homelander_voice_id:
-        description: Fish Audio voice/model ID for Homelander
-        required: true
-        type: string
-        default: "10f399ed80e64739bb0e713416a66d6e"
-      witness_voice_id:
-        description: Fish Audio voice/model ID for Denis Orlov (Witness)
-        required: true
-        type: string
-        default: "0a690dbeb3984a9f88cd39353880775f"
 
 permissions:
   contents: read
 
 concurrency:
-  group: fish-audio-production
+  group: arkady-film-voice-production
   cancel-in-progress: false
 
 jobs:
-  produce:
-    name: Generate Russian dialogue and animatic
+  dialogue:
+    name: Generate the three Russian character voices
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-      FISH_MODEL: ${{ inputs.model }}
-      ARKADY_VOICE_ID: ${{ inputs.arkady_voice_id }}
-      HOMELANDER_VOICE_ID: ${{ inputs.homelander_voice_id }}
-      WITNESS_VOICE_ID: ${{ inputs.witness_voice_id }}
+      FISH_MODEL: ${{ inputs.model || 's3-pro-free' }}
+      ARKADY_VOICE_ID: "34fee2fb5fd9464ba3c22c1c8b5f702d"
+      HOMELANDER_VOICE_ID: "10f399ed80e64739bb0e713416a66d6e"
+      WITNESS_VOICE_ID: "0a690dbeb3984a9f88cd39353880775f"
       REQUIRE_TTS: "1"
 
     steps:
-      - name: Check out project
+      - name: Check out screenplay
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: build/requirements.txt
 
-      - name: Install system dependencies
+      - name: Install FFmpeg and dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r build/requirements.txt
 
-      - name: Install Python dependencies
-        run: python -m pip install --upgrade pip && pip install -r build/requirements.txt
-
-      - name: Validate Python scripts
+      - name: Validate production scripts
         run: python -m compileall -q build
 
-      - name: Verify Fish Audio credentials and voices
+      - name: Check credentials and voice mapping
         shell: bash
         run: |
           if [[ -z "$FISH_API_KEY" ]]; then
-            echo "::error::Missing repository secret FISH_API_KEY. Add it in Settings > Secrets and variables > Actions."
+            echo "::error::FISH_API_KEY is missing. Add a valid Fish Audio key in repository Actions secrets."
             exit 1
           fi
-          if [[ -z "$ARKADY_VOICE_ID" || -z "$HOMELANDER_VOICE_ID" || -z "$WITNESS_VOICE_ID" ]]; then
-            echo "::error::Voice IDs for Arkady, Homelander and Denis Orlov (Witness) are required."
-            exit 1
-          fi
-          if [[ "$ARKADY_VOICE_ID" == "$HOMELANDER_VOICE_ID" || "$ARKADY_VOICE_ID" == "$WITNESS_VOICE_ID" || "$HOMELANDER_VOICE_ID" == "$WITNESS_VOICE_ID" ]]; then
-            echo "::error::All three characters must use different voice IDs."
-            exit 1
-          fi
+          test -n "$ARKADY_VOICE_ID"
+          test -n "$HOMELANDER_VOICE_ID"
+          test -n "$WITNESS_VOICE_ID"
+          test "$ARKADY_VOICE_ID" != "$HOMELANDER_VOICE_ID"
+          test "$ARKADY_VOICE_ID" != "$WITNESS_VOICE_ID"
+          test "$HOMELANDER_VOICE_ID" != "$WITNESS_VOICE_ID"
 
-      - name: Generate dialogue
+      - name: Generate dialogue only
         run: python build/generate_audio.py
 
-      - name: Render cinematic dialogue animatic
-        run: python build/render_animatic.py
+      - name: Create Russian subtitles
+        run: python build/make_subtitles.py
 
-      - name: Upload production files
+      - name: Upload dialogue package — no music
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-vs-homelander-dialogue-animatic-no-music
+          name: arkady-film-russian-voice-no-music
           path: |
-            out/animatic.mp4
             out/dialogue.mp3
             out/dialogue.wav
             out/manifest.json
+            out/subtitles.srt
             out/audio/*.mp3
             out/audio/*.wav
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
