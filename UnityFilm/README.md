@@ -1,37 +1,23 @@
 # Arkady vs Homelander — Unity Film Production
 
-This is the visual production project for the 30-minute film. Unity is the rendering engine; Runway is not used.
+Unity is the visual production and rendering engine; no Runway step is required.
 
-## Baseline
+## Open and build
 - Unity Editor 2022.3.62f1
-- URP 14
-- Cinemachine 2.9.7
-- Timeline 1.7.6
-- Target: 1080×1920, 9:16, 24 fps, 30:00, Russian dialogue
-- Music intentionally omitted for the current production pass.
+- URP 14.0.11, Timeline 1.7.6, Cinemachine 2.9.7
+- Master target: 1080x1920, 9:16, 24 fps, 30:00, Russian dialogue
 
-## Open and generate the current blockout
-1. Open this UnityFilm folder in Unity Hub using Unity 2022.3.62f1.
-2. Wait for Package Manager to resolve packages.
-3. Use Arkady Film → Build Station Previsualization.
-4. Use Arkady Film → Build All Location Blockouts to generate the city street, stratosphere, industrial zone and bridge/railway blockout sets, plus three character proxy prefabs and simple blocking clips.
-5. Run Arkady Film → Validate Generated Film Assets.
-6. Run Arkady Film → Validate 30-Minute Shot Manifest to check all 41 planned sequences and the exact 30:00 schedule.
+Open the `UnityFilm` folder in Unity Hub. Run **Arkady Film → Build All Location Blockouts** if the proxy prefabs have not yet been created. Then run **Arkady Film → Build 30-Minute Cinematic Assembly**. Open `Assets/Film/Scenes/Film_Assembly.unity` and the `Assets/Film/Timelines/Film_30_Minute_Master.playable` asset. Finally run **Arkady Film → Validate 30-Minute Cinematic Assembly**.
 
-## Production data
-- Assets/Film/Data/FilmShotManifest.json — structured 41-sequence timeline plan.
-- Assets/Film/Scenes/ — current location blockout scenes.
-- Assets/Film/Prefabs/ — current character proxies.
-- Assets/Film/Animation/ — simple transform-based blocking clips.
-- Assets/Film/Editor/ — builders and asset validators.
+The assembly builder reads the 41-entry shot manifest, creates a stage root for each distinct location, places the three proxy characters, generates per-shot actor blocking clips and camera moves, and assembles activation tracks for location and character cuts. The Timeline is scheduled continuously from 00:00 to 30:00.
 
-## Next stages
-1. Replace proxy meshes with the canonical detailed character assets and fully rigged humanoid/facial systems.
-2. Add missing sets: Vought archive/lab, lunar home, space/near-space, control room, green portal.
-3. Build real shot cameras in Cinemachine and assemble 41 sequences in Timeline.
-4. Animate actions, flight, facial expressions and Russian lip-sync.
-5. Bind Fish Audio dialogue clips and separate effects/ambience tracks.
-6. Render the complete picture from Unity and check duration, framing, visual continuity and audio sync.
+## Status and limitations
+This is the first editable previs pass using primitive environment blockouts and proxy characters. The generated moves are root transforms and simple proxy gestures, not final rigged performance. Final character meshes, skinning, facial animation, Russian lip-sync, complete VFX, detailed set dressing and audio placement remain future production work. The Unity Editor has not been run in the authoring environment, so actual playback and rendering still need a Unity-side validation.
 
-## Honest current status
-The existing project is a validated-by-static-review setup for early stage work: five location blockout scripts/scenes, primitive character proxies, five basic transform-based previs clips and director components. It does not yet include final detailed models, humanoid rigs, completed timelines, final locations or a rendered 30-minute film. The Unity Editor has not yet been executed in this environment, so actual import/playback is not yet confirmed.
+## Main assets
+- `Assets/Film/Data/FilmShotManifest.json` — canonical 41-shot edit plan.
+- `Assets/Film/Editor/FilmCinematicAssemblyBuilder.cs` — scene, set, camera and actor blocking generator.
+- `Assets/Film/Editor/FilmCinematicAssemblyValidator.cs` — generated assembly checks.
+- `Assets/Film/Scenes/Film_Assembly.unity` — generated master assembly scene.
+- `Assets/Film/Timelines/Film_30_Minute_Master.playable` — generated master Timeline.
+- `Assets/Film/Animation/Generated/` — generated per-shot camera and actor clips.
