@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "title": "Arkady Parovozov vs Homelander",
+  "runtimeSeconds": 1800,
+  "aspectRatio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "frameRate": 24,
+  "language": "ru-RU",
+  "engine": "Unity",
+  "renderPipeline": "URP",
+  "musicEnabled": false,
+  "shots": [
+    {
+      "id": "001",
+      "startSeconds": 0,
+      "endSeconds": 45,
+      "scene": "Vought_Archive",
+      "title": "Vought exterior and archive corridor",
+      "description": "Cold corporate corridor, surveillance lights and the hidden archive. Establish Denis's workplace.",
+      "characters": [
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "002",
+      "startSeconds": 45,
+      "endSeconds": 90,
+      "scene": "Vought_Lab",
+      "title": "The recorded incident",
+      "description": "Security footage shows Homelander confronting a laboratory employee; a red flash reflects in the control-room glass. No graphic injury.",
+      "characters": [
+        "Denis",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "003",
+      "startSeconds": 90,
+      "endSeconds": 120,
+      "scene": "Vought_Exit",
+      "title": "Denis escapes",
+      "description": "Denis copies the evidence, hides the drive in his bag and escapes through the rain. Homelander appears far down the corridor.",
+      "characters": [
+        "Denis",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "004",
+      "startSeconds": 120,
+      "endSeconds": 165,
+      "scene": "Railway_Station",
+      "title": "Station Zarechye",
+      "description": "A small railway station after rain, quiet passengers, wet rails, signal poles and old platform lights.",
+      "characters": [
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "005",
+      "startSeconds": 165,
+      "endSeconds": 210,
+      "scene": "Railway_Station",
+      "title": "Homelander finds the witness",
+      "description": "Homelander appears in the station glass behind Denis and approaches with a controlled, threatening smile.",
+      "characters": [
+        "Denis",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "006",
+      "startSeconds": 210,
+      "endSeconds": 255,
+      "scene": "Railway_Station",
+      "title": "The platform is threatened",
+      "description": "Homelander bends the timetable frame and blocks an exit while passengers retreat. Red light reflects on wet concrete.",
+      "characters": [
+        "Denis",
+        "Homelander",
+        "Extras"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "007",
+      "startSeconds": 255,
+      "endSeconds": 300,
+      "scene": "Lunar_Home",
+      "title": "Arkady hears the distress call",
+      "description": "Arkady on the Moon notices the Earth-side emergency with telescopic vision and super-hearing, then launches.",
+      "characters": [
+        "Arkady"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "008",
+      "startSeconds": 300,
+      "endSeconds": 345,
+      "scene": "Space_Transit",
+      "title": "Moon-to-Earth flight",
+      "description": "Arkady crosses open space without a suit and enters Earth's atmosphere; the red cape trails dramatically.",
+      "characters": [
+        "Arkady"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "009",
+      "startSeconds": 345,
+      "endSeconds": 390,
+      "scene": "Railway_Station",
+      "title": "Heroic arrival",
+      "description": "Arkady lands precisely between Homelander and the passengers without damaging the platform.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Denis",
+        "Extras"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "010",
+      "startSeconds": 390,
+      "endSeconds": 435,
+      "scene": "Railway_Station",
+      "title": "The witness and the hero",
+      "description": "Arkady checks Denis's safety; Denis holds the evidence bag. Homelander watches in anger.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "011",
+      "startSeconds": 435,
+      "endSeconds": 480,
+      "scene": "Railway_Station",
+      "title": "First punch",
+      "description": "Homelander strikes Arkady at full force. The shockwave moves debris; Arkady remains planted and unharmed.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "012",
+      "startSeconds": 480,
+      "endSeconds": 540,
+      "scene": "Railway_Station",
+      "title": "Heat vision fails",
+      "description": "Homelander fires heat vision; Arkady is unharmed and intercepts the attempt to seize Denis.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "013",
+      "startSeconds": 540,
+      "endSeconds": 585,
+      "scene": "City_Street",
+      "title": "Chase above the city",
+      "description": "Homelander flies low above the city while Arkady follows at overwhelming speed, keeping people clear.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "014",
+      "startSeconds": 585,
+      "endSeconds": 630,
+      "scene": "City_Street",
+      "title": "Bus rescue",
+      "description": "Arkady catches a skidding bus and safely sets it upright at a damaged intersection.",
+      "characters": [
+        "Arkady",
+        "Extras"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "015",
+      "startSeconds": 630,
+      "endSeconds": 675,
+      "scene": "City_Street",
+      "title": "Red beams over empty streets",
+      "description": "Homelander fires across an empty service road; Arkady redirects him away from populated buildings.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "016",
+      "startSeconds": 675,
+      "endSeconds": 720,
+      "scene": "City_Street",
+      "title": "Aerial hand-to-hand exchange",
+      "description": "Homelander attacks repeatedly; Arkady blocks with minimal effort. Keep silhouettes readable.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "017",
+      "startSeconds": 720,
+      "endSeconds": 780,
+      "scene": "City_Street",
+      "title": "Arkady controls the battlefield",
+      "description": "Arkady catches Homelander in flight and moves the fight away from residential buildings.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "018",
+      "startSeconds": 780,
+      "endSeconds": 825,
+      "scene": "Stratosphere",
+      "title": "Into the clouds",
+      "description": "Homelander grabs Arkady and climbs through storm clouds, believing altitude will help.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "019",
+      "startSeconds": 825,
+      "endSeconds": 870,
+      "scene": "Stratosphere",
+      "title": "Above the weather",
+      "description": "Above the clouds, Homelander strikes; Arkady remains unaffected and calmly catches both wrists.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "020",
+      "startSeconds": 870,
+      "endSeconds": 915,
+      "scene": "Near_Space",
+      "title": "Near-space pursuit",
+      "description": "Homelander attempts to escape at speed; Arkady appears ahead of him almost instantly.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "021",
+      "startSeconds": 915,
+      "endSeconds": 960,
+      "scene": "Near_Space",
+      "title": "The power difference",
+      "description": "Close-up contrast: Homelander's disbelief against Arkady's calm confidence. Arkady holds him with one hand.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "022",
+      "startSeconds": 960,
+      "endSeconds": 1020,
+      "scene": "Industrial_Zone",
+      "title": "Controlled descent",
+      "description": "Arkady guides Homelander down toward an empty industrial perimeter, avoiding residential blocks.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "023",
+      "startSeconds": 1020,
+      "endSeconds": 1065,
+      "scene": "Industrial_Zone",
+      "title": "The industrial plant",
+      "description": "Establish factory halls, cranes, catwalks, water towers, steam vents and orange work lights.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Workers"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "024",
+      "startSeconds": 1065,
+      "endSeconds": 1110,
+      "scene": "Industrial_Zone",
+      "title": "Workers in danger",
+      "description": "A steel beam breaks loose; Arkady catches it and carries two workers to safety.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Workers"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "025",
+      "startSeconds": 1110,
+      "endSeconds": 1155,
+      "scene": "Industrial_Zone",
+      "title": "Crane section caught",
+      "description": "Homelander throws a crane segment; Arkady catches it one-handed and sets it down away from workers.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "026",
+      "startSeconds": 1155,
+      "endSeconds": 1200,
+      "scene": "Control_Room",
+      "title": "Denis finds the emergency channel",
+      "description": "Denis connects the evidence drive to an old wired emergency terminal.",
+      "characters": [
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "027",
+      "startSeconds": 1200,
+      "endSeconds": 1245,
+      "scene": "Control_Room",
+      "title": "Original proof transmits",
+      "description": "The original footage is transmitted; Denis watches with fear and relief. Homelander notices.",
+      "characters": [
+        "Denis",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "028",
+      "startSeconds": 1245,
+      "endSeconds": 1290,
+      "scene": "Control_Room",
+      "title": "Homelander storms the room",
+      "description": "Homelander bursts in. Arkady steps between him and Denis and catches his fist in one hand.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "029",
+      "startSeconds": 1290,
+      "endSeconds": 1320,
+      "scene": "Control_Room",
+      "title": "Homelander loses control",
+      "description": "Close-up on Homelander's eyes as anger becomes panic: the evidence is already public.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "030",
+      "startSeconds": 1320,
+      "endSeconds": 1365,
+      "scene": "Industrial_Zone",
+      "title": "Final threat at the water tower",
+      "description": "Homelander threatens a weakened water tower beside an evacuation point.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Extras"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "031",
+      "startSeconds": 1365,
+      "endSeconds": 1410,
+      "scene": "Industrial_Zone",
+      "title": "Arkady saves everyone",
+      "description": "Arkady catches and stabilizes the tower, moves it to an empty area and returns to check the evacuees.",
+      "characters": [
+        "Arkady",
+        "Extras"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "032",
+      "startSeconds": 1410,
+      "endSeconds": 1455,
+      "scene": "Industrial_Zone",
+      "title": "Homelander's ambush fails",
+      "description": "Arkady hears Homelander before the attack begins, turns and catches his wrist.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "033",
+      "startSeconds": 1455,
+      "endSeconds": 1500,
+      "scene": "Industrial_Zone",
+      "title": "Final challenge",
+      "description": "Homelander challenges Arkady in an empty industrial yard. Arkady steps forward calmly.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "034",
+      "startSeconds": 1500,
+      "endSeconds": 1545,
+      "scene": "Industrial_Zone",
+      "title": "Direct combat, first exchange",
+      "description": "Homelander attacks; Arkady blocks every strike and pushes him across the empty yard.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "035",
+      "startSeconds": 1545,
+      "endSeconds": 1590,
+      "scene": "Industrial_Zone",
+      "title": "Heat vision against Arkady",
+      "description": "Arkady advances through point-blank heat vision untouched and stops the attack.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "036",
+      "startSeconds": 1590,
+      "endSeconds": 1635,
+      "scene": "Industrial_Zone",
+      "title": "Arkady overpowers him",
+      "description": "Arkady lifts Homelander and sets him down hard on the concrete. The power hierarchy is unmistakable.",
+      "characters": [
+        "Arkady",
+        "Homelander"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "037",
+      "startSeconds": 1635,
+      "endSeconds": 1680,
+      "scene": "Industrial_Zone",
+      "title": "Escape attempt stopped",
+      "description": "Homelander tries to fly away; Arkady catches and restrains him until responders arrive.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Responders"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "038",
+      "startSeconds": 1680,
+      "endSeconds": 1710,
+      "scene": "Industrial_Zone",
+      "title": "Silence after the fight",
+      "description": "Homelander is defeated and alive. Responders approach; the crowd is stunned and silent.",
+      "characters": [
+        "Arkady",
+        "Homelander",
+        "Responders"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "039",
+      "startSeconds": 1710,
+      "endSeconds": 1755,
+      "scene": "Railway_Station",
+      "title": "Denis publishes the truth",
+      "description": "Denis receives confirmation that the original recording is public. Arkady helps survivors and comforts a child.",
+      "characters": [
+        "Arkady",
+        "Denis",
+        "Extras"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "040",
+      "startSeconds": 1755,
+      "endSeconds": 1780,
+      "scene": "Railway_Station",
+      "title": "Fourth-wall safety message",
+      "description": "Arkady looks directly into the camera and gives a concise safety message to viewers.",
+      "characters": [
+        "Arkady"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    },
+    {
+      "id": "041",
+      "startSeconds": 1780,
+      "endSeconds": 1800,
+      "scene": "Portal_Stinger",
+      "title": "Emerald portal cliffhanger",
+      "description": "An emerald-green swirling interdimensional portal opens. A vague silhouette appears deep inside; cut to black.",
+      "characters": [
+        "Arkady",
+        "Denis"
+      ],
+      "dialogueSource": "script/*.md",
+      "audioMode": "FishAudio_Russian_Voices",
+      "music": "none"
+    }
+  ]
+}
