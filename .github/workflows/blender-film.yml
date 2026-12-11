@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      MODE: \${{ github.event.inputs.mode || 'preview' }}
+      MODE: ${{ github.event.inputs.mode || 'preview' }}
     steps:
       - name: Check out film project
         uses: actions/checkout@v4
@@ -65,7 +65,7 @@ jobs:
 
       - name: Download aligned Russian dialogue artifact
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p out/audio
           gh run download 48860794503 \
@@ -118,7 +118,7 @@ jobs:
       - name: Upload Blender project, MP4 and render evidence
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-blender-\${{ github.event.inputs.mode || 'preview' }}
+          name: arkady-blender-${{ github.event.inputs.mode || 'preview' }}
           path: |
             out/Arkady_vs_Homelander.blend
             out/Arkady_Film_Blender_Preview_8s.mp4
