@@ -166,8 +166,12 @@ namespace ArkadyFilm.Editor
 
         static void CreateActor(string name, string prefabPath, Dictionary<string, GameObject> actors, Scene scene)
         {
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-            if (prefab == null) throw new InvalidOperationException("Missing proxy prefab: " + prefabPath);
+            // Use the separately supplied detailed Denis OBJ when the user has copied it into Assets.
+            GameObject prefab = null;
+            if (name == "Denis")
+                prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Film/Models/Characters/Denis_Orlov.obj");
+            if (prefab == null) prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null) throw new InvalidOperationException("Missing character asset: " + prefabPath);
             GameObject go = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
             go.name = name + "_ACTOR";
             go.transform.position = BasePos(name);
