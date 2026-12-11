@@ -1,19 +1,33 @@
-# КАК СГЕНЕРИРОВАТЬ ФИЛЬМ С ТЕЛЕФОНА (без ПК)
+# Production guide — 30-minute film v1.0
 
-Реальные ограничения: ИИ-видеогенераторы дают клипы по ~5–10 сек, кредиты в бесплатных планах ограничены, полные 30 минут (сотни шотов) за день не сделать. Рекомендую начать с **трейлера 60–90 сек** (по 1–2 ключевых шота с каждой сцены), потом расширять.
+## Current story lock
+The shooting script is in `script/scene_00_window.md` through `script/scene_03_act3.md`. The current canon and character rules are in `01_production_bible.md`. The cinematic prompt plan is `prompts/film_v1_shots.md`.
 
-## Порядок
-1. **Ключевые кадры (картинки).** В изо-генераторе с референсами делайте кадры из `prompts/*.md` (блоки внешности + шот). Смотрите, чтобы оба персонажа были похожи на референсы.
-2. **Оживление.** Кадр → image-to-video (5–8 сек) с мотивом движения из сценария.
-3. **Звук.** Реплики озвучить через Fish Audio (веб/приложение), или всё равно запустить `build/` через GitHub Actions (аниматик с озвучкой). Если видеогенератор умеет нативный звук, это упрощает работу.
-4. **Монтаж.** В CapCut на телефоне: клипы по порядку сцен, звук, титры, музыка.
+- Arkady is canonically stronger than Homelander and keeps all stated powers.
+- Denis Orlov is an ordinary human witness with the original recording.
+- Homelander is defeated by Arkady directly and is not killed.
+- The green Rick-and-Morty-style portal appears only in the final 20 seconds.
+- Dialogue is Russian. Music is intentionally excluded.
 
-## Что умеет рынок (по публичным данным на 12.2026, не проверено вручную)
-- **Dreamina (CapCut):** бесплатные кредиты каждый день (в США около 120/день, зависит от региона), image-to-video, референсы, аудио.
-- **DIGEN, сторонние iPhone-приложения:** обещают доступ к Veo 3.1, Sora 2, Runway и моделям изображений. Есть покупки, читайте условия подписки.
-- **Kling, Luma, Runway, Pika:** веб/мобильные версии; лимиты бесплатных планов меняются.
+## Voice production
+GitHub Actions workflow: **Generate Russian dialogue package (no music)**.
 
-## Риски
-- Доступность, оплата и бесплатные лимиты зависят от вашего региона.
-- Два персонажа в одном кадре (мультяшный + фотореалистичный) генераторы часто смешивают. Делайте крупные планы по одному герою и совмещайте на монтаже; общие планы с двумя пробуйте в конце.
-- Референсы — персонажи из чужих правообладателей; для личного проекта ок, на публичный релиз лучше осторожно.
+1. Open the repository's Actions tab.
+2. Select the workflow and tap **Run workflow**.
+3. The workflow requires a valid `FISH_API_KEY` secret in repository Settings → Secrets and variables → Actions.
+4. It generates three voices using the voice IDs already recorded in the workflow, then creates a dialogue manifest and Russian SRT subtitles.
+5. The artifact contains individual voice clips, combined dialogue and subtitles. It does not contain music or a fake dialogue-card movie.
+
+Never paste an API key into chat or commit it to the repository. If the Fish Audio key previously exposed in chat has not been rotated, revoke it and use a newly generated key in the GitHub secret.
+
+## Cinematic video generation
+The 41 blocks in `prompts/film_v1_shots.md` are the shot-generation plan, not completed clips. To create real moving footage, connect a video-generation provider such as Runway in ChatGPT and generate short clips from the corresponding blocks.
+
+Recommended sequence:
+1. Start with the prologue and the first station-arrival shots to validate visual continuity.
+2. Use the same Arkady, Homelander and Denis reference images for every generation batch.
+3. Generate one clear action per clip; use close-ups and reaction shots separately when character designs drift.
+4. Review the result against the continuity checklist before moving on.
+5. Assemble the moving shots with the separately generated dialogue and effects. Leave the music track empty so the user's own music can be added later.
+
+Do not use the former dialogue-card animatic as the finished film. The final deliverable must contain moving scenes, stable character designs and synchronized Russian dialogue.
