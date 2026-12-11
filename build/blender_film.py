@@ -75,30 +75,33 @@ def mat(name, color, metallic=0.0, roughness=0.55, emission=None):
     return material
 
 
-M = {
-    "blue": mat("Arkady cobalt suit", (0.025, 0.09, 0.52), .18, .32),
-    "red": mat("Arkady crimson cape", (.68, .018, .035), .08, .4),
-    "gold": mat("Hero emblem gold", (.95, .56, .08), .55, .28),
-    "navy": mat("Homelander midnight suit", (.012, .035, .12), .22, .3),
-    "cape_navy": mat("Homelander dark cape", (.012, .02, .065), .08, .48),
-    "skin": mat("Warm skin", (.58, .34, .24), 0, .68),
-    "skin_light": mat("Denis skin", (.56, .37, .28), 0, .72),
-    "hair": mat("Dark hair", (.035, .024, .02), 0, .8),
-    "black": mat("Boots and gloves", (.018, .022, .03), .12, .48),
-    "coat": mat("Denis charcoal coat", (.075, .095, .12), .05, .72),
-    "shirt": mat("Denis shirt", (.45, .48, .5), 0, .8),
-    "concrete": mat("Concrete", (.25, .28, .31), 0, .88),
-    "asphalt": mat("Wet asphalt", (.045, .055, .07), .12, .35),
-    "glass": mat("Blue tinted glass", (.025, .14, .2), .45, .2),
-    "steel": mat("Brushed steel", (.31, .36, .4), .76, .25),
-    "wood": mat("Railway sleepers", (.16, .075, .035), 0, .86),
-    "warm": mat("Warm brick", (.34, .19, .12), 0, .85),
-    "cloud": mat("Storm clouds", (.62, .7, .78), 0, .9),
-    "earth": mat("Planet blue", (.025, .12, .44), .08, .5),
-    "green": mat("Portal emerald", (.015, .62, .09), .25, .25, (.01, .85, .08)),
-    "red_glow": mat("Red heat vision", (.95, .015, .005), .05, .2, (1, .01, .002)),
-    "screen": mat("Monitor glow", (.015, .35, .48), .12, .3, (.02, .5, .8)),
-}
+M = {}
+
+def init_materials():
+    return {
+        "blue": mat("Arkady cobalt suit", (0.025, 0.09, 0.52), .18, .32),
+        "red": mat("Arkady crimson cape", (.68, .018, .035), .08, .4),
+        "gold": mat("Hero emblem gold", (.95, .56, .08), .55, .28),
+        "navy": mat("Homelander midnight suit", (.012, .035, .12), .22, .3),
+        "cape_navy": mat("Homelander dark cape", (.012, .02, .065), .08, .48),
+        "skin": mat("Warm skin", (.58, .34, .24), 0, .68),
+        "skin_light": mat("Denis skin", (.56, .37, .28), 0, .72),
+        "hair": mat("Dark hair", (.035, .024, .02), 0, .8),
+        "black": mat("Boots and gloves", (.018, .022, .03), .12, .48),
+        "coat": mat("Denis charcoal coat", (.075, .095, .12), .05, .72),
+        "shirt": mat("Denis shirt", (.45, .48, .5), 0, .8),
+        "concrete": mat("Concrete", (.25, .28, .31), 0, .88),
+        "asphalt": mat("Wet asphalt", (.045, .055, .07), .12, .35),
+        "glass": mat("Blue tinted glass", (.025, .14, .2), .45, .2),
+        "steel": mat("Brushed steel", (.31, .36, .4), .76, .25),
+        "wood": mat("Railway sleepers", (.16, .075, .035), 0, .86),
+        "warm": mat("Warm brick", (.34, .19, .12), 0, .85),
+        "cloud": mat("Storm clouds", (.62, .7, .78), 0, .9),
+        "earth": mat("Planet blue", (.025, .12, .44), .08, .5),
+        "green": mat("Portal emerald", (.015, .62, .09), .25, .25, (.01, .85, .08)),
+        "red_glow": mat("Red heat vision", (.95, .015, .005), .05, .2, (1, .01, .002)),
+        "screen": mat("Monitor glow", (.015, .35, .48), .12, .3, (.02, .5, .8)),
+    }
 
 
 def add_mesh_object(name, mesh, location, scale, material, collection, parent=None):
@@ -477,7 +480,11 @@ def main():
 
     # Start with a clean file so the script is safe to rerun in CI.
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    global M
+    M = init_materials()
     scene = bpy.context.scene
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("Film_World")
     setup_scene(scene)
     animate_scene(manifest)
 
