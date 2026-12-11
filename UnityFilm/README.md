@@ -12,12 +12,13 @@ Open the `UnityFilm` folder in Unity Hub. Run **Arkady Film → Build All Locati
 The assembly builder reads the 41-entry shot manifest, creates a stage root for each distinct location, places the three proxy characters, generates per-shot actor blocking clips and camera moves, and assembles activation tracks for location and character cuts. The Timeline is scheduled continuously from 00:00 to 30:00.
 
 ## Status and limitations
-This is the first editable previs pass using primitive environment blockouts and proxy characters. The generated moves are root transforms and simple proxy gestures, not final rigged performance. Final character meshes, skinning, facial animation, Russian lip-sync, complete VFX, detailed set dressing and audio placement remain future production work. The Unity Editor has not been run in the authoring environment, so actual playback and rendering still need a Unity-side validation.
+This is the first editable previs pass using primitive environment blockouts and proxy characters. The generated moves are root transforms and simple proxy gestures, not final rigged performance. The render utility streams 1080x1920 RGBA frames from the Unity camera into FFmpeg; it creates an 8-second preview or a full 30-minute H.264 MP4. Final character meshes, skinning, facial animation, Russian lip-sync, complete VFX and detailed set dressing remain future production work. To include dialogue in the MP4, extract the 30-minute dialogue artifact and place `dialogue_mix_30min.mp3` at `Assets/Film/Audio/dialogue_mix_30min.mp3`; without it, the renderer exports video only. The Unity Editor has not been run in the authoring environment, so actual playback and rendering still need a Unity-side validation.
 
 ## Main assets
 - `Assets/Film/Data/FilmShotManifest.json` — canonical 41-shot edit plan.
 - `Assets/Film/Editor/FilmCinematicAssemblyBuilder.cs` — scene, set, camera and actor blocking generator.
 - `Assets/Film/Editor/FilmCinematicAssemblyValidator.cs` — generated assembly checks.
+- `Assets/Film/Editor/FilmRenderPipeline.cs` — preview and full MP4 renderer; requires FFmpeg on PATH or the `FFMPEG_PATH` environment variable.
 - `Assets/Film/Scenes/Film_Assembly.unity` — generated master assembly scene.
 - `Assets/Film/Timelines/Film_30_Minute_Master.playable` — generated master Timeline.
 - `Assets/Film/Animation/Generated/` — generated per-shot camera and actor clips.
