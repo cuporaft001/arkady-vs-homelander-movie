@@ -1,19 +1,18 @@
-name: Generate Russian dialogue package (no music)
+name: Prepare Russian dialogue stems for Unity (no music)
 
 on:
+  push:
+    branches:
+      - production/30min-film-v1
+    paths:
+      - build/generate_audio.py
+      - build/make_subtitles.py
+      - .github/workflows/produce.yml
   workflow_dispatch:
-    inputs:
-      model:
-        description: Fish Audio model
-        required: true
-        type: choice
-        options:
-          - s3-pro-free
-          - s3-pro
-        default: s3-pro-free
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: arkady-film-voice-production
@@ -21,20 +20,26 @@ concurrency:
 
 jobs:
   dialogue:
-    name: Generate the three Russian character voices
+    name: Align the three Russian character voices for Unity
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
       FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-      FISH_MODEL: ${{ inputs.model || 's3-pro-free' }}
       ARKADY_VOICE_ID: "34fee2fb5fd9464ba3c22c1c8b5f702d"
       HOMELANDER_VOICE_ID: "10f399ed80e64739bb0e713416a66d6e"
       WITNESS_VOICE_ID: "0a690dbeb3984a9f88cd39353880775f"
       REQUIRE_TTS: "1"
+      REUSE_EXISTING_AUDIO: "1"
+      PREVIOUS_AUDIO_DIR: out/pre_generated/audio
 
     steps:
       - name: Check out screenplay
         uses: actions/checkout@v4
+
+      - name: Download previously generated Fish Audio takes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48858905084 --name arkady-film-russian-voice-no-music --dir out/pre_generated
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,36 +56,30 @@ jobs:
       - name: Validate production scripts
         run: python -m compileall -q build
 
-      - name: Check credentials and voice mapping
+      - name: Validate cached voice clips
         shell: bash
         run: |
-          if [[ -z "$FISH_API_KEY" ]]; then
-            echo "::error::FISH_API_KEY is missing. Add a valid Fish Audio key in repository Actions secrets."
+          count=$(find out/pre_generated/audio -maxdepth 1 -name '*.mp3' | wc -l)
+          if [[ "$count" -ne 83 ]]; then
+            echo "::error::Expected 83 cached Fish Audio clips, found $count."
             exit 1
           fi
-          test -n "$ARKADY_VOICE_ID"
-          test -n "$HOMELANDER_VOICE_ID"
-          test -n "$WITNESS_VOICE_ID"
-          test "$ARKADY_VOICE_ID" != "$HOMELANDER_VOICE_ID"
-          test "$ARKADY_VOICE_ID" != "$WITNESS_VOICE_ID"
-          test "$HOMELANDER_VOICE_ID" != "$WITNESS_VOICE_ID"
 
-      - name: Generate dialogue only
+      - name: Build 30-minute dialogue stems
         run: python build/generate_audio.py
 
-      - name: Create Russian subtitles
+      - name: Create synchronized Russian subtitles
         run: python build/make_subtitles.py
 
-      - name: Upload dialogue package — no music
+      - name: Upload Unity dialogue package — no music
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-film-russian-voice-no-music
+          name: arkady-film-unity-dialogue-stems-30min-no-music
           path: |
-            out/dialogue.mp3
-            out/dialogue.wav
+            out/dialogue_mix_30min.mp3
             out/manifest.json
             out/subtitles.srt
             out/audio/*.mp3
-            out/audio/*.wav
+            out/stems/*.mp3
           if-no-files-found: error
           retention-days: 30
