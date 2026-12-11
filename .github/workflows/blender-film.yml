@@ -24,7 +24,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: arkady-blender-film
+  group: arkady-blender-film-render-v2
   cancel-in-progress: true
 
 jobs:
@@ -79,7 +79,7 @@ jobs:
         run: |
           mkdir -p out/blender
           if [[ "$MODE" == "preview" ]]; then
-            blender --background --factory-startup --python build/blender_film.py -- \
+            blender --background --factory-startup --python-exit-code 1 --python build/blender_film.py -- \
               --mode preview \
               --manifest UnityFilm/Assets/Film/Data/FilmShotManifest.json \
               --out out/blender
