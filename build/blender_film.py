@@ -347,19 +347,26 @@ def shot_camera_points(shot, index):
     return target, target+offset, target+offset+Vector((1.1 if index%2==0 else -1.1, 1.4, .45))
 
 
-def animate_scene(data):
+def animate_scene(data, start_seconds=0.0, end_seconds=1800.0):
+    selected_shots = [shot for shot in data["shots"] if float(shot["endSeconds"]) > start_seconds and float(shot["startSeconds"]) < end_seconds]
+    if not selected_shots:
+        raise ValueError("No shots overlap the requested render interval.")
+    print("BLENDER_SELECTED_SHOTS=" + ",".join(shot["id"] for shot in selected_shots), flush=True)
     all_set_objects = {}
-    for shot in data["shots"]:
+    for shot in selected_shots:
         key = shot["scene"]
         if key not in COLLECTIONS:
             COLLECTIONS[key] = build_stage(key)
         all_set_objects[key] = list(COLLECTIONS[key].all_objects)
 
-    for name in ("Arkady", "Homelander", "Denis"):
+    actor_names = sorted({name for shot in selected_shots for name in shot.get("characters", []) if name in ("Arkady", "Homelander", "Denis")})
+    for name in actor_names:
         build_character(name)
 
-    for shot in data["shots"]:
-        frame = frame_at(shot["startSeconds"])
+    for shot in selected_shots:
+        shot_start = max(float(shot["startSeconds"]), start_seconds)
+        shot_end = min(float(shot["endSeconds"]), end_seconds)
+        frame = frame_at(shot_start)
         active = set(shot.get("characters", []))
         stage = shot["scene"]
         for name, col in COLLECTIONS.items():
@@ -384,7 +391,7 @@ def animate_scene(data):
                 root.location = start
                 root.keyframe_insert(data_path="location", frame=frame)
                 root.location = end
-                root.keyframe_insert(data_path="location", frame=max(frame+1, frame_at(shot["endSeconds"])-1))
+                root.keyframe_insert(data_path="location", frame=max(frame+1, frame_at(shot_end)-1))
                 root.rotation_euler.z = 0 if name != "Homelander" else math.radians(-12)
                 root.keyframe_insert(data_path="rotation_euler", frame=frame)
                 root.rotation_euler.z += math.radians(7)
@@ -393,7 +400,7 @@ def animate_scene(data):
         target, cam_start, cam_end = shot_camera_points(shot, int(shot["id"]))
         CAMERA.location = cam_start
         CAMERA.keyframe_insert(data_path="location", frame=frame)
-        move_frame = min(frame_at(shot["endSeconds"])-1, frame + max(24, int((shot["endSeconds"]-shot["startSeconds"])*FPS*.78)))
+        move_frame = min(frame_at(shot["endSeconds"])-1, frame + max(24, int((shot_end-shot_start)*FPS*.78)))
         CAMERA.location = cam_end
         CAMERA.keyframe_insert(data_path="location", frame=max(frame+1, move_frame))
         TARGET.location = target
@@ -481,7 +488,6 @@ def main():
     if scene.world is None:
         scene.world = bpy.data.worlds.new("Film_World")
     setup_scene(scene)
-    animate_scene(manifest)
 
     runtime = 1800.0
     if args.mode == "preview":
@@ -498,6 +504,10 @@ def main():
         start_seconds, end_seconds = 0.0, runtime
         width, height = 1080, 1920
         samples = 8
+
+    print("BLENDER_SCENE_BUILD_BEGIN interval=%.2f-%.2f" % (start_seconds, end_seconds), flush=True)
+    animate_scene(manifest, start_seconds, end_seconds)
+    print("BLENDER_SCENE_BUILD_DONE objects=%d" % len(bpy.data.objects), flush=True)
 
     scene.render.resolution_x = width
     scene.render.resolution_y = height
