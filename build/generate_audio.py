@@ -29,6 +29,7 @@ REQUIRE_TTS = os.getenv("REQUIRE_TTS", "0").strip().lower() in {"1", "true", "ye
 REUSE_EXISTING = os.getenv("REUSE_EXISTING_AUDIO", "0").strip().lower() in {"1", "true", "yes"}
 PREVIOUS_AUDIO = pathlib.Path(os.getenv("PREVIOUS_AUDIO_DIR", str(ROOT / "out" / "pre_generated" / "audio")))
 RUNTIME = 1800.0
+CUE_TIMING_REVISION = 2
 GAP_SECONDS = 0.30
 MAX_ATTEMPTS = 4
 VOICES = {
@@ -238,6 +239,7 @@ def main():
     manifest_path = OUT / "manifest.json"
     manifest_path.write_text(json.dumps({
         "runtime_seconds": RUNTIME,
+        "cue_timing_revision": CUE_TIMING_REVISION,
         "language": "ru-RU",
         "music_enabled": False,
         "speakers": VOICES,
