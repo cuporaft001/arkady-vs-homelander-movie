@@ -1,1 +1,20 @@
-# arkady-vs-homelander-movie
+# Аркадий Паровозов против Хоумлендера
+
+**Основной движок фильма: Unreal Engine 5.** Репозиторий GitHub — единственное место хранения проекта и автоматизации.
+
+## Структура
+- `ArkadyVsHomelander.uproject` — проект UE 5.6.
+- `Source/ArkadyFilm/` — C++ модуль и цели Game/Editor.
+- `01_production_bible.md`, `02_decisions.md`, `script/`, `prompts/` — творческая документация.
+- `build/` — генерация диалогового аудио и вспомогательного аниматика.
+- `.github/workflows/ue5-preflight.yml` — проверка структуры проекта.
+- `.github/workflows/produce.yml` — отдельный workflow озвучки/аниматика.
+
+## Честное ограничение GitHub Actions
+Стандартный GitHub-hosted runner не содержит UE5 и выделенного GPU. Поэтому preflight проверяет файлы проекта, но не заявляет, что собрал UE5 или отрендерил 3D-кадры. Для реального UE5 build/render нужен runner с установленным UE5 и подходящим GPU; эта конфигурация не создаётся и не оплачивается автоматически.
+
+## Запуск проверки
+GitHub → Actions → **UE5 project preflight** → Run workflow.
+
+## Озвучка
+Для генерации через Fish Audio нужен секрет репозитория `FISH_API_KEY`. Никогда не помещайте API-ключ в исходники. Озвучка и текстовый аниматик — вспомогательный этап, не финальный 3D-фильм.
