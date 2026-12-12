@@ -15,7 +15,7 @@ on:
         description: Fish Audio voice/model ID for Arkady
         required: true
         type: string
-        default: "34fee2fb5fd9464ba3c22c1c8b5f702d"
+        default: "887a410da8fa40b1902115a56779bbcc"
       homelander_voice_id:
         description: Fish Audio voice/model ID for Homelander
         required: true
