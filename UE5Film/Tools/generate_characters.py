@@ -293,7 +293,7 @@ def denis(x):
     cube("DENIS | bag clasp",(x+.34,-.34,3.05),(.08,.025,.05),GOLD,.012)
 
 def export_selected(path):
-    bpy.ops.object.select_all(action='SELECT')
+    # Export only the explicitly selected character objects; do not select the whole scene here.
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True,
                               export_apply=True, export_materials='EXPORT')
 
