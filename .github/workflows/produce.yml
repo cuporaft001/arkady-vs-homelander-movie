@@ -55,7 +55,7 @@ jobs:
       - name: Validate authoritative screenplay
         run: |
           test -s SCREENPLAY_30MIN_FINAL.md
-          grep -q 'ARKADY \\[' SCREENPLAY_30MIN_FINAL.md
+          grep -Fq 'ARKADY [' SCREENPLAY_30MIN_FINAL.md
           grep -q '29:50–30:00' SCREENPLAY_30MIN_FINAL.md
 
       - name: Generate expressive 30-minute dialogue stems
