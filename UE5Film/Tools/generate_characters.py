@@ -251,3 +251,25 @@ def homelander(x):
     cube("HOMELANDER | black gold belt",(x,-.34,2.65),(1.05,.12,.16),BLACK,.035)
     cyl("HOMELANDER | belt medallion",(x,-.425,2.65),.13,.045,GOLD,40,(math.pi/2,0,0))
 
+def export_selected(path):
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True,
+                              export_apply=True, export_materials='EXPORT')
+
+# Export each character independently, then the combined composition.
+clear_scene()
+arkady(-1.35)
+bpy.ops.object.select_all(action='DESELECT')
+for obj in bpy.context.scene.objects:
+    if obj.name.startswith("ARKADY"): obj.select_set(True)
+export_selected(os.path.join(OUT, "Arkady_Parovozov_v01.glb"))
+
+bpy.ops.object.select_all(action='DESELECT')
+homelander(1.35)
+for obj in bpy.context.scene.objects:
+    if obj.name.startswith("HOMELANDER"): obj.select_set(True)
+export_selected(os.path.join(OUT, "Homelander_v01.glb"))
+
+bpy.ops.object.select_all(action='SELECT')
+export_selected(os.path.join(OUT, "Arkady_vs_Homelander_v01.glb"))
+print("EXPORT_OK", sorted(os.listdir(OUT)))
