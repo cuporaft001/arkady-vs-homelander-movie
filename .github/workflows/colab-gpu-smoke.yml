@@ -65,7 +65,7 @@ jobs:
                   print(p.stderr, file=sys.stderr)
               return p.returncode
 
-          print("COLAB_GPU_REQUESTED=" + os.environ.get("COLAB_GPU", "T4"))
+          print("COLAB_GPU_REQUESTED=" + (sys.argv[1] if len(sys.argv) > 1 else "unspecified"))
           print("PYTHON=" + sys.version.replace("\\n", " "))
           print("PLATFORM=" + platform.platform())
           rc = run(["nvidia-smi"])
@@ -84,7 +84,7 @@ jobs:
           except ImportError:
               print("TORCH_NOT_PREINSTALLED=true")
           PY
-          colab --auth=adc run --gpu "$COLAB_GPU" --env "COLAB_GPU=$COLAB_GPU" "$RUNNER_TEMP/colab_gpu_check.py"
+          colab --auth=adc run --gpu "$COLAB_GPU" "$RUNNER_TEMP/colab_gpu_check.py" "$COLAB_GPU"
 
       - name: Remove temporary credentials
         if: always()
