@@ -1,10 +1,11 @@
-name: Prepare Russian dialogue stems for Unity (no music)
+name: Prepare expressive Russian dialogue stems for Unity (no music)
 
 on:
   push:
     branches:
       - production/30min-film-v1
     paths:
+      - SCREENPLAY_30MIN_FINAL.md
       - build/generate_audio.py
       - build/make_subtitles.py
       - .github/workflows/produce.yml
@@ -20,26 +21,21 @@ concurrency:
 
 jobs:
   dialogue:
-    name: Align the three Russian character voices for Unity
+    name: Generate expressive Russian character voices for Unity
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
       FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-      ARKADY_VOICE_ID: "34fee2fb5fd9464ba3c22c1c8b5f702d"
+      ARKADY_VOICE_ID: "887a410da8fa40b1902115a56779bbcc"
       HOMELANDER_VOICE_ID: "10f399ed80e64739bb0e713416a66d6e"
       WITNESS_VOICE_ID: "0a690dbeb3984a9f88cd39353880775f"
+      FISH_MODEL: "s3-pro-free"
       REQUIRE_TTS: "1"
-      REUSE_EXISTING_AUDIO: "1"
-      PREVIOUS_AUDIO_DIR: out/pre_generated/audio
+      REUSE_EXISTING_AUDIO: "0"
 
     steps:
       - name: Check out screenplay
         uses: actions/checkout@v4
-
-      - name: Download previously generated Fish Audio takes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run download 48858905084 --name arkady-film-russian-voice-no-music --dir out/pre_generated
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -56,25 +52,22 @@ jobs:
       - name: Validate production scripts
         run: python -m compileall -q build
 
-      - name: Validate cached voice clips
-        shell: bash
+      - name: Validate authoritative screenplay
         run: |
-          count=$(find out/pre_generated/audio -maxdepth 1 -name '*.mp3' | wc -l)
-          if [[ "$count" -ne 83 ]]; then
-            echo "::error::Expected 83 cached Fish Audio clips, found $count."
-            exit 1
-          fi
+          test -s SCREENPLAY_30MIN_FINAL.md
+          grep -q 'ARKADY \\[' SCREENPLAY_30MIN_FINAL.md
+          grep -q '29:50–30:00' SCREENPLAY_30MIN_FINAL.md
 
-      - name: Build 30-minute dialogue stems
+      - name: Generate expressive 30-minute dialogue stems
         run: python build/generate_audio.py
 
       - name: Create synchronized Russian subtitles
         run: python build/make_subtitles.py
 
-      - name: Upload Unity dialogue package — no music
+      - name: Upload expressive Unity dialogue package — no music
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-film-unity-dialogue-stems-30min-no-music
+          name: arkady-film-unity-dialogue-stems-30min-expressive-no-music
           path: |
             out/dialogue_mix_30min.mp3
             out/manifest.json
