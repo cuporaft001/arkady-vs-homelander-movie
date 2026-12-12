@@ -65,9 +65,25 @@ jobs:
           test -f Source/ArkadyFilm.Target.cs
           test -f Source/ArkadyFilmEditor.Target.cs
           echo "C++ source skeleton: present"
-      - name: Validate Python source syntax
+      - name: Validate Python source syntax and demo scene generator
         run: |
           python -m compileall -q build Content/Python
+          test -s Content/Python/create_demo_scene.py
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          source = Path("Content/Python/create_demo_scene.py").read_text(encoding="utf-8")
+          ast.parse(source)
+          for required in (
+              "/Game/Maps/Demo_Station",
+              "/Game/Cinematics/LS_Demo_Station",
+              "DEMO_CAM_01_WIDE",
+              "DEMO_CAM_04_HEROES_AND_DENIS",
+              "35 * FPS",
+          ):
+              assert required in source, f"Demo scene missing: {required}"
+          print("PASS: standalone 35-second railway demo generator is present and parses.")
+          PY
           echo "Python syntax: OK"
       - name: Explain engine build limitation
         run: |
