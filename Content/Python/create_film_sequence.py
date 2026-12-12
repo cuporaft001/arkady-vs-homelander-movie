@@ -39,6 +39,8 @@ def make_binding_id(binding):
 
 
 def main():
+    level_path = "/Game/Maps/FilmMaster"
+    unreal.EditorLevelLibrary.new_level(level_path)
     plan = load_plan()
     sequence = create_or_replace_sequence()
     fps = int(plan["frame_rate"])
@@ -71,6 +73,7 @@ def main():
         section.set_camera_binding_id(make_binding_id(binding))
 
     unreal.EditorAssetLibrary.save_loaded_asset(sequence)
+    unreal.EditorLevelLibrary.save_current_level()
     unreal.log("Created cinematic sequence with {} camera shots.".format(len(shots)))
     unreal.log("Next: add environment, character assets, animation, lighting and VFX.")
 
