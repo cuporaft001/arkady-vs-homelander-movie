@@ -1,20 +1,20 @@
 # Аркадий Паровозов против Хоумлендера
 
-**Основной движок фильма: Unreal Engine 5.** Репозиторий GitHub — единственное место хранения проекта и автоматизации.
+**Основной движок: Unreal Engine 5.6.** GitHub — единственное хранилище проекта и платформа автоматизации.
 
-## Структура
-- `ArkadyVsHomelander.uproject` — проект UE 5.6.
-- `Source/ArkadyFilm/` — C++ модуль и цели Game/Editor.
-- `01_production_bible.md`, `02_decisions.md`, `script/`, `prompts/` — творческая документация.
-- `build/` — генерация диалогового аудио и вспомогательного аниматика.
-- `.github/workflows/ue5-preflight.yml` — проверка структуры проекта.
-- `.github/workflows/produce.yml` — отдельный workflow озвучки/аниматика.
+## Что уже есть
+- ArkadyVsHomelander.uproject — проект UE5.
+- Source/ArkadyFilm/ — C++ модуль и цели Game/Editor.
+- Content/Python/film_shot_plan.json — шесть локаций и план камер.
+- Content/Python/create_film_sequence.py — генератор greybox-сцен, камер и Sequencer.
+- CINEMATIC_ASSEMBLY.md — инструкция запуска генератора в UE5.
+- .github/workflows/ue5-preflight.yml — проверка структуры проекта и исходников.
+- build/ — вспомогательная генерация озвучки и аниматика.
 
-## Честное ограничение GitHub Actions
-Стандартный GitHub-hosted runner не содержит UE5 и выделенного GPU. Поэтому preflight проверяет файлы проекта, но не заявляет, что собрал UE5 или отрендерил 3D-кадры. Для реального UE5 build/render нужен runner с установленным UE5 и подходящим GPU; эта конфигурация не создаётся и не оплачивается автоматически.
+## Запуск первой сцены
+Открой проект в Unreal Engine 5.6 и выполни Content/Python/create_film_sequence.py через Tools → Execute Python Script. Скрипт создаёт уровень /Game/Maps/FilmMaster, шесть серых blockout-локаций и последовательность /Game/Cinematics/LS_Film_Master.
 
-## Запуск проверки
-GitHub → Actions → **UE5 project preflight** → Run workflow.
+## Ограничения
+Созданный greybox — только постановочная основа. Финальные модели персонажей, риги, анимация, материалы, освещение, VFX, синхронизация диалогов и рендер ещё не сделаны. Обычный бесплатный GitHub Actions runner не содержит UE5 или выделенного GPU и не может выполнить редакторский рендер.
 
-## Озвучка
-Для генерации через Fish Audio нужен секрет репозитория `FISH_API_KEY`. Никогда не помещайте API-ключ в исходники. Озвучка и текстовый аниматик — вспомогательный этап, не финальный 3D-фильм.
+Fish Audio API key должен храниться только в GitHub Actions Secrets как FISH_API_KEY.
