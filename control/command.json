@@ -1,0 +1,6 @@
+{
+  "request_id": "idle",
+  "command": "none",
+  "created_at": "2026-12-13T00:00:00Z",
+  "note": "Control channel initialized. Replace this file with a new request to queue work."
+}
