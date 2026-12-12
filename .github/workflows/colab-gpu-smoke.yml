@@ -2,7 +2,7 @@ name: Build character animation in Google Colab
 on:
   push:
     branches:
-      - production/30min-film-v1
+      - colab-30min-film-v1
     paths:
       - 'UE5Film/Tools/generate_characters.py'
       - 'UE5Film/Tools/rig_characters.py'
