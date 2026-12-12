@@ -1,43 +1,48 @@
-name: Colab GPU connectivity test
+name: Build character animation in Google Colab
 
 on:
+  push:
+    branches:
+      - production/30min-film-v1
+    paths:
+      - 'UE5Film/Tools/generate_characters.py'
+      - 'UE5Film/Tools/rig_characters.py'
+      - 'UE5Film/Tools/animate_characters.py'
+      - 'UE5Film/Tools/colab_animation_job.py'
+      - '.github/workflows/colab-gpu-smoke.yml'
   workflow_dispatch:
     inputs:
       gpu:
-        description: "Colab accelerator (availability depends on your account and quota)"
+        description: Colab accelerator
         required: true
         type: choice
-        options:
-          - T4
-          - L4
-          - A100
+        options: [T4, L4, A100]
         default: T4
 
 permissions:
   contents: read
 
 concurrency:
-  group: colab-gpu-smoke
+  group: avh-colab-character-animation
   cancel-in-progress: false
 
 jobs:
-  gpu-smoke:
-    name: Verify authenticated Colab GPU runtime
+  animate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/colab-adc.json
-      COLAB_GPU: ${{ inputs.gpu }}
+      COLAB_GPU: ${{ inputs.gpu || 'T4' }}
     steps:
-      - name: Check out repository
+      - name: Checkout production branch
         uses: actions/checkout@v4
 
-      - name: Require Colab ADC secret without printing it
+      - name: Configure Colab ADC without exposing credentials
         env:
           COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
         run: |
           if [ -z "$COLAB_ADC_JSON" ]; then
-            echo "::error::Repository secret COLAB_ADC_JSON is not configured."
+            echo "::error::COLAB_ADC_JSON secret is missing."
             exit 1
           fi
           printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
@@ -49,44 +54,79 @@ jobs:
           python -m pip install google-colab-cli
           colab version
 
-      - name: Provision Colab GPU and run hardware diagnostics
+      - name: Package character source for Colab
         run: |
-          cat > "$RUNNER_TEMP/colab_gpu_check.py" <<'PY'
-          import json
-          import os
-          import platform
-          import subprocess
-          import sys
+          tar -czf "$RUNNER_TEMP/avh_source.tar.gz" \
+            UE5Film/Tools/generate_characters.py \
+            UE5Film/Tools/rig_characters.py \
+            UE5Film/Tools/animate_characters.py
+          test -s "$RUNNER_TEMP/avh_source.tar.gz"
 
-          def run(args):
-              p = subprocess.run(args, text=True, capture_output=True)
-              print(p.stdout)
-              if p.stderr:
-                  print(p.stderr, file=sys.stderr)
-              return p.returncode
+      - name: Provision Colab GPU runtime
+        run: colab --auth=adc new -s avh-animation --gpu "$COLAB_GPU"
 
-          print("COLAB_GPU_REQUESTED=" + (sys.argv[1] if len(sys.argv) > 1 else "unspecified"))
-          print("PYTHON=" + sys.version.replace("\\n", " "))
-          print("PLATFORM=" + platform.platform())
-          rc = run(["nvidia-smi"])
-          if rc != 0:
-              raise SystemExit("Colab runtime did not expose an NVIDIA GPU")
-          try:
-              import torch
-              print("TORCH_VERSION=" + torch.__version__)
-              print("TORCH_CUDA_AVAILABLE=" + str(torch.cuda.is_available()))
-              if torch.cuda.is_available():
-                  print("TORCH_GPU=" + torch.cuda.get_device_name(0))
-                  x = torch.randn((1024, 1024), device="cuda")
-                  y = x @ x
-                  torch.cuda.synchronize()
-                  print("CUDA_MATRIX_TEST=PASS")
-          except ImportError:
-              print("TORCH_NOT_PREINSTALLED=true")
+      - name: Transfer project source to Colab
+        run: colab --auth=adc upload -s avh-animation "$RUNNER_TEMP/avh_source.tar.gz" /content/avh_source.tar.gz
+
+      - name: Run real character rigging and animation in Colab
+        run: colab --auth=adc exec -s avh-animation -f UE5Film/Tools/colab_animation_job.py
+
+      - name: Retrieve animation exports from Colab
+        run: colab --auth=adc download -s avh-animation /content/avh_animation_outputs.tar.gz "$RUNNER_TEMP/avh_animation_outputs.tar.gz"
+
+      - name: Stop Colab runtime
+        if: always()
+        run: colab --auth=adc stop -s avh-animation || true
+
+      - name: Validate GLB animation, character FBX files and preview
+        run: |
+          python - <<'PY'
+          import json, pathlib, struct, tarfile, os
+          archive = pathlib.Path(os.environ["RUNNER_TEMP"]) / "avh_animation_outputs.tar.gz"
+          assert archive.is_file() and archive.stat().st_size > 1000, "Colab output archive missing"
+          out = pathlib.Path("out/colab-animation")
+          out.mkdir(parents=True, exist_ok=True)
+          with tarfile.open(archive, "r:gz") as tf:
+              tf.extractall(out)
+          required = [
+              "Arkady_Homelander_Denis_AnimationTest.glb",
+              "Arkady_Parovozov_AnimationTest.fbx",
+              "Homelander_AnimationTest.fbx",
+              "Denis_Orlov_AnimationTest.fbx",
+              "AVH_AnimationTest.blend",
+              "animation_report.json",
+          ]
+          for name in required:
+              p = out / name
+              assert p.is_file() and p.stat().st_size > 1000, f"Missing/empty {name}"
+          glb = (out / required[0]).read_bytes()
+          magic, version, total = struct.unpack_from("<4sII", glb, 0)
+          assert magic == b"glTF" and version == 2 and total == len(glb), "Invalid GLB"
+          chunk_len, chunk_type = struct.unpack_from("<I4s", glb, 12)
+          assert chunk_type == b"JSON", "Missing GLB JSON chunk"
+          doc = json.loads(glb[20:20+chunk_len].decode("utf-8"))
+          assert len(doc.get("skins", [])) >= 3, f"Expected 3 skinned rigs, got {len(doc.get('skins', []))}"
+          animations = doc.get("animations", [])
+          assert animations, "No animation clips exported"
+          channels = sum(len(a.get("channels", [])) for a in animations)
+          assert channels >= 15, f"Insufficient animation channels: {channels}"
+          report = json.loads((out / "animation_report.json").read_text())
+          assert report.get("status") == "built"
+          assert set(report.get("characters", {})) == {"ARKADY", "HOMELANDER", "DENIS"}
+          print("VALIDATION_PASS", {"glb_bytes":len(glb),"skins":len(doc["skins"]),
+                "animations":len(animations),"channels":channels})
+          print(json.dumps(report, ensure_ascii=False, indent=2))
           PY
-          colab --auth=adc run --gpu "$COLAB_GPU" "$RUNNER_TEMP/colab_gpu_check.py" "$COLAB_GPU"
 
-      - name: Remove temporary credentials
+      - name: Upload verified Colab animation outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: avh-colab-character-animation-test-12s
+          path: out/colab-animation/*
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove temporary Google credentials
         if: always()
         run: |
           if [ -f "$GOOGLE_APPLICATION_CREDENTIALS" ]; then
