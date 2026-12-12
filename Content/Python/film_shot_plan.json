@@ -1,0 +1,114 @@
+{
+  "project": "Arkady vs Homelander",
+  "engine": "Unreal Engine 5.6",
+  "frame_rate": 24,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "sequence": "LS_Film_Master",
+  "shots": [
+    {
+      "name": "SHOT_010_Station_Establishing",
+      "start_frame": 0,
+      "end_frame": 2160,
+      "location": [
+        0,
+        0,
+        420
+      ],
+      "rotation": [
+        -8,
+        0,
+        -12
+      ],
+      "focal_length_mm": 28,
+      "description": "Вертикальный общий план станции на закате; рельсы ведут взгляд в глубину."
+    },
+    {
+      "name": "SHOT_020_Homelander_Landing",
+      "start_frame": 2160,
+      "end_frame": 4320,
+      "location": [
+        650,
+        -250,
+        240
+      ],
+      "rotation": [
+        -4,
+        0,
+        -145
+      ],
+      "focal_length_mm": 35,
+      "description": "Низкий ракурс приземления Хоумлендера; дым и разрушения добавляются отдельными VFX-проходами."
+    },
+    {
+      "name": "SHOT_030_Arkady_Entrance",
+      "start_frame": 4320,
+      "end_frame": 6480,
+      "location": [
+        -420,
+        -180,
+        190
+      ],
+      "rotation": [
+        -2,
+        0,
+        35
+      ],
+      "focal_length_mm": 50,
+      "description": "Средний план Аркадия на фоне сигнального огня; плащ и эмблема читаются."
+    },
+    {
+      "name": "SHOT_040_Confrontation",
+      "start_frame": 6480,
+      "end_frame": 8640,
+      "location": [
+        0,
+        -700,
+        170
+      ],
+      "rotation": [
+        -2,
+        0,
+        0
+      ],
+      "focal_length_mm": 40,
+      "description": "Ось дуэли двух героев; отдельные крупные планы создаются следующим проходом."
+    },
+    {
+      "name": "SHOT_050_Stratosphere",
+      "start_frame": 8640,
+      "end_frame": 10800,
+      "location": [
+        0,
+        0,
+        1800
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "focal_length_mm": 24,
+      "description": "Высотный establishing shot; планета и облака будут отдельными окружением и материалами."
+    },
+    {
+      "name": "SHOT_060_Industrial_Finale",
+      "start_frame": 10800,
+      "end_frame": 12960,
+      "location": [
+        -500,
+        -600,
+        300
+      ],
+      "rotation": [
+        -5,
+        0,
+        25
+      ],
+      "focal_length_mm": 32,
+      "description": "Индустриальная зона и красный сигнал; финальная ловушка строится отдельной постановкой."
+    }
+  ]
+}
