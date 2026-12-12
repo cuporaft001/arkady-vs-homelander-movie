@@ -19,8 +19,48 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy
+          sudo apt-get install -y blender python3-pip
           blender --version
+          BLENDER_PY=$(blender --background --python-expr "import bpy; print(bpy.app.binary_path_python)" 2>&1 | grep -E '^/.*python[0-9.]*
+      - name: Generate GLB files
+        run: |
+          blender --background --python UE5Film/Tools/generate_characters.py
+      - name: Validate GLB containers
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, struct
+          root = pathlib.Path("UE5Film/Tools/Exports")
+          expected = [
+              "Arkady_Parovozov_v01.glb",
+              "Homelander_v01.glb",
+              "Denis_Orlov_v01.glb",
+              "Arkady_Homelander_Denis_v01.glb",
+          ]
+          for name in expected:
+              path = root / name
+              data = path.read_bytes()
+              magic, version, total = struct.unpack_from("<4sII", data, 0)
+              assert magic == b"glTF", f"{name}: invalid GLB magic"
+              assert version == 2, f"{name}: unexpected GLB version {version}"
+              assert total == len(data), f"{name}: file length mismatch"
+              chunk_len, chunk_type = struct.unpack_from("<I4s", data, 12)
+              assert chunk_type == b"JSON", f"{name}: missing JSON chunk"
+              doc = json.loads(data[20:20+chunk_len].decode("utf-8"))
+              assert doc.get("meshes"), f"{name}: no meshes exported"
+              print(f"PASS {name}: {len(doc['meshes'])} meshes, {len(data)} bytes")
+          PY
+      - name: Upload GLB models
+        uses: actions/upload-artifact@v4
+        with:
+          name: arkady-homelander-denis-glb-models
+          path: UE5Film/Tools/Exports/*.glb
+          if-no-files-found: error
+          retention-days: 14
+ | tail -n 1)
+          echo "Blender Python: $BLENDER_PY"
+          test -x "$BLENDER_PY"
+          "$BLENDER_PY" -m ensurepip --upgrade || true
+          "$BLENDER_PY" -m pip install --upgrade pip numpy
       - name: Generate GLB files
         run: |
           PYTHONPATH=/usr/lib/python3/dist-packages blender --background --python UE5Film/Tools/generate_characters.py
