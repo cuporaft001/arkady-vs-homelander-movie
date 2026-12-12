@@ -29,7 +29,7 @@ CONTROL_BRANCH = "colab-control"
 API = f"https://api.github.com/repos/{REPO}"
 POLL_SECONDS = 20
 MAX_UPLOAD_FILE_BYTES = 90 * 1024 * 1024
-TOKEN = userdata.get("GITHUB_TOKEN")
+TOKEN = os.environ.get("GITHUB_TOKEN") or userdata.get("GITHUB_TOKEN")
 
 if not TOKEN:
     raise RuntimeError(
