@@ -33,7 +33,7 @@ jobs:
           assert len(plan["shots"]) >= 6
           for shot in plan["shots"]:
               assert shot["end_frame"] > shot["start_frame"]
-              assert len(shot["location"]) == 3 and len(shot["rotation"]) == 3
+              assert len(shot["location"]) == 3 and len(shot["target"]) == 3
           print(f"UE5 descriptor valid; {len(plan['shots'])} cinematic shots validated.")
           PY
       - name: Validate C++ project skeleton
