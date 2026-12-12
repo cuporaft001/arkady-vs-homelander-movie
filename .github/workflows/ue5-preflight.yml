@@ -15,17 +15,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate project descriptor
+      - name: Validate project descriptor and cinematic plan
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          p = Path("ArkadyVsHomelander.uproject")
-          data = json.loads(p.read_text(encoding="utf-8"))
-          assert data["FileVersion"] == 3
-          assert data["Modules"][0]["Name"] == "ArkadyFilm"
-          assert data["Modules"][0]["Type"] == "Runtime"
-          print("UE project descriptor: valid")
+          project = json.loads(Path("ArkadyVsHomelander.uproject").read_text(encoding="utf-8"))
+          assert project["FileVersion"] == 3
+          assert project["EngineAssociation"] == "5.6"
+          assert project["Modules"][0]["Name"] == "ArkadyFilm"
+          enabled = {p["Name"] for p in project.get("Plugins", []) if p.get("Enabled")}
+          for plugin in ("PythonScriptPlugin", "SequencerScripting", "MovieRenderPipeline"):
+              assert plugin in enabled, f"Missing enabled plugin: {plugin}"
+          plan = json.loads(Path("Content/Python/film_shot_plan.json").read_text(encoding="utf-8"))
+          assert plan["frame_rate"] == 24
+          assert plan["resolution"] == {"width": 1080, "height": 1920}
+          assert len(plan["shots"]) >= 6
+          for shot in plan["shots"]:
+              assert shot["end_frame"] > shot["start_frame"]
+              assert len(shot["location"]) == 3 and len(shot["rotation"]) == 3
+          print(f"UE5 descriptor valid; {len(plan['shots'])} cinematic shots validated.")
           PY
       - name: Validate C++ project skeleton
         run: |
@@ -34,10 +43,10 @@ jobs:
           test -f Source/ArkadyFilm.Target.cs
           test -f Source/ArkadyFilmEditor.Target.cs
           echo "C++ source skeleton: present"
-      - name: Validate existing production scripts
+      - name: Validate Python source syntax
         run: |
-          python -m compileall -q build
-          echo "Production Python scripts: syntax OK"
+          python -m compileall -q build Content/Python
+          echo "Python syntax: OK"
       - name: Explain engine build limitation
         run: |
           echo "This runner does not include Unreal Engine 5."
