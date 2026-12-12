@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/colab-adc.json
+      GOOGLE_APPLICATION_CREDENTIALS: /tmp/colab-adc.json
       COLAB_GPU: T4
     steps:
       - name: Checkout production branch
