@@ -32,7 +32,8 @@ jobs:
           expected = [
               "Arkady_Parovozov_v01.glb",
               "Homelander_v01.glb",
-              "Arkady_vs_Homelander_v01.glb",
+              "Denis_Orlov_v01.glb",
+              "Arkady_Homelander_Denis_v01.glb",
           ]
           for name in expected:
               path = root / name
@@ -50,7 +51,7 @@ jobs:
       - name: Upload GLB models
         uses: actions/upload-artifact@v4
         with:
-          name: arkady-homelander-glb-models
+          name: arkady-homelander-denis-glb-models
           path: UE5Film/Tools/Exports/*.glb
           if-no-files-found: error
           retention-days: 14
