@@ -17,22 +17,20 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Install Blender and its Python dependencies
+      - name: Install Blender and NumPy
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender python3-pip
+          sudo apt-get install -y blender python3-numpy
           blender --version
-          BLENDER_PY=$(blender --background --python-expr "import bpy; print(bpy.app.binary_path_python)" 2>&1 | grep -E '^/.*python[0-9.]*$' | tail -n 1)
-          echo "Blender Python: $BLENDER_PY"
-          test -x "$BLENDER_PY"
-          "$BLENDER_PY" -m ensurepip --upgrade || true
-          "$BLENDER_PY" -m pip install --upgrade pip numpy
+          python3 -c "import numpy; print('System NumPy:', numpy.__version__)"
 
       - name: Generate GLB files
+        env:
+          PYTHONPATH: /usr/lib/python3/dist-packages
         run: |
           blender --background --python UE5Film/Tools/generate_characters.py
 
-      - name: Validate GLB containers and character separation
+      - name: Validate GLB containers
         run: |
           python3 - <<'PY'
           import json, pathlib, struct
