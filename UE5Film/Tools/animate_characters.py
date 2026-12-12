@@ -62,6 +62,18 @@ def create_action(rig, name):
     rig.animation_data.action = action
     return action
 
+def animate_steps(rig, frames, stride=0.22, backwards=False):
+    """Key a compact alternating walk/backpedal cycle on the actual leg bones."""
+    direction = -1.0 if backwards else 1.0
+    for index, frame in enumerate(frames):
+        phase = (index % 4) * (math.pi / 2.0)
+        for side, phase_offset in (("L", 0.0), ("R", math.pi)):
+            swing = math.sin(phase + phase_offset) * stride * direction
+            bend = max(0.0, math.sin(phase + phase_offset)) * stride * 1.15
+            key_bone(rig, "thigh." + side, frame, (swing, 0.0, 0.0))
+            key_bone(rig, "shin." + side, frame, (bend, 0.0, 0.0))
+            key_bone(rig, "foot." + side, frame, (-bend * 0.35, 0.0, 0.0))
+
 def animate_arkady(rig):
     create_action(rig, "ARKADY_FlyIn_Brake_Land")
     # Starts outside the frame, arrives quickly, brakes, then settles into a
@@ -85,6 +97,11 @@ def animate_arkady(rig):
             key_bone(rig, "upper_arm." + side, f, shoulder if side == "L" else (-shoulder[0], shoulder[1], -shoulder[2]))
         key_bone(rig, "head", f, head)
         key_bone(rig, "chest", f, chest)
+    # Legs tuck during flight and extend for the landing.
+    for f, thigh, shin in [(1, 0.28, -0.18), (48, 0.20, -0.10), (96, 0.08, -0.04), (132, 0.0, 0.0), (END, 0.0, 0.0)]:
+        for side in ("L", "R"):
+            key_bone(rig, "thigh." + side, f, (thigh, 0.0, 0.0))
+            key_bone(rig, "shin." + side, f, (shin, 0.0, 0.0))
     # Cape follows the flight and settles after landing.
     for f, angle in [(1, -0.35), (48, -0.22), (96, 0.18), (132, 0.02), (END, 0.0)]:
         key_bone(rig, "cape", f, (angle, 0.0, 0.0))
@@ -112,6 +129,7 @@ def animate_homelander(rig):
         key_bone(rig, "chest", f, chest)
         for side in ("L", "R"):
             key_bone(rig, "upper_arm." + side, f, (arm, 0.0, 0.0))
+    animate_steps(rig, list(range(1, 146, 12)), stride=0.20, backwards=False)
     set_interpolation(rig)
 
 def animate_denis(rig):
@@ -135,6 +153,10 @@ def animate_denis(rig):
         key_bone(rig, "head", f, head)
         key_bone(rig, "chest", f, chest)
         key_bone(rig, "upper_arm.R", f, (arm, 0.0, 0.0))
+    animate_steps(rig, list(range(1, 146, 12)), stride=0.15, backwards=True)
+    # Keep the phone hand lifted toward the evidence being recorded.
+    for f, bend in [(1, -0.10), (72, -0.18), (144, -0.22), (END, -0.22)]:
+        key_bone(rig, "forearm.R", f, (bend, 0.0, 0.0))
     set_interpolation(rig)
 
 def setup_camera_and_lights():
