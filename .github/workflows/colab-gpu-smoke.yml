@@ -84,7 +84,7 @@ jobs:
           except ImportError:
               print("TORCH_NOT_PREINSTALLED=true")
           PY
-          colab --auth=adc run --gpu "$COLAB_GPU" "$RUNNER_TEMP/colab_gpu_check.py"
+          colab --auth=adc run --gpu "$COLAB_GPU" --env "COLAB_GPU=$COLAB_GPU" "$RUNNER_TEMP/colab_gpu_check.py"
 
       - name: Remove temporary credentials
         if: always()
