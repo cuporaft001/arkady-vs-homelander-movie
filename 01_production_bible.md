@@ -48,7 +48,8 @@ An ordinary human, not a secret super-soldier and not a fighter. A former Vought
 | 22:00–24:30 | The last threat | Homelander tries one final hostage play; Arkady neutralizes every danger. |
 | 24:30–28:15 | The decisive fight | Arkady defeats and restrains Homelander directly. No train trick and no unexplained weakness. |
 | 28:15–29:20 | The truth and the lesson | Denis's recording is public; Arkady reassures the survivors. |
-| 29:20–29:50 | Rhymed disclaimer | Arkady summarizes the lesson in a warm, child-friendly verse. |\n| 29:50–30:00 | Portal stinger | The green portal opens; only Arkady's silent visual reaction is shown. No voice, silhouette, dialogue or portal closure. |
+| 29:20–29:50 | Rhymed disclaimer | Arkady summarizes the lesson in a warm, child-friendly verse. |
+| 29:50–30:00 | Portal stinger | The green portal opens; only Arkady's silent visual reaction is shown. No voice, silhouette, dialogue or portal closure. |
 
 ## Staging rules
 1. Arkady always prioritizes civilians. His pauses are deliberate rescue decisions, not inability to fight.
@@ -66,7 +67,9 @@ Voice map:
 
 Dialogue is Russian. Every spoken line uses Fish Audio S3 free-form bracket directions plus per-line prosody (speed and volume) to shape performance. The authoritative script is `SCREENPLAY_30MIN_FINAL.md`; legacy files in `script/` are retained as earlier drafts and must not be mixed into the final voice pass. Character lines must never be replaced with silence when strict TTS is requested. Keep music absent.
 
-**Authoritative screenplay:** `SCREENPLAY_30MIN_FINAL.md`. The old `script/scene_*.md` files are legacy drafts; do not feed them into the final audio build.\n\n## Production pipeline
+**Authoritative screenplay:** `SCREENPLAY_30MIN_FINAL.md`. The old `script/scene_*.md` files are legacy drafts; do not feed them into the final audio build.
+
+## Production pipeline
 1. Lock this story and character continuity.
 2. Generate Russian dialogue as separate character stems, plus a timing manifest and subtitles.
 3. Generate cinematic shots from the shot list using character reference images and matching 3D assets where accepted by the video model.
