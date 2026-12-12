@@ -1,0 +1,1002 @@
+{
+  "project": "Arkady vs Homelander",
+  "engine": "Unreal Engine 5.6",
+  "frame_rate": 24,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "sequence": "LS_Film_Master",
+  "duration_seconds": 1800,
+  "duration_timecode": "00:30:00",
+  "screenplay": "SCREENPLAY_RU.md",
+  "episode_count": 41,
+  "episodes": [
+    {
+      "episode": "01",
+      "name": "Station_Last_Train",
+      "start_frame": 0,
+      "end_frame": 960,
+      "description": "Железнодорожная станция, вечер; Денис на смене."
+    },
+    {
+      "episode": "02",
+      "name": "Homelander_Arrival",
+      "start_frame": 960,
+      "end_frame": 2040,
+      "description": "Хоумлендер зависает над станцией и приземляется."
+    },
+    {
+      "episode": "03",
+      "name": "Threat_Display",
+      "start_frame": 2040,
+      "end_frame": 3120,
+      "description": "Хоумлендер демонстрирует силу, пугает пассажиров."
+    },
+    {
+      "episode": "04",
+      "name": "Challenge_Message",
+      "start_frame": 3120,
+      "end_frame": 4200,
+      "description": "Хоумлендер вызывает Аркадия и удерживает Дениса как свидетеля."
+    },
+    {
+      "episode": "05",
+      "name": "Arkady_Hears_Call",
+      "start_frame": 4200,
+      "end_frame": 5280,
+      "description": "Аркадий слышит тревогу сверхслухом и летит к станции."
+    },
+    {
+      "episode": "06",
+      "name": "Arkady_Arrival",
+      "start_frame": 5280,
+      "end_frame": 6360,
+      "description": "Аркадий прибывает и защищает пассажиров."
+    },
+    {
+      "episode": "07",
+      "name": "Confrontation",
+      "start_frame": 6360,
+      "end_frame": 7440,
+      "description": "Диалог героев, первый удар Хоумлендера."
+    },
+    {
+      "episode": "08",
+      "name": "First_Attack",
+      "start_frame": 7440,
+      "end_frame": 8520,
+      "description": "Удары и тепловое зрение не причиняют Аркадию вреда."
+    },
+    {
+      "episode": "09",
+      "name": "Evacuation",
+      "start_frame": 8520,
+      "end_frame": 9600,
+      "description": "Аркадий организует эвакуацию платформы."
+    },
+    {
+      "episode": "10",
+      "name": "Denis_Hostage",
+      "start_frame": 9600,
+      "end_frame": 10680,
+      "description": "Хоумлендер использует Дениса как рычаг давления."
+    },
+    {
+      "episode": "11",
+      "name": "Safe_Exit",
+      "start_frame": 10680,
+      "end_frame": 11760,
+      "description": "Аркадий освобождает Дениса и удерживает конструкцию."
+    },
+    {
+      "episode": "12",
+      "name": "Station_Damage",
+      "start_frame": 11760,
+      "end_frame": 12840,
+      "description": "Схватка разрушает пустой павильон, Аркадий защищает людей."
+    },
+    {
+      "episode": "13",
+      "name": "False_Signal",
+      "start_frame": 12840,
+      "end_frame": 13920,
+      "description": "Денис обнаруживает подмену показаний в диспетчерской."
+    },
+    {
+      "episode": "14",
+      "name": "Safety_Rules",
+      "start_frame": 13920,
+      "end_frame": 15000,
+      "description": "Аркадий объясняет зрителю правила безопасности."
+    },
+    {
+      "episode": "15",
+      "name": "Street_Shockwave",
+      "start_frame": 15000,
+      "end_frame": 16080,
+      "description": "Бой выходит на улицу; Аркадий отвечает ударом."
+    },
+    {
+      "episode": "16",
+      "name": "Aerial_Pursuit",
+      "start_frame": 16080,
+      "end_frame": 17160,
+      "description": "Оба героя взлетают и уходят от жилых кварталов."
+    },
+    {
+      "episode": "17",
+      "name": "Sky_Duel",
+      "start_frame": 17160,
+      "end_frame": 18240,
+      "description": "Воздушная дуэль над городом."
+    },
+    {
+      "episode": "18",
+      "name": "Above_Clouds",
+      "start_frame": 18240,
+      "end_frame": 19320,
+      "description": "Бой поднимается выше облаков."
+    },
+    {
+      "episode": "19",
+      "name": "Stratosphere",
+      "start_frame": 19320,
+      "end_frame": 20400,
+      "description": "Аркадий показывает способность находиться в стратосфере."
+    },
+    {
+      "episode": "20",
+      "name": "Controlled_Descent",
+      "start_frame": 20400,
+      "end_frame": 21480,
+      "description": "Аркадий уводит Хоумлендера от жилых кварталов."
+    },
+    {
+      "episode": "21",
+      "name": "Industrial_Area",
+      "start_frame": 21480,
+      "end_frame": 22560,
+      "description": "Противники прибывают в промышленную зону; появляется красный сигнал."
+    },
+    {
+      "episode": "22",
+      "name": "Denis_Radio",
+      "start_frame": 22560,
+      "end_frame": 23640,
+      "description": "Денис сообщает о подозрительном движении на грузовом пути."
+    },
+    {
+      "episode": "23",
+      "name": "Red_Signal",
+      "start_frame": 23640,
+      "end_frame": 24720,
+      "description": "Хоумлендер показывает ложную угрозу и поддельный сигнал."
+    },
+    {
+      "episode": "24",
+      "name": "Double_Threat",
+      "start_frame": 24720,
+      "end_frame": 25800,
+      "description": "Хоумлендер атакует, пока Аркадий проверяет ситуацию."
+    },
+    {
+      "episode": "25",
+      "name": "Super_Vision",
+      "start_frame": 25800,
+      "end_frame": 26880,
+      "description": "Аркадий выявляет подмену показаний и слышит вагоны."
+    },
+    {
+      "episode": "26",
+      "name": "Trap_Closes",
+      "start_frame": 26880,
+      "end_frame": 27960,
+      "description": "Пустые вагоны катятся; Аркадий останавливает их."
+    },
+    {
+      "episode": "27",
+      "name": "Invulnerable",
+      "start_frame": 27960,
+      "end_frame": 29040,
+      "description": "Аркадий удерживает вагоны под лазерной атакой."
+    },
+    {
+      "episode": "28",
+      "name": "Final_Warning",
+      "start_frame": 29040,
+      "end_frame": 30120,
+      "description": "Люди вне опасности; начинается решающий бой."
+    },
+    {
+      "episode": "29",
+      "name": "Strength_vs_Strength",
+      "start_frame": 30120,
+      "end_frame": 31200,
+      "description": "Прямое столкновение силы двух героев."
+    },
+    {
+      "episode": "30",
+      "name": "Laser_Barrage",
+      "start_frame": 31200,
+      "end_frame": 32280,
+      "description": "Аркадий проходит сквозь тепловую атаку."
+    },
+    {
+      "episode": "31",
+      "name": "Tyrant_Falls",
+      "start_frame": 32280,
+      "end_frame": 33360,
+      "description": "Хоумлендер терпит поражение."
+    },
+    {
+      "episode": "32",
+      "name": "No_Audience",
+      "start_frame": 33360,
+      "end_frame": 34440,
+      "description": "Последняя попытка Хоумлендера запугать Аркадия."
+    },
+    {
+      "episode": "33",
+      "name": "Decisive_Strike",
+      "start_frame": 34440,
+      "end_frame": 35520,
+      "description": "Аркадий наносит решающий контролируемый удар."
+    },
+    {
+      "episode": "34",
+      "name": "Mercy",
+      "start_frame": 35520,
+      "end_frame": 36600,
+      "description": "Аркадий прекращает бой и вызывает помощь."
+    },
+    {
+      "episode": "35",
+      "name": "Denis_Returns",
+      "start_frame": 36600,
+      "end_frame": 37680,
+      "description": "Денис выходит из укрытия после подтверждения безопасности."
+    },
+    {
+      "episode": "36",
+      "name": "City_Recovers",
+      "start_frame": 37680,
+      "end_frame": 38760,
+      "description": "Станция и город возвращаются к нормальной жизни."
+    },
+    {
+      "episode": "37",
+      "name": "Final_Words",
+      "start_frame": 38760,
+      "end_frame": 39840,
+      "description": "Последний разговор Аркадия с Хоумлендером."
+    },
+    {
+      "episode": "38",
+      "name": "Hero_Rule",
+      "start_frame": 39840,
+      "end_frame": 40920,
+      "description": "Аркадий обращается к зрителю с правилами ОБЖ."
+    },
+    {
+      "episode": "39",
+      "name": "Quiet_Before",
+      "start_frame": 40920,
+      "end_frame": 42000,
+      "description": "Аркадий слышит неизвестный сигнал над городом."
+    },
+    {
+      "episode": "40",
+      "name": "Something_Approaches",
+      "start_frame": 42000,
+      "end_frame": 42720,
+      "description": "Появляется зелёная искра и искажение пространства."
+    },
+    {
+      "episode": "41",
+      "name": "Portal_Cliffhanger",
+      "start_frame": 42720,
+      "end_frame": 43200,
+      "description": "Большой зелёный портал, силуэт, затемнение и «Продолжение следует»."
+    }
+  ],
+  "shots": [
+    {
+      "name": "EP_01_Station_Last_Train",
+      "start_frame": 0,
+      "end_frame": 960,
+      "location": [
+        0,
+        -1900,
+        650
+      ],
+      "target": [
+        0,
+        0,
+        400
+      ],
+      "focal_length_mm": 40,
+      "description": "Железнодорожная станция, вечер; Денис на смене."
+    },
+    {
+      "name": "EP_02_Homelander_Arrival",
+      "start_frame": 960,
+      "end_frame": 2040,
+      "location": [
+        0,
+        -1900,
+        650
+      ],
+      "target": [
+        0,
+        0,
+        400
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер зависает над станцией и приземляется."
+    },
+    {
+      "name": "EP_03_Threat_Display",
+      "start_frame": 2040,
+      "end_frame": 3120,
+      "location": [
+        0,
+        -1900,
+        650
+      ],
+      "target": [
+        0,
+        0,
+        400
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер демонстрирует силу, пугает пассажиров."
+    },
+    {
+      "name": "EP_04_Challenge_Message",
+      "start_frame": 3120,
+      "end_frame": 4200,
+      "location": [
+        0,
+        -1900,
+        650
+      ],
+      "target": [
+        0,
+        0,
+        400
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер вызывает Аркадия и удерживает Дениса как свидетеля."
+    },
+    {
+      "name": "EP_05_Arkady_Hears_Call",
+      "start_frame": 4200,
+      "end_frame": 5280,
+      "location": [
+        6000,
+        -1900,
+        1200
+      ],
+      "target": [
+        6000,
+        0,
+        950
+      ],
+      "focal_length_mm": 35,
+      "description": "Аркадий слышит тревогу сверхслухом и летит к станции."
+    },
+    {
+      "name": "EP_06_Arkady_Arrival",
+      "start_frame": 5280,
+      "end_frame": 6360,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий прибывает и защищает пассажиров."
+    },
+    {
+      "name": "EP_07_Confrontation",
+      "start_frame": 6360,
+      "end_frame": 7440,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Диалог героев, первый удар Хоумлендера."
+    },
+    {
+      "name": "EP_08_First_Attack",
+      "start_frame": 7440,
+      "end_frame": 8520,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Удары и тепловое зрение не причиняют Аркадию вреда."
+    },
+    {
+      "name": "EP_09_Evacuation",
+      "start_frame": 8520,
+      "end_frame": 9600,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий организует эвакуацию платформы."
+    },
+    {
+      "name": "EP_10_Denis_Hostage",
+      "start_frame": 9600,
+      "end_frame": 10680,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер использует Дениса как рычаг давления."
+    },
+    {
+      "name": "EP_11_Safe_Exit",
+      "start_frame": 10680,
+      "end_frame": 11760,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий освобождает Дениса и удерживает конструкцию."
+    },
+    {
+      "name": "EP_12_Station_Damage",
+      "start_frame": 11760,
+      "end_frame": 12840,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Схватка разрушает пустой павильон, Аркадий защищает людей."
+    },
+    {
+      "name": "EP_13_False_Signal",
+      "start_frame": 12840,
+      "end_frame": 13920,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Денис обнаруживает подмену показаний в диспетчерской."
+    },
+    {
+      "name": "EP_14_Safety_Rules",
+      "start_frame": 13920,
+      "end_frame": 15000,
+      "location": [
+        0,
+        -1900,
+        600
+      ],
+      "target": [
+        0,
+        0,
+        350
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий объясняет зрителю правила безопасности."
+    },
+    {
+      "name": "EP_15_Street_Shockwave",
+      "start_frame": 15000,
+      "end_frame": 16080,
+      "location": [
+        6000,
+        -1900,
+        550
+      ],
+      "target": [
+        6000,
+        0,
+        300
+      ],
+      "focal_length_mm": 35,
+      "description": "Бой выходит на улицу; Аркадий отвечает ударом."
+    },
+    {
+      "name": "EP_16_Aerial_Pursuit",
+      "start_frame": 16080,
+      "end_frame": 17160,
+      "location": [
+        6000,
+        -1900,
+        550
+      ],
+      "target": [
+        6000,
+        0,
+        300
+      ],
+      "focal_length_mm": 35,
+      "description": "Оба героя взлетают и уходят от жилых кварталов."
+    },
+    {
+      "name": "EP_17_Sky_Duel",
+      "start_frame": 17160,
+      "end_frame": 18240,
+      "location": [
+        24000,
+        -1900,
+        2300
+      ],
+      "target": [
+        24000,
+        0,
+        2050
+      ],
+      "focal_length_mm": 28,
+      "description": "Воздушная дуэль над городом."
+    },
+    {
+      "name": "EP_18_Above_Clouds",
+      "start_frame": 18240,
+      "end_frame": 19320,
+      "location": [
+        24000,
+        -1900,
+        2300
+      ],
+      "target": [
+        24000,
+        0,
+        2050
+      ],
+      "focal_length_mm": 28,
+      "description": "Бой поднимается выше облаков."
+    },
+    {
+      "name": "EP_19_Stratosphere",
+      "start_frame": 19320,
+      "end_frame": 20400,
+      "location": [
+        24000,
+        -1900,
+        2300
+      ],
+      "target": [
+        24000,
+        0,
+        2050
+      ],
+      "focal_length_mm": 28,
+      "description": "Аркадий показывает способность находиться в стратосфере."
+    },
+    {
+      "name": "EP_20_Controlled_Descent",
+      "start_frame": 20400,
+      "end_frame": 21480,
+      "location": [
+        24000,
+        -1900,
+        2300
+      ],
+      "target": [
+        24000,
+        0,
+        2050
+      ],
+      "focal_length_mm": 28,
+      "description": "Аркадий уводит Хоумлендера от жилых кварталов."
+    },
+    {
+      "name": "EP_21_Industrial_Area",
+      "start_frame": 21480,
+      "end_frame": 22560,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Противники прибывают в промышленную зону; появляется красный сигнал."
+    },
+    {
+      "name": "EP_22_Denis_Radio",
+      "start_frame": 22560,
+      "end_frame": 23640,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Денис сообщает о подозрительном движении на грузовом пути."
+    },
+    {
+      "name": "EP_23_Red_Signal",
+      "start_frame": 23640,
+      "end_frame": 24720,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер показывает ложную угрозу и поддельный сигнал."
+    },
+    {
+      "name": "EP_24_Double_Threat",
+      "start_frame": 24720,
+      "end_frame": 25800,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер атакует, пока Аркадий проверяет ситуацию."
+    },
+    {
+      "name": "EP_25_Super_Vision",
+      "start_frame": 25800,
+      "end_frame": 26880,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий выявляет подмену показаний и слышит вагоны."
+    },
+    {
+      "name": "EP_26_Trap_Closes",
+      "start_frame": 26880,
+      "end_frame": 27960,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Пустые вагоны катятся; Аркадий останавливает их."
+    },
+    {
+      "name": "EP_27_Invulnerable",
+      "start_frame": 27960,
+      "end_frame": 29040,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий удерживает вагоны под лазерной атакой."
+    },
+    {
+      "name": "EP_28_Final_Warning",
+      "start_frame": 29040,
+      "end_frame": 30120,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Люди вне опасности; начинается решающий бой."
+    },
+    {
+      "name": "EP_29_Strength_vs_Strength",
+      "start_frame": 30120,
+      "end_frame": 31200,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Прямое столкновение силы двух героев."
+    },
+    {
+      "name": "EP_30_Laser_Barrage",
+      "start_frame": 31200,
+      "end_frame": 32280,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий проходит сквозь тепловую атаку."
+    },
+    {
+      "name": "EP_31_Tyrant_Falls",
+      "start_frame": 32280,
+      "end_frame": 33360,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Хоумлендер терпит поражение."
+    },
+    {
+      "name": "EP_32_No_Audience",
+      "start_frame": 33360,
+      "end_frame": 34440,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Последняя попытка Хоумлендера запугать Аркадия."
+    },
+    {
+      "name": "EP_33_Decisive_Strike",
+      "start_frame": 34440,
+      "end_frame": 35520,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий наносит решающий контролируемый удар."
+    },
+    {
+      "name": "EP_34_Mercy",
+      "start_frame": 35520,
+      "end_frame": 36600,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий прекращает бой и вызывает помощь."
+    },
+    {
+      "name": "EP_35_Denis_Returns",
+      "start_frame": 36600,
+      "end_frame": 37680,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Денис выходит из укрытия после подтверждения безопасности."
+    },
+    {
+      "name": "EP_36_City_Recovers",
+      "start_frame": 37680,
+      "end_frame": 38760,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Станция и город возвращаются к нормальной жизни."
+    },
+    {
+      "name": "EP_37_Final_Words",
+      "start_frame": 38760,
+      "end_frame": 39840,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Последний разговор Аркадия с Хоумлендером."
+    },
+    {
+      "name": "EP_38_Hero_Rule",
+      "start_frame": 39840,
+      "end_frame": 40920,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий обращается к зрителю с правилами ОБЖ."
+    },
+    {
+      "name": "EP_39_Quiet_Before",
+      "start_frame": 40920,
+      "end_frame": 42000,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Аркадий слышит неизвестный сигнал над городом."
+    },
+    {
+      "name": "EP_40_Something_Approaches",
+      "start_frame": 42000,
+      "end_frame": 42720,
+      "location": [
+        30000,
+        -1900,
+        750
+      ],
+      "target": [
+        30000,
+        0,
+        500
+      ],
+      "focal_length_mm": 40,
+      "description": "Появляется зелёная искра и искажение пространства."
+    },
+    {
+      "name": "EP_41_Portal_Cliffhanger",
+      "start_frame": 42720,
+      "end_frame": 43200,
+      "location": [
+        36000,
+        -1900,
+        1400
+      ],
+      "target": [
+        36000,
+        0,
+        1150
+      ],
+      "focal_length_mm": 24,
+      "description": "Большой зелёный портал, силуэт, затемнение и «Продолжение следует»."
+    }
+  ]
+}

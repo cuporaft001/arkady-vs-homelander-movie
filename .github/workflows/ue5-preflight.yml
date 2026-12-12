@@ -1,0 +1,91 @@
+name: UE5 project preflight
+
+on:
+  push:
+    branches: [main, ue5-github-pipeline]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    name: Validate UE5 project structure (no engine build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate UE5 descriptor, 30-minute screenplay and shot timeline
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          project = json.loads(Path("ArkadyVsHomelander.uproject").read_text(encoding="utf-8"))
+          assert project["FileVersion"] == 3
+          assert project["EngineAssociation"] == "5.6"
+          assert project["Modules"][0]["Name"] == "ArkadyFilm"
+          enabled = {p["Name"] for p in project.get("Plugins", []) if p.get("Enabled")}
+          for plugin in ("PythonScriptPlugin", "SequencerScripting", "MovieRenderPipeline"):
+              assert plugin in enabled, f"Missing enabled plugin: {plugin}"
+
+          plan = json.loads(Path("Content/Python/film_shot_plan.json").read_text(encoding="utf-8"))
+          assert plan["frame_rate"] == 24
+          assert plan["resolution"] == {"width": 1080, "height": 1920}
+          assert plan["duration_seconds"] == 1800
+          assert plan["episode_count"] == 41
+          episodes = plan["episodes"]
+          shots = plan["shots"]
+          assert len(episodes) == 41, f"Expected 41 episodes, got {len(episodes)}"
+          assert len(shots) == 41, f"Expected 41 camera shots, got {len(shots)}"
+          assert episodes[0]["start_frame"] == 0
+          assert episodes[-1]["end_frame"] == 43200
+          for index, episode in enumerate(episodes):
+              assert episode["end_frame"] > episode["start_frame"]
+              if index:
+                  assert episodes[index-1]["end_frame"] == episode["start_frame"], "Episode timeline gap/overlap"
+          assert episodes[-1]["start_frame"] == 42720
+          assert episodes[-1]["end_frame"] - episodes[-1]["start_frame"] == 480, "Portal finale must be 20 seconds"
+          for episode, shot in zip(episodes, shots):
+              assert shot["start_frame"] == episode["start_frame"]
+              assert shot["end_frame"] == episode["end_frame"]
+              assert len(shot["location"]) == 3 and len(shot["target"]) == 3
+          screenplay = Path("SCREENPLAY_RU.md").read_text(encoding="utf-8")
+          assert "30:00 ровно" in screenplay
+          assert screenplay.count("### ЭПИЗОД") == 41
+          assert "29:40–30:00" in screenplay
+          assert "ПРОДОЛЖЕНИЕ СЛЕДУЕТ" in screenplay
+          print("PASS: 41 episodes, continuous 24 fps timeline, 1800 seconds, final portal 20 seconds.")
+          print("PASS: 41 matching camera sections and full Russian screenplay.")
+          PY
+      - name: Validate C++ project skeleton
+        run: |
+          test -f Source/ArkadyFilm/ArkadyFilm.Build.cs
+          test -f Source/ArkadyFilm/ArkadyFilm.cpp
+          test -f Source/ArkadyFilm.Target.cs
+          test -f Source/ArkadyFilmEditor.Target.cs
+          echo "C++ source skeleton: present"
+      - name: Validate Python source syntax and demo scene generator
+        run: |
+          python -m compileall -q build Content/Python
+          test -s Content/Python/create_demo_scene.py
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          source = Path("Content/Python/create_demo_scene.py").read_text(encoding="utf-8")
+          ast.parse(source)
+          for required in (
+              "/Game/Maps/Demo_Station",
+              "/Game/Cinematics/LS_Demo_Station",
+              "DEMO_CAM_01_WIDE",
+              "DEMO_CAM_04_HEROES_AND_DENIS",
+              "35 * FPS",
+          ):
+              assert required in source, f"Demo scene missing: {required}"
+          print("PASS: standalone 35-second railway demo generator is present and parses.")
+          PY
+          echo "Python syntax: OK"
+      - name: Explain engine build limitation
+        run: |
+          echo "This runner does not include Unreal Engine 5."
+          echo "This workflow validates project files only; it does not compile UE5 or render frames."
