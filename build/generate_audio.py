@@ -19,6 +19,7 @@ import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPT_DIR = ROOT / "script"
+SCREENPLAY = ROOT / "SCREENPLAY_30MIN_FINAL.md"
 OUT = ROOT / "out"
 AUDIO = OUT / "audio"
 STEMS = OUT / "stems"
@@ -33,18 +34,13 @@ CUE_TIMING_REVISION = 2
 GAP_SECONDS = 0.30
 MAX_ATTEMPTS = 4
 VOICES = {
-    "ARKADY": os.getenv("ARKADY_VOICE_ID", "34fee2fb5fd9464ba3c22c1c8b5f702d"),
+    "ARKADY": os.getenv("ARKADY_VOICE_ID", "887a410da8fa40b1902115a56779bbcc"),
     "HOMELANDER": os.getenv("HOMELANDER_VOICE_ID", "10f399ed80e64739bb0e713416a66d6e"),
     "WITNESS": os.getenv("WITNESS_VOICE_ID", "0a690dbeb3984a9f88cd39353880775f"),
 }
 LINE_RE = re.compile(r"^(ARKADY|HOMELANDER|WITNESS)\s*\[(\w+)\]\s*:\s*(.+)$")
 TIME_RE = re.compile(r"(\d{2}):(\d{2})\s*[–-]\s*(\d{2}):(\d{2})")
-SCENE_WINDOWS = {
-    "scene_00_window": (0.0, 120.0),
-    "scene_01_act1": (120.0, 540.0),
-    "scene_02_act2": (540.0, 1320.0),
-    "scene_03_act3": (1320.0, 1800.0),
-}
+SCENE_WINDOWS = {"SCREENPLAY_30MIN_FINAL": (0.0, RUNTIME)}
 SESSION = requests.Session()
 
 
@@ -62,7 +58,8 @@ def probe_duration(path):
 
 def parse_lines():
     result = []
-    for script_file in sorted(SCRIPT_DIR.glob("*.md")):
+    source_files = [SCREENPLAY] if SCREENPLAY.exists() else sorted(SCRIPT_DIR.glob("*.md"))
+    for script_file in source_files:
         current_start, current_end = SCENE_WINDOWS.get(script_file.stem, (0.0, RUNTIME))
         for line_number, raw in enumerate(script_file.read_text(encoding="utf-8").splitlines(), 1):
             time_match = TIME_RE.search(raw)
@@ -87,11 +84,30 @@ def parse_lines():
     return result
 
 
+def prosody_for(emotion):
+    """Small performance layer on top of Fish Audio's free-form S3 emotion tags."""
+    tag = emotion.lower()
+    if any(word in tag for word in ("whisper", "under breath", "very quiet", "quietly")):
+        return {"speed": 0.90, "volume": -4.0}
+    if any(word in tag for word in ("shouting", "shout", "furious", "screaming", "voice rising")):
+        return {"speed": 1.08, "volume": 2.0}
+    if any(word in tag for word in ("urgent", "frightened", "anxious", "breathless", "panicked")):
+        return {"speed": 1.04, "volume": 0.5}
+    if any(word in tag for word in ("gentle", "warm", "reassuring", "soft", "friendly")):
+        return {"speed": 0.96, "volume": -0.5}
+    if any(word in tag for word in ("measured rhythm", "rhythmic", "rhythmic closing", "instructive")):
+        return {"speed": 0.92, "volume": 0.0}
+    return {"speed": 1.0, "volume": 0.0}
+
+
 def synthesize(line, target):
     payload = {
         "text": f"[{line['emotion']}] {line['text']}",
         "format": "mp3",
         "reference_id": VOICES[line["speaker"]],
+        "temperature": 0.78,
+        "prosody": prosody_for(line["emotion"]),
+        "language": "ru",
     }
     headers = {
         "Authorization": f"Bearer {KEY}",
@@ -179,7 +195,7 @@ def build_dialogue_mix(track_paths, destination):
 def main():
     lines = parse_lines()
     if not lines:
-        raise SystemExit("No tagged dialogue lines found in script/*.md")
+        raise SystemExit("No tagged dialogue lines found in SCREENPLAY_30MIN_FINAL.md or script/*.md")
 
     used_speakers = sorted({line["speaker"] for line in lines})
     if REQUIRE_TTS and not KEY and not REUSE_EXISTING:
@@ -240,6 +256,9 @@ def main():
     manifest_path.write_text(json.dumps({
         "runtime_seconds": RUNTIME,
         "cue_timing_revision": CUE_TIMING_REVISION,
+        "screenplay": SCREENPLAY.name if SCREENPLAY.exists() else "script/*.md",
+        "fish_model": MODEL,
+        "voice_emotion_mode": "S3 free-form bracket tags + per-line prosody",
         "language": "ru-RU",
         "music_enabled": False,
         "speakers": VOICES,
