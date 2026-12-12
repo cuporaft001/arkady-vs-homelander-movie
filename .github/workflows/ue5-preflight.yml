@@ -1,0 +1,44 @@
+name: UE5 project preflight
+
+on:
+  push:
+    branches: [main, ue5-github-pipeline]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    name: Validate UE5 project structure (no engine build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project descriptor
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("ArkadyVsHomelander.uproject")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert data["FileVersion"] == 3
+          assert data["Modules"][0]["Name"] == "ArkadyFilm"
+          assert data["Modules"][0]["Type"] == "Runtime"
+          print("UE project descriptor: valid")
+          PY
+      - name: Validate C++ project skeleton
+        run: |
+          test -f Source/ArkadyFilm/ArkadyFilm.Build.cs
+          test -f Source/ArkadyFilm/ArkadyFilm.cpp
+          test -f Source/ArkadyFilm.Target.cs
+          test -f Source/ArkadyFilmEditor.Target.cs
+          echo "C++ source skeleton: present"
+      - name: Validate existing production scripts
+        run: |
+          python -m compileall -q build
+          echo "Production Python scripts: syntax OK"
+      - name: Explain engine build limitation
+        run: |
+          echo "This runner does not include Unreal Engine 5."
+          echo "This workflow validates project files only; it does not compile UE5 or render frames."
