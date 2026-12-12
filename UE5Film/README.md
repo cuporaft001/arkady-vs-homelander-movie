@@ -19,7 +19,7 @@ The notebook:
 
 ### Private GitHub repository access
 
-The repository is private. Add a Colab Secret named `GITHUB_TOKEN` with a GitHub token that has read access to this repository. Do not paste the token into notebook cells or commit it to GitHub.
+The repository is private. Add a Colab Secret named `GITHUB_TOKEN` with a fine-grained GitHub token restricted to this repository and **Contents: Read and write** permission. Do not paste the token into notebook cells or commit it to GitHub. The notebook keeps Git authentication active for the whole runtime, performs a full (non-shallow) clone, and verifies write access with `git push --dry-run`.
 
 ### Import into Unreal Engine 5.4
 
