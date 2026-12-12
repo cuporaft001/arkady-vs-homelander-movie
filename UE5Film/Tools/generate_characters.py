@@ -251,6 +251,47 @@ def homelander(x):
     cube("HOMELANDER | black gold belt",(x,-.34,2.65),(1.05,.12,.16),BLACK,.035)
     cyl("HOMELANDER | belt medallion",(x,-.425,2.65),.13,.045,GOLD,40,(math.pi/2,0,0))
 
+
+def denis(x):
+    # Denis Orlov: original civilian witness who recorded Homelander's crime.
+    charcoal=mat("Denis | charcoal field jacket",(.075,.085,.10),.04,.78)
+    shirt=mat("Denis | muted slate shirt",(.18,.22,.25),0,.82)
+    jeans=mat("Denis | dark denim",(.035,.055,.085),.02,.8)
+    skin=mat("Denis | natural skin",(.48,.29,.22),0,.58)
+    hair=mat("Denis | short dark hair",(.025,.018,.014),0,.75)
+    leather=mat("Denis | worn dark boots",(.035,.025,.02),.08,.65)
+    torso("DENIS ORLOV",x,charcoal,.48)
+    uv("DENIS | shirt front",(x,-.315,3.72),(.28,.055,.50),shirt)
+    for side in (-1,1):
+        xx=x+side*.18
+        uv("DENIS | jeans thigh",(xx,0,2.10),(.17,.22,.54),jeans)
+        uv("DENIS | jeans knee",(xx,0,1.58),(.15,.18,.17),jeans)
+        uv("DENIS | jeans shin",(xx,0,1.10),(.13,.16,.44),jeans)
+        uv("DENIS | boot",(xx,-.08,.48),(.16,.27,.20),leather)
+        shoulder=(x+side*.50,0,4.03)
+        elbow=(x+side*.55,-.04,3.55)
+        wrist=(x+side*.30,-.28,3.20)
+        uv("DENIS | jacket shoulder",(shoulder[0],0,shoulder[2]),(.20,.23,.23),charcoal)
+        cone_between("DENIS | jacket sleeve",shoulder,elbow,.15,.12,charcoal)
+        uv("DENIS | elbow",(elbow[0],elbow[1],elbow[2]),(.12,.14,.13),charcoal)
+        cone_between("DENIS | bent sleeve",elbow,wrist,.12,.095,charcoal)
+        uv("DENIS | hand",(x+side*.28,-.32,3.16),(.11,.09,.12),skin)
+    uv("DENIS | neck",(x,0,4.56),(.16,.17,.23),skin)
+    uv("DENIS | head",(x,-.01,4.98),(.29,.27,.40),skin,36,24)
+    uv("DENIS | jaw",(x,-.045,4.79),(.24,.24,.19),skin)
+    uv("DENIS | hair",(x,.005,5.30),(.30,.27,.14),hair)
+    for side in (-1,1):
+        uv("DENIS | ear",(x+side*.29,0,4.99),(.055,.075,.10),skin,16,10)
+        uv("DENIS | eye",(x+side*.11,-.255,5.04),(.045,.025,.03),EYE,16,10)
+        uv("DENIS | pupil",(x+side*.11,-.278,5.04),(.014,.01,.018),BLACK,12,8)
+        uv("DENIS | brow",(x+side*.11,-.25,5.11),(.075,.03,.025),hair,16,10)
+    curve_tube("DENIS | nose",[(x,-.26,5.06),(x,-.30,4.94),(x,-.28,4.91)],.022,skin)
+    cube("DENIS | evidence smartphone",(x,-.405,3.28),(.16,.045,.25),BLACK,.025)
+    cube("DENIS | phone screen",(x,-.433,3.29),(.125,.012,.19),DARK,.012)
+    curve_tube("DENIS | messenger strap",[(x-.38,-.25,4.30),(x-.18,-.36,3.85),(x+.12,-.34,3.25)],.035,BLACK)
+    cube("DENIS | messenger bag",(x+.34,-.22,2.98),(.34,.20,.40),charcoal,.07)
+    cube("DENIS | bag clasp",(x+.34,-.34,3.05),(.08,.025,.05),GOLD,.012)
+
 def export_selected(path):
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True,
@@ -270,6 +311,13 @@ for obj in bpy.context.scene.objects:
     if obj.name.startswith("HOMELANDER"): obj.select_set(True)
 export_selected(os.path.join(OUT, "Homelander_v01.glb"))
 
+bpy.ops.object.select_all(action='DESELECT')
+denis(4.05)
+bpy.ops.object.select_all(action='DESELECT')
+for obj in bpy.context.scene.objects:
+    if obj.name.startswith("DENIS"): obj.select_set(True)
+export_selected(os.path.join(OUT, "Denis_Orlov_v01.glb"))
+
 bpy.ops.object.select_all(action='SELECT')
-export_selected(os.path.join(OUT, "Arkady_vs_Homelander_v01.glb"))
+export_selected(os.path.join(OUT, "Arkady_Homelander_Denis_v01.glb"))
 print("EXPORT_OK", sorted(os.listdir(OUT)))
