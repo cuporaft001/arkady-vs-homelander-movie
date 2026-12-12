@@ -16,6 +16,7 @@ The notebook:
 3. Animates the actual armatures and bones: Arkady's flight/braking/landing, Homelander's threatening advance, and Denis's retreat while protecting the phone evidence.
 4. Exports three FBX files for UE5, one animated GLB, and an optional 12-second MP4 preview.
 5. Checks file sizes, the GLB container, skeletons and animation clips before packaging the result.
+6. Provides a separate publish step that pushes FBX/GLB/Blend/JSON exports to `colab-animation-exports/<timestamp>` without overwriting the production branch.
 
 ### Private GitHub repository access
 
