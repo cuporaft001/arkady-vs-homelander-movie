@@ -1,5 +1,4 @@
 name: Build character animation in Google Colab
-
 on:
   push:
     branches:
@@ -11,13 +10,6 @@ on:
       - 'UE5Film/Tools/colab_animation_job.py'
       - '.github/workflows/colab-gpu-smoke.yml'
   workflow_dispatch:
-    inputs:
-      gpu:
-        description: Colab accelerator
-        required: true
-        type: choice
-        options: [T4, L4, A100]
-        default: T4
 
 permissions:
   contents: read
@@ -32,53 +24,41 @@ jobs:
     timeout-minutes: 90
     env:
       GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/colab-adc.json
-      COLAB_GPU: ${{ inputs.gpu || 'T4' }}
+      COLAB_GPU: T4
     steps:
       - name: Checkout production branch
         uses: actions/checkout@v4
-
-      - name: Configure Colab ADC without exposing credentials
+      - name: Configure Colab credentials
         env:
           COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
         run: |
-          if [ -z "$COLAB_ADC_JSON" ]; then
-            echo "::error::COLAB_ADC_JSON secret is missing."
-            exit 1
-          fi
+          test -n "$COLAB_ADC_JSON" || { echo "::error::COLAB_ADC_JSON secret is missing."; exit 1; }
           printf '%s' "$COLAB_ADC_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
           chmod 600 "$GOOGLE_APPLICATION_CREDENTIALS"
-
       - name: Install Colab CLI
         run: |
           python -m pip install --upgrade pip
           python -m pip install google-colab-cli
           colab version
-
-      - name: Package character source for Colab
+      - name: Package actual character source
         run: |
           tar -czf "$RUNNER_TEMP/avh_source.tar.gz" \
             UE5Film/Tools/generate_characters.py \
             UE5Film/Tools/rig_characters.py \
             UE5Film/Tools/animate_characters.py
           test -s "$RUNNER_TEMP/avh_source.tar.gz"
-
-      - name: Provision Colab GPU runtime
+      - name: Provision Colab GPU
         run: colab --auth=adc new -s avh-animation --gpu "$COLAB_GPU"
-
-      - name: Transfer project source to Colab
+      - name: Upload sources
         run: colab --auth=adc upload -s avh-animation "$RUNNER_TEMP/avh_source.tar.gz" /content/avh_source.tar.gz
-
-      - name: Run real character rigging and animation in Colab
+      - name: Run animation build in Colab
         run: colab --auth=adc exec -s avh-animation -f UE5Film/Tools/colab_animation_job.py
-
-      - name: Retrieve animation exports from Colab
+      - name: Download animation exports
         run: colab --auth=adc download -s avh-animation /content/avh_animation_outputs.tar.gz "$RUNNER_TEMP/avh_animation_outputs.tar.gz"
-
       - name: Stop Colab runtime
         if: always()
         run: colab --auth=adc stop -s avh-animation || true
-
-      - name: Validate GLB animation, character FBX files and preview
+      - name: Validate animation deliverables
         run: |
           python - <<'PY'
           import json, pathlib, struct, tarfile, os
@@ -88,45 +68,37 @@ jobs:
           out.mkdir(parents=True, exist_ok=True)
           with tarfile.open(archive, "r:gz") as tf:
               tf.extractall(out)
-          required = [
-              "Arkady_Homelander_Denis_AnimationTest.glb",
-              "Arkady_Parovozov_AnimationTest.fbx",
-              "Homelander_AnimationTest.fbx",
-              "Denis_Orlov_AnimationTest.fbx",
-              "AVH_AnimationTest.blend",
-              "animation_report.json",
-          ]
+          required = ["Arkady_Homelander_Denis_AnimationTest.glb",
+              "Arkady_Parovozov_AnimationTest.fbx","Homelander_AnimationTest.fbx",
+              "Denis_Orlov_AnimationTest.fbx","AVH_AnimationTest.blend","animation_report.json"]
           for name in required:
-              p = out / name
-              assert p.is_file() and p.stat().st_size > 1000, f"Missing/empty {name}"
-          glb = (out / required[0]).read_bytes()
-          magic, version, total = struct.unpack_from("<4sII", glb, 0)
-          assert magic == b"glTF" and version == 2 and total == len(glb), "Invalid GLB"
-          chunk_len, chunk_type = struct.unpack_from("<I4s", glb, 12)
-          assert chunk_type == b"JSON", "Missing GLB JSON chunk"
-          doc = json.loads(glb[20:20+chunk_len].decode("utf-8"))
-          assert len(doc.get("skins", [])) >= 3, f"Expected 3 skinned rigs, got {len(doc.get('skins', []))}"
-          animations = doc.get("animations", [])
-          assert animations, "No animation clips exported"
-          channels = sum(len(a.get("channels", [])) for a in animations)
-          assert channels >= 15, f"Insufficient animation channels: {channels}"
-          report = json.loads((out / "animation_report.json").read_text())
-          assert report.get("status") == "built"
-          assert set(report.get("characters", {})) == {"ARKADY", "HOMELANDER", "DENIS"}
-          print("VALIDATION_PASS", {"glb_bytes":len(glb),"skins":len(doc["skins"]),
-                "animations":len(animations),"channels":channels})
-          print(json.dumps(report, ensure_ascii=False, indent=2))
+              p=out/name
+              assert p.is_file() and p.stat().st_size>1000, f"Missing/empty {name}"
+          glb=(out/required[0]).read_bytes()
+          magic,version,total=struct.unpack_from("<4sII",glb,0)
+          assert magic==b"glTF" and version==2 and total==len(glb), "Invalid GLB"
+          chunk_len,chunk_type=struct.unpack_from("<I4s",glb,12)
+          assert chunk_type==b"JSON", "Missing GLB JSON"
+          doc=json.loads(glb[20:20+chunk_len].decode("utf-8"))
+          assert len(doc.get("skins",[]))>=3, "Expected 3 skinned rigs"
+          animations=doc.get("animations",[])
+          assert animations, "No animation clips"
+          channels=sum(len(a.get("channels",[])) for a in animations)
+          assert channels>=15, f"Insufficient animation channels: {channels}"
+          report=json.loads((out/"animation_report.json").read_text())
+          assert report.get("status")=="built"
+          assert set(report.get("characters",{}))=={"ARKADY","HOMELANDER","DENIS"}
+          print("VALIDATION_PASS",{"skins":len(doc["skins"]),"animations":len(animations),"channels":channels})
+          print(json.dumps(report,ensure_ascii=False,indent=2))
           PY
-
-      - name: Upload verified Colab animation outputs
+      - name: Upload Colab animation artifacts
         uses: actions/upload-artifact@v4
         with:
           name: avh-colab-character-animation-test-12s
           path: out/colab-animation/*
           if-no-files-found: error
           retention-days: 14
-
-      - name: Remove temporary Google credentials
+      - name: Remove temporary credentials
         if: always()
         run: |
           if [ -f "$GOOGLE_APPLICATION_CREDENTIALS" ]; then
