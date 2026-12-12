@@ -260,12 +260,42 @@ def main():
 
     if RENDER:
         scene.render.filepath = os.path.join(OUT, "AVH_AnimationTest_12s.mp4")
-        bpy.ops.render.render(animation=True)
-        require(os.path.isfile(scene.render.filepath) and os.path.getsize(scene.render.filepath) > 100000,
-                "Preview video render failed")
-        print("MP4_OK", scene.render.filepath, os.path.getsize(scene.render.filepath))
+        try:
+            bpy.ops.render.render(animation=True)
+            require(os.path.isfile(scene.render.filepath) and os.path.getsize(scene.render.filepath) > 100000,
+                    "Preview video render failed")
+            print("MP4_OK", scene.render.filepath, os.path.getsize(scene.render.filepath))
+        except Exception as exc:
+            # Keep the verified FBX/GLB animation deliverables even if headless
+            # EEVEE video rendering is unavailable on the Colab VM.
+            print("MP4_RENDER_FAILED", repr(exc))
     else:
         print("RENDER_SKIPPED set AVH_RENDER=1 to render MP4")
+
+    scene.frame_set(132)
+    blend_path = os.path.join(OUT, "AVH_AnimationTest.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=blend_path)
+    report = {
+        "status": "built",
+        "fps": FPS,
+        "duration_seconds": 12,
+        "frame_range": [1, END],
+        "characters": {},
+        "engine_target": "Unreal Engine 5.4",
+        "animation_source": "actual imported character armatures",
+    }
+    for prefix, rig in rigs.items():
+        act = rig.animation_data.action if rig.animation_data else None
+        report["characters"][prefix] = {
+            "armature": rig.name,
+            "bones": len(rig.data.bones),
+            "action": act.name if act else None,
+            "curves": len(act.fcurves) if act else 0,
+        }
+    report["mp4_preview"] = os.path.isfile(scene.render.filepath) and os.path.getsize(scene.render.filepath) > 100000
+    with open(os.path.join(OUT, "animation_report.json"), "w", encoding="utf-8") as handle:
+        import json
+        json.dump(report, handle, ensure_ascii=False, indent=2)
 
     print("ANIMATION_TEST_COMPLETE")
     for name in sorted(os.listdir(OUT)):
