@@ -1,6 +1,0 @@
-{
-  "request_id": "bridge-ping-20261213-01",
-  "command": "ping",
-  "requested_at": "2026-12-13T01:06:00+03:00",
-  "note": "First handshake test: report Colab runtime, GPU/CUDA availability, and free disk space."
-}
