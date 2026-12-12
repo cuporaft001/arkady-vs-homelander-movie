@@ -165,13 +165,17 @@ def main():
     )
     if sun:
         sun.set_actor_label("DEMO_Sunset_Key_Light")
-        sun.set_editor_property("intensity", 8.0)
+        sun_component = sun.get_component_by_class(unreal.DirectionalLightComponent)
+        if sun_component:
+            sun_component.set_editor_property("intensity", 8.0)
     sky = subsystem.spawn_actor_from_class(
         unreal.SkyLight, unreal.Vector(0, 0, 900), unreal.Rotator(0, 0, 0)
     )
     if sky:
         sky.set_actor_label("DEMO_Sky_Fill")
-        sky.set_editor_property("intensity", 0.8)
+        sky_component = sky.get_component_by_class(unreal.SkyLightComponent)
+        if sky_component:
+            sky_component.set_editor_property("intensity", 0.8)
 
     sequence = create_sequence()
     cuts = sequence.add_master_track(unreal.MovieSceneCameraCutTrack)
