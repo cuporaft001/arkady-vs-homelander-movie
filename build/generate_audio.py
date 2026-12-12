@@ -38,7 +38,7 @@ VOICES = {
     "HOMELANDER": os.getenv("HOMELANDER_VOICE_ID", "10f399ed80e64739bb0e713416a66d6e"),
     "WITNESS": os.getenv("WITNESS_VOICE_ID", "0a690dbeb3984a9f88cd39353880775f"),
 }
-LINE_RE = re.compile(r"^(ARKADY|HOMELANDER|WITNESS)\s*\[(\w+)\]\s*:\s*(.+)$")
+LINE_RE = re.compile(r"^(ARKADY|HOMELANDER|WITNESS)\s*\[([^\]]+)\]\s*:\s*(.+)$")
 TIME_RE = re.compile(r"(\d{2}):(\d{2})\s*[–-]\s*(\d{2}):(\d{2})")
 SCENE_WINDOWS = {"SCREENPLAY_30MIN_FINAL": (0.0, RUNTIME)}
 SESSION = requests.Session()
@@ -58,7 +58,9 @@ def probe_duration(path):
 
 def parse_lines():
     result = []
-    source_files = [SCREENPLAY] if SCREENPLAY.exists() else sorted(SCRIPT_DIR.glob("*.md"))
+    if not SCREENPLAY.exists():
+        raise SystemExit("Authoritative SCREENPLAY_30MIN_FINAL.md is missing; refusing to synthesize legacy draft dialogue.")
+    source_files = [SCREENPLAY]
     for script_file in source_files:
         current_start, current_end = SCENE_WINDOWS.get(script_file.stem, (0.0, RUNTIME))
         for line_number, raw in enumerate(script_file.read_text(encoding="utf-8").splitlines(), 1):
