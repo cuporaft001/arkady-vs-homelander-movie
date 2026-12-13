@@ -1,6 +1,6 @@
 """
-UE5.6 Editor Python: build a standalone 35-second railway-station demo scene.
-Run inside Unreal Editor 5.6: Tools > Execute Python Script.
+UE5.9 Editor Python: build a standalone 35-second railway-station demo scene.
+Run inside Unreal Editor 5.9: Tools > Execute Python Script.
 Creates a greybox level, three clearly labeled stand-in characters, a station,
 lighting, and a four-shot Level Sequence. No external assets are required.
 """
