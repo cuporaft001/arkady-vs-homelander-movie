@@ -1,25 +1,37 @@
-# Unreal Engine 5.6 — Runtime-only build track
+# Custom Unreal Engine 5.9 — Runtime build track
 
-This branch is isolated from `main`, `release`, and the earlier UE source-build probe. It targets the existing film project on `ue5-github-pipeline`.
+This branch is isolated from `main` and `release`. It targets the film project with the custom Unreal Engine source repository:
+
+- Engine repository: `cuporaft001/UnrealEngine`
+- Engine branch: `ue5-build-probe`
+- Engine line: Unreal Engine 5.9
+- Film project branch: `ue5-runtime-pipeline`
 
 ## Goal
 
-Build a **packaged Win64 Game target** from the command line without opening Unreal Editor. The build entry point is:
+Build a **packaged Win64 Game target** from the command line without opening Unreal Editor.
+
+After the custom engine source has been bootstrapped and its required build tools are ready:
 
 ```powershell
-$env:UE_ROOT = "D:\\UE_5.6"
+$env:UE_ROOT = "D:\\path\\to\\UnrealEngine"
 .\\Scripts\\build_runtime.ps1
 ```
 
-The script calls the engine's `Build.bat` for the `ArkadyFilm` Game target, then `RunUAT.bat BuildCookRun` to compile, cook, stage and package it. The resulting executable is written under `Artifacts/Runtime`.
+The script verifies the engine's `Engine/Build/Build.version` is 5.9, calls `Build.bat` for the `ArkadyFilm` Game target, then calls `RunUAT.bat BuildCookRun` to compile, cook, stage and package it. The resulting executable is written under `Artifacts/Runtime`.
 
-## Required environment
+## Required engine preparation
 
-- Installed Unreal Engine **5.6** source or binary build, including Build.bat, RunUAT.bat, UnrealBuildTool and the Win64 toolchain.
-- Windows with Visual Studio C++ build tools and Windows SDK compatible with that engine build.
-- Enough disk space for engine, intermediate files and packaged output.
+The custom source repository is not yet a completed binary engine installation. Its previous Windows build successfully checked out the source, downloaded dependencies, built UnrealBuildTool and generated project files. The Unreal Editor compilation was later cancelled at 1,842 / 9,644 actions (about 19%); therefore no completed Editor binary or packaged film runtime is claimed.
 
-This does **not** download Unreal Engine and does not compile the Unreal Editor target. It does not depend on Blender.
+Before running the film package script, the custom engine checkout must have:
+
+- UE 5.9 source and dependencies from `Setup.bat`;
+- generated UnrealBuildTool from `GenerateProjectFiles.bat`;
+- Windows Visual Studio C++ build tools and Windows SDK compatible with this engine branch;
+- enough disk space for intermediate files and packaged output.
+
+The Game target can be built independently of the Editor target. This runtime track does not launch or compile `UnrealEditor`.
 
 ## Important production boundary
 
@@ -29,4 +41,4 @@ The repository's 30-minute screenplay and 41-shot data remain the production sou
 
 ## Validation
 
-The `UE5 runtime pipeline preflight` workflow checks the project descriptor, Game target, script syntax and command-line build steps. It is a static preflight only. A real package is confirmed only when `build_runtime.ps1` runs on a Windows machine with UE 5.6 installed and reports `RUNTIME_BUILD_OK` plus an executable path and SHA-256.
+The `UE5 runtime pipeline preflight` workflow checks the project descriptor, UE 5.9 Game target, PowerShell syntax and documented build requirements. It is a static preflight only. A real package is confirmed only when `build_runtime.ps1` runs against the custom UE 5.9 checkout and reports `RUNTIME_BUILD_OK` plus an executable path and SHA-256.
