@@ -34,7 +34,10 @@ jobs:
             if ($script -notmatch [regex]::Escape($token)) { throw "Missing build step token: $token" }
           }
           if ($script -match "UnrealEditor") { throw "Runtime script must not build or launch UnrealEditor." }
-          Write-Host "PASS: PowerShell syntax and editor-free build entrypoint."
+          $guard = $script.IndexOf('if ([string]::IsNullOrWhiteSpace($EngineRoot))')
+          $enginePath = $script.IndexOf('$BuildBat = Join-Path $EngineRoot')
+          if ($guard -lt 0 -or $enginePath -lt 0 -or $guard -gt $enginePath) { throw "UE_ROOT must be validated before constructing engine paths." }
+          Write-Host "PASS: PowerShell syntax, editor-free build entrypoint and safe UE_ROOT preflight."
       - name: Confirm limitations are documented
         shell: pwsh
         run: |
