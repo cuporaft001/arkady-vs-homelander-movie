@@ -1,4 +1,4 @@
-name: UE5 runtime pipeline preflight
+name: UE5.9 runtime pipeline preflight
 
 on:
   push:
@@ -19,30 +19,31 @@ jobs:
         shell: pwsh
         run: |
           $project = Get-Content "ArkadyVsHomelander.uproject" -Raw | ConvertFrom-Json
-          if ($project.EngineAssociation -ne "5.6") { throw "Expected UE 5.6" }
+          if ($project.EngineAssociation -ne "5.9") { throw "Expected custom UE 5.9" }
           if (-not ($project.Modules | Where-Object { $_.Name -eq "ArkadyFilm" -and $_.Type -eq "Runtime" })) { throw "Missing ArkadyFilm Runtime module" }
           if (-not (Test-Path "Source/ArkadyFilm.Target.cs")) { throw "Missing Game target" }
           $target = Get-Content "Source/ArkadyFilm.Target.cs" -Raw
           if ($target -notmatch "TargetType.Game") { throw "Target is not a Game target" }
-          Write-Host "PASS: UE 5.6 descriptor and ArkadyFilm Game target."
+          if ($target -notmatch "Unreal5_9") { throw "Target include order is not set to UE 5.9" }
+          Write-Host "PASS: custom UE 5.9 descriptor and ArkadyFilm Game target."
       - name: Parse runtime build script without requiring Unreal Engine
         shell: pwsh
         run: |
           $script = Get-Content "Scripts/build_runtime.ps1" -Raw
           $null = [scriptblock]::Create($script)
-          foreach ($token in @("Build.bat", "RunUAT.bat", "BuildCookRun", "RUNTIME_BUILD_OK", "ArkadyFilm")) {
+          foreach ($token in @("Build.bat", "RunUAT.bat", "Build.version", "BuildCookRun", "RUNTIME_BUILD_OK", "ArkadyFilm", "5.9")) {
             if ($script -notmatch [regex]::Escape($token)) { throw "Missing build step token: $token" }
           }
           if ($script -match "UnrealEditor") { throw "Runtime script must not build or launch UnrealEditor." }
           $guard = $script.IndexOf('if ([string]::IsNullOrWhiteSpace($EngineRoot))')
           $enginePath = $script.IndexOf('$BuildBat = Join-Path $EngineRoot')
           if ($guard -lt 0 -or $enginePath -lt 0 -or $guard -gt $enginePath) { throw "UE_ROOT must be validated before constructing engine paths." }
-          Write-Host "PASS: PowerShell syntax, editor-free build entrypoint and safe UE_ROOT preflight."
+          Write-Host "PASS: PowerShell syntax, editor-free UE 5.9 build entrypoint and safe UE_ROOT preflight."
       - name: Confirm limitations are documented
         shell: pwsh
         run: |
           $readme = Get-Content "RUNTIME_BUILD.md" -Raw
-          foreach ($token in @("Editor Python", "does not", "30-minute movie", "RUNTIME_BUILD_OK")) {
+          foreach ($token in @("Editor Python", "does not", "30-minute movie", "RUNTIME_BUILD_OK", "1,842 / 9,644", "ue5-build-probe")) {
             if ($readme -notmatch [regex]::Escape($token)) { throw "Missing documentation: $token" }
           }
-          Write-Host "PASS: runtime-vs-film-render limitations documented."
+          Write-Host "PASS: runtime-vs-film-render limitations and custom engine source status documented."
