@@ -1,5 +1,5 @@
 """
-UE5 Editor Python: build a primitive environment blockout and cinematic camera sequence.
+UE5.9 Editor Python: build a primitive environment blockout and cinematic camera sequence.
 Run from Unreal Editor: Tools > Execute Python Script.
 This is a greybox/blocking pass. It does not create final character assets, materials,
 animation, VFX, sound synchronization or a finished film.
