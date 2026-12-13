@@ -4,7 +4,7 @@
 Unreal Engine 5 remains the film engine. GitHub is the sole project platform and source of truth. GitHub Actions performs repository-side automation and validation.
 
 ## Current repository state
-- `ArkadyVsHomelander.uproject` is the UE 5.6 project descriptor.
+- `ArkadyVsHomelander.uproject` is the UE 5.9 project descriptor.
 - `Source/ArkadyFilm` contains the minimal C++ game/editor targets.
 - Existing scripts under `build/` remain available for dialogue and animatic generation.
 - Existing `UnityFilm/` files are retained as legacy material; they are not the film's engine.
