@@ -8,13 +8,14 @@ param(
 $ErrorActionPreference = "Stop"
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $ProjectFile = Join-Path $ProjectRoot "ArkadyVsHomelander.uproject"
-$BuildBat = Join-Path $EngineRoot "Engine\Build\BatchFiles\Build.bat"
-$RunUAT = Join-Path $EngineRoot "Engine\Build\BatchFiles\RunUAT.bat"
-$ArchiveDir = Join-Path $ProjectRoot "Artifacts\Runtime\$Platform-$Configuration"
 
 if ([string]::IsNullOrWhiteSpace($EngineRoot)) {
     throw "UE_ROOT is not set. Point it to the Unreal Engine 5.6 installation root."
 }
+
+$BuildBat = Join-Path $EngineRoot "Engine\Build\BatchFiles\Build.bat"
+$RunUAT = Join-Path $EngineRoot "Engine\Build\BatchFiles\RunUAT.bat"
+$ArchiveDir = Join-Path $ProjectRoot "Artifacts\Runtime\$Platform-$Configuration"
 if (-not (Test-Path $ProjectFile)) { throw "Project descriptor not found: $ProjectFile" }
 if (-not (Test-Path $BuildBat)) { throw "Build.bat not found: $BuildBat" }
 if (-not (Test-Path $RunUAT)) { throw "RunUAT.bat not found: $RunUAT" }
