@@ -1,0 +1,45 @@
+name: UE5 runtime pipeline preflight
+
+on:
+  push:
+    branches: [ue5-runtime-pipeline]
+  pull_request:
+    branches: [ue5-runtime-pipeline]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-runtime-build-entrypoint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate UE project and Game target
+        shell: pwsh
+        run: |
+          $project = Get-Content "ArkadyVsHomelander.uproject" -Raw | ConvertFrom-Json
+          if ($project.EngineAssociation -ne "5.6") { throw "Expected UE 5.6" }
+          if (-not ($project.Modules | Where-Object { $_.Name -eq "ArkadyFilm" -and $_.Type -eq "Runtime" })) { throw "Missing ArkadyFilm Runtime module" }
+          if (-not (Test-Path "Source/ArkadyFilm.Target.cs")) { throw "Missing Game target" }
+          $target = Get-Content "Source/ArkadyFilm.Target.cs" -Raw
+          if ($target -notmatch "TargetType.Game") { throw "Target is not a Game target" }
+          Write-Host "PASS: UE 5.6 descriptor and ArkadyFilm Game target."
+      - name: Parse runtime build script without requiring Unreal Engine
+        shell: pwsh
+        run: |
+          $script = Get-Content "Scripts/build_runtime.ps1" -Raw
+          $null = [scriptblock]::Create($script)
+          foreach ($token in @("Build.bat", "RunUAT.bat", "BuildCookRun", "RUNTIME_BUILD_OK", "ArkadyFilm")) {
+            if ($script -notmatch [regex]::Escape($token)) { throw "Missing build step token: $token" }
+          }
+          if ($script -match "UnrealEditor") { throw "Runtime script must not build or launch UnrealEditor." }
+          Write-Host "PASS: PowerShell syntax and editor-free build entrypoint."
+      - name: Confirm limitations are documented
+        shell: pwsh
+        run: |
+          $readme = Get-Content "RUNTIME_BUILD.md" -Raw
+          foreach ($token in @("Editor Python", "does not", "30-minute movie", "RUNTIME_BUILD_OK")) {
+            if ($readme -notmatch [regex]::Escape($token)) { throw "Missing documentation: $token" }
+          }
+          Write-Host "PASS: runtime-vs-film-render limitations documented."
