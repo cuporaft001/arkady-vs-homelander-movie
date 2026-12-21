@@ -1,0 +1,45 @@
+name: UE engine build
+on:
+  workflow_dispatch:
+    inputs:
+      engine_sha: {description: Full engine commit SHA, required: true, default: 005aa2aff3e99afb6e44b428d59548af49a40ec4, type: string}
+      jobs: {description: "Parallel actions, 0 = auto", required: false, default: "0", type: string}
+permissions:
+  contents: read
+concurrency: {group: ue-engine, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: [self-hosted, Windows, X64, ue-builder]
+    timeout-minutes: 7200
+    env:
+      UE_ROOT: ${{ vars.UE_ROOT || 'D:\ue' }}
+      UE_STORE_REPO: ${{ vars.UE_STORE_REPO || 'cuporaft001/UnrealEngine' }}
+      UE_SHA: ${{ inputs.engine_sha }}
+      GH_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+      UE_JOBS: ${{ inputs.jobs }}
+      PYTHONPATH: ${{ github.workspace }}\tools
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        shell: cmd
+        run: python -m ueo build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ueo-build-logs-${{ github.run_attempt }}
+          path: ${{ vars.UE_ROOT || 'D:\ue' }}/.ueo/logs
+          include-hidden-files: true
+          if-no-files-found: ignore
+  verify:
+    needs: build
+    uses: ./.github/workflows/ue-engine-verify.yml
+    with:
+      engine_sha: ${{ inputs.engine_sha }}
+    secrets: inherit
+  package:
+    needs: verify
+    uses: ./.github/workflows/ue-engine-package.yml
+    with:
+      engine_sha: ${{ inputs.engine_sha }}
+    secrets: inherit

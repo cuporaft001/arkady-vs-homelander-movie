@@ -1,0 +1,33 @@
+name: UE engine verify
+on:
+  workflow_dispatch:
+    inputs:
+      engine_sha: {description: Full engine commit SHA, required: true, default: 005aa2aff3e99afb6e44b428d59548af49a40ec4, type: string}
+  workflow_call:
+    inputs:
+      engine_sha: {description: Full engine commit SHA, required: true, default: 005aa2aff3e99afb6e44b428d59548af49a40ec4, type: string}
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: [self-hosted, Windows, X64, ue-builder]
+    timeout-minutes: 1440
+    env:
+      UE_ROOT: ${{ vars.UE_ROOT || 'D:\ue' }}
+      UE_STORE_REPO: ${{ vars.UE_STORE_REPO || 'cuporaft001/UnrealEngine' }}
+      UE_SHA: ${{ inputs.engine_sha }}
+      GH_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+      PYTHONPATH: ${{ github.workspace }}\tools
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify
+        shell: cmd
+        run: python -m ueo verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ueo-verify-logs-${{ github.run_attempt }}
+          path: ${{ vars.UE_ROOT || 'D:\ue' }}/.ueo/logs
+          include-hidden-files: true
+          if-no-files-found: ignore

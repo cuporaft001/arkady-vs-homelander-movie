@@ -1,0 +1,36 @@
+name: Arkady film build
+on:
+  workflow_dispatch:
+    inputs:
+      engine_sha: {description: Full engine commit SHA, required: true, default: 005aa2aff3e99afb6e44b428d59548af49a40ec4, type: string}
+      project: {description: Path to the .uproject, required: true, default: ArkadyVsHomelander.uproject, type: string}
+permissions:
+  contents: read
+concurrency: {group: ue-engine, cancel-in-progress: false}
+jobs:
+  film:
+    runs-on: [self-hosted, Windows, X64, ue-builder]
+    timeout-minutes: 1440
+    env:
+      UE_ROOT: ${{ vars.UE_FILM_ENGINE_ROOT || 'D:\uef' }}
+      UE_STORE_REPO: ${{ vars.UE_STORE_REPO || 'cuporaft001/UnrealEngine' }}
+      UE_SHA: ${{ inputs.engine_sha }}
+      GH_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+      PROJECT: ${{ github.workspace }}\${{ inputs.project }}
+      PYTHONPATH: ${{ github.workspace }}\tools
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: true}
+      - name: Fetch verified engine
+        shell: cmd
+        run: python -m ueo fetch
+      - name: Compile project modules
+        if: hashFiles('Source/**/*.Target.cs') != ''
+        shell: powershell
+        run: |
+          $target = (Get-ChildItem Source -Filter *Editor.Target.cs | Select-Object -First 1).Name -replace '\.Target\.cs$'
+          & "$env:UE_ROOT\Engine\Build\BatchFiles\Build.bat" $target Win64 Development "-Project=$env:PROJECT" -WaitMutex
+          exit $LASTEXITCODE
+      - name: Load project in editor
+        shell: cmd
+        run: python -m ueo verify --project "%PROJECT%"
